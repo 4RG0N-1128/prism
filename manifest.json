@@ -10,6 +10,15 @@
   "theme_color": "#09090B",
   "lang": "ja",
   "categories": ["finance", "utilities"],
+  "share_target": {
+    "action": "./index.html",
+    "method": "GET",
+    "params": {
+      "title": "share_title",
+      "text": "share_text",
+      "url": "share_url"
+    }
+  },
   "icons": [
     {
       "src": "assets/icon.svg",

@@ -5,10 +5,15 @@ const FALLBACK_OVERPASS_ENDPOINTS = [
   'https://overpass.kumi.systems/api/interpreter',
   'https://overpass.private.coffee/api/interpreter'
 ];
+const PHOTON_REVERSE_ENDPOINT = 'https://photon.komoot.io/reverse';
+const NOMINATIM_REVERSE_ENDPOINT = 'https://nominatim.openstreetmap.org/reverse';
 
-const OVERPASS_TIMEOUT_MS = 6500;
-const NEARBY_ALL_RADIUS_M = 350;
-const NEARBY_CANDIDATE_RADIUS_M = 350;
+const OVERPASS_TIMEOUT_MS = 4200;
+const OVERPASS_FAST_RADIUS_M = 500;
+const PHOTON_TIMEOUT_MS = 5500;
+const NOMINATIM_TIMEOUT_MS = 4800;
+const NEARBY_UNREGISTERED_RADIUS_M = 450;
+const NEARBY_EXPANDED_RADIUS_M = 800;
 const DEFAULT_SORT_RADIUS_M = 1200;
 
 export function formatDistance(meters) {
@@ -92,7 +97,10 @@ async function queryOverpassEndpoint(endpoint, query) {
     endpoint,
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        'Accept': 'application/json'
+      },
       body: `data=${encodeURIComponent(query)}`
     },
     OVERPASS_TIMEOUT_MS
@@ -100,34 +108,138 @@ async function queryOverpassEndpoint(endpoint, query) {
   if (!res.ok) {
     throw new Error(`Overpass HTTP ${res.status}`);
   }
-  const data = await res.json();
+  const text = await res.text();
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error('Overpass returned non-JSON response');
+  }
   if (!Array.isArray(data?.elements)) {
     throw new Error('Overpass invalid response');
   }
   return data.elements;
 }
 
-async function fetchOverpass(lat, lon, sortRadiusMeters = DEFAULT_SORT_RADIUS_M) {
-  const nearRadius = Math.min(NEARBY_ALL_RADIUS_M, sortRadiusMeters);
+async function fetchOverpassFast(lat, lon) {
   const query = `
-[out:json][timeout:6];
+[out:json][timeout:4];
 (
-  nwr(around:${nearRadius},${lat},${lon})["shop"];
-  nwr(around:${nearRadius},${lat},${lon})["amenity"~"cafe|fast_food|restaurant|pharmacy|ice_cream|food_court|bar|pub|cinema|karaoke_box"];
-  nwr(around:${sortRadiusMeters},${lat},${lon})["brand"];
-  nwr(around:${sortRadiusMeters},${lat},${lon})["brand:ja"];
-  nwr(around:${sortRadiusMeters},${lat},${lon})["shop"~"convenience|supermarket|chemist|drugstore|department_store|electronics|books|variety_store|mall|bakery|coffee|clothes|shoes|doityourself|interior_decoration"];
-  nwr(around:${sortRadiusMeters},${lat},${lon})["amenity"~"fast_food|cafe|restaurant|pharmacy"];
+  nwr(around:${OVERPASS_FAST_RADIUS_M},${lat},${lon})["shop"];
+  nwr(around:${OVERPASS_FAST_RADIUS_M},${lat},${lon})["amenity"~"cafe|fast_food|restaurant|pharmacy|ice_cream|food_court|bar|pub|cinema|karaoke_box"];
 );
-out center tags 350;
+out center tags 120;
 `.trim();
 
-  // Try primary endpoint first; on failure/timeout, race fallback mirrors in parallel
   try {
     return await queryOverpassEndpoint(PRIMARY_OVERPASS_ENDPOINT, query);
   } catch {
     return Promise.any(FALLBACK_OVERPASS_ENDPOINTS.map((ep) => queryOverpassEndpoint(ep, query)));
   }
+}
+
+function convertPhotonFeaturesToElements(features) {
+  const seen = new Set();
+  const elements = [];
+  for (const feat of features) {
+    const props = feat?.properties || {};
+    const coords = feat?.geometry?.coordinates;
+    if (!Array.isArray(coords) || coords.length < 2) continue;
+    const lon = Number(coords[0]);
+    const lat = Number(coords[1]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    const name = props.name || props.street || '';
+    if (!name) continue;
+    const key = props.osm_id ? `${props.osm_type || 'N'}:${props.osm_id}` : `${name}:${lat.toFixed(5)}:${lon.toFixed(5)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const tags = { name };
+    if (props.osm_key && props.osm_value) {
+      tags[props.osm_key] = props.osm_value;
+    }
+    if (props.brand) {
+      tags.brand = props.brand;
+    }
+    elements.push({ lat, lon, tags });
+  }
+  return elements;
+}
+
+async function fetchPhotonNearby(lat, lon) {
+  const urls = [
+    `${PHOTON_REVERSE_ENDPOINT}?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&radius=0.8&limit=25&osm_tag=shop`,
+    `${PHOTON_REVERSE_ENDPOINT}?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&radius=0.8&limit=25&osm_tag=amenity:cafe&osm_tag=amenity:fast_food&osm_tag=amenity:restaurant&osm_tag=amenity:pharmacy&osm_tag=amenity:ice_cream&osm_tag=amenity:food_court&osm_tag=amenity:bar&osm_tag=amenity:pub&osm_tag=amenity:cinema&osm_tag=amenity:karaoke_box`
+  ];
+
+  const settled = await Promise.allSettled(
+    urls.map(async (url) => {
+      const res = await fetchWithTimeout(
+        url,
+        { headers: { Accept: 'application/json' } },
+        PHOTON_TIMEOUT_MS
+      );
+      if (!res.ok) {
+        throw new Error(`Photon HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      if (!Array.isArray(data?.features)) {
+        throw new Error('Photon invalid response');
+      }
+      return data.features;
+    })
+  );
+
+  let anyOk = false;
+  const allFeatures = [];
+  for (const r of settled) {
+    if (r.status === 'fulfilled') {
+      anyOk = true;
+      allFeatures.push(...r.value);
+    }
+  }
+  if (!anyOk) {
+    throw new Error('Photon all endpoints failed');
+  }
+
+  return convertPhotonFeaturesToElements(allFeatures);
+}
+
+async function fetchNominatimFallback(lat, lon) {
+  const url = `${NOMINATIM_REVERSE_ENDPOINT}?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=18&accept-language=ja`;
+  const res = await fetchWithTimeout(
+    url,
+    { headers: { Accept: 'application/json' } },
+    NOMINATIM_TIMEOUT_MS
+  );
+  if (!res.ok) {
+    throw new Error(`Nominatim HTTP ${res.status}`);
+  }
+  const data = await res.json();
+  const addr = data?.address || {};
+  const areaParts = [
+    addr.city || addr.town || addr.village || addr.county || '',
+    addr.suburb || addr.quarter || addr.neighbourhood || ''
+  ].filter(Boolean);
+  const areaLabel = areaParts.join(' ');
+
+  const elements = [];
+  const poiName = data?.name || '';
+  const elLat = Number(data?.lat);
+  const elLon = Number(data?.lon);
+  const isPoiCategory = ['shop', 'amenity', 'tourism', 'leisure'].includes(data?.category);
+  if (poiName && isPoiCategory && Number.isFinite(elLat) && Number.isFinite(elLon)) {
+    elements.push({
+      lat: elLat,
+      lon: elLon,
+      tags: {
+        name: poiName,
+        [data.category]: data.type || 'yes'
+      }
+    });
+  }
+
+  return { elements, areaLabel };
 }
 
 function mapGeoError(err) {
@@ -193,60 +305,13 @@ function extractPoiName(tags = {}) {
   );
 }
 
-export async function findNearbyMerchants(merchants, radiusOrOptions = DEFAULT_SORT_RADIUS_M) {
-  const options =
-    typeof radiusOrOptions === 'object' && radiusOrOptions !== null
-      ? radiusOrOptions
-      : { radiusMeters: radiusOrOptions };
-  const radiusMeters =
-    typeof options.radiusMeters === 'number' && options.radiusMeters > 0
-      ? options.radiusMeters
-      : DEFAULT_SORT_RADIUS_M;
-  const onProgress = typeof options.onProgress === 'function' ? options.onProgress : null;
-
-  let pos;
-  let fallbackUsed = false;
-  try {
-    const res = await getCurrentPositionWithFallback(onProgress);
-    pos = res.pos;
-    fallbackUsed = res.fallbackUsed;
-  } catch (err) {
-    return mapGeoError(err);
-  }
-
-  const { latitude: lat, longitude: lon, accuracy } = pos.coords;
-  const coords = { lat, lon, accuracy: Math.round(accuracy || 0) };
-
-  // Immediately report GPS fix before waiting on Overpass API
-  onProgress?.({
-    step: 'matching',
-    label: '周辺店舗を照合中',
-    coords,
-    fallbackUsed
-  });
-
-  let elements = [];
-  try {
-    elements = await fetchOverpass(lat, lon, radiusMeters);
-  } catch {
-    // Preserve GPS coordinates as a partial success so UI clearly distinguishes GPS ok vs Overpass busy
-    return {
-      ok: true,
-      overpassFailed: true,
-      coords,
-      fallbackUsed,
-      radiusMeters,
-      merchantDistances: {},
-      candidates: [],
-      totalPois: 0,
-      matchedRuleCount: 0
-    };
-  }
-
-  const seenCandidateKeys = new Set();
-  const candidates = [];
-  const merchantDistances = {};
+function buildCandidatesFromElements(elements, lat, lon, merchants, radiusMeters) {
   const genericMerchant = merchants.find((m) => m.id === 'generic_store') || merchants[merchants.length - 1];
+  const merchantDistances = {};
+  const primarySeen = new Set();
+  const primaryCandidates = [];
+  const expandedSeen = new Set();
+  const expandedCandidates = [];
   let totalPois = 0;
 
   for (const el of elements) {
@@ -271,22 +336,8 @@ export async function findNearbyMerchants(merchants, radiusOrOptions = DEFAULT_S
       }
     }
 
-    // Nearby picker list focuses on close stores (<= 350m) plus matched chain stores (<= 650m)
-    const candidateLimit = matched ? 650 : NEARBY_CANDIDATE_RADIUS_M;
-    if (distance > candidateLimit) continue;
-
     const dedupeKey = matched ? `m:${matched.id}` : `p:${poiName.toLowerCase()}`;
-    if (seenCandidateKeys.has(dedupeKey)) {
-      const existing = candidates.find((r) => r.dedupeKey === dedupeKey);
-      if (existing && distance < existing.distance) {
-        existing.distance = distance;
-        existing.poiName = poiName;
-      }
-      continue;
-    }
-
-    seenCandidateKeys.add(dedupeKey);
-    candidates.push({
+    const entry = {
       dedupeKey,
       merchantId: matched ? matched.id : genericMerchant.id,
       displayName: matched ? matched.name : poiName,
@@ -294,26 +345,170 @@ export async function findNearbyMerchants(merchants, radiusOrOptions = DEFAULT_S
       poiName,
       distance,
       isMatchedRule: Boolean(matched)
-    });
+    };
+
+    const primaryLimit = matched ? NEARBY_EXPANDED_RADIUS_M : NEARBY_UNREGISTERED_RADIUS_M;
+    if (distance <= primaryLimit) {
+      if (primarySeen.has(dedupeKey)) {
+        const existing = primaryCandidates.find((r) => r.dedupeKey === dedupeKey);
+        if (existing && distance < existing.distance) {
+          existing.distance = distance;
+          existing.poiName = poiName;
+        }
+      } else {
+        primarySeen.add(dedupeKey);
+        primaryCandidates.push({ ...entry });
+      }
+    }
+
+    if (distance <= NEARBY_EXPANDED_RADIUS_M) {
+      if (expandedSeen.has(dedupeKey)) {
+        const existing = expandedCandidates.find((r) => r.dedupeKey === dedupeKey);
+        if (existing && distance < existing.distance) {
+          existing.distance = distance;
+          existing.poiName = poiName;
+        }
+      } else {
+        expandedSeen.add(dedupeKey);
+        expandedCandidates.push({ ...entry });
+      }
+    }
   }
 
-  candidates.sort((a, b) => {
+  const chosen = primaryCandidates.length > 0 ? primaryCandidates : expandedCandidates;
+  chosen.sort((a, b) => {
     if (Math.abs(a.distance - b.distance) <= 25 && a.isMatchedRule !== b.isMatchedRule) {
       return a.isMatchedRule ? -1 : 1;
     }
     return a.distance - b.distance;
   });
 
+  return {
+    candidates: chosen.slice(0, 12),
+    merchantDistances,
+    totalPois
+  };
+}
+
+export async function findNearbyMerchants(merchants, radiusOrOptions = DEFAULT_SORT_RADIUS_M) {
+  const options =
+    typeof radiusOrOptions === 'object' && radiusOrOptions !== null
+      ? radiusOrOptions
+      : { radiusMeters: radiusOrOptions };
+  const radiusMeters =
+    typeof options.radiusMeters === 'number' && options.radiusMeters > 0
+      ? options.radiusMeters
+      : DEFAULT_SORT_RADIUS_M;
+  const onProgress = typeof options.onProgress === 'function' ? options.onProgress : null;
+
+  let pos;
+  let fallbackUsed = false;
+  try {
+    const res = await getCurrentPositionWithFallback(onProgress);
+    pos = res.pos;
+    fallbackUsed = res.fallbackUsed;
+  } catch (err) {
+    return mapGeoError(err);
+  }
+
+  const { latitude: lat, longitude: lon, accuracy } = pos.coords;
+  const coords = { lat, lon, accuracy: Math.round(accuracy || 0) };
+
+  // Immediately report GPS fix before waiting on map APIs
+  onProgress?.({
+    step: 'matching',
+    label: '周辺店舗を照合中',
+    coords,
+    fallbackUsed
+  });
+
+  let elements = [];
+  let source = 'none';
+  let areaLabel = '';
+  let anySucceeded = false;
+
+  // 1) Fast lightweight Overpass query (500m, 4s timeout)
+  try {
+    const opElements = await fetchOverpassFast(lat, lon);
+    anySucceeded = true;
+    if (opElements.length > 0) {
+      elements = opElements;
+      source = 'overpass';
+    }
+  } catch {
+    // Fall through to Photon
+  }
+
+  // 2) Fallback: Photon lightweight reverse POI lookup
+  if (elements.length === 0) {
+    onProgress?.({
+      step: 'matching_fallback',
+      label: '代替地図APIで周辺施設を取得中',
+      coords,
+      fallbackUsed
+    });
+    try {
+      const photonElements = await fetchPhotonNearby(lat, lon);
+      anySucceeded = true;
+      if (photonElements.length > 0) {
+        elements = photonElements;
+        source = 'photon';
+      }
+    } catch {
+      // Fall through to Nominatim
+    }
+  }
+
+  // 3) Final fallback: Nominatim reverse geocode (single POI + area label)
+  if (elements.length === 0) {
+    try {
+      const nom = await fetchNominatimFallback(lat, lon);
+      anySucceeded = true;
+      areaLabel = nom.areaLabel || '';
+      if (nom.elements.length > 0) {
+        elements = nom.elements;
+        source = 'nominatim';
+      }
+    } catch {
+      // All providers failed if !anySucceeded
+    }
+  }
+
+  if (!anySucceeded) {
+    return {
+      ok: true,
+      overpassFailed: true,
+      source: 'none',
+      areaLabel: '',
+      coords,
+      fallbackUsed,
+      radiusMeters,
+      merchantDistances: {},
+      candidates: [],
+      totalPois: 0,
+      matchedRuleCount: 0
+    };
+  }
+
+  const { candidates, merchantDistances, totalPois } = buildCandidatesFromElements(
+    elements,
+    lat,
+    lon,
+    merchants,
+    radiusMeters
+  );
   const matchedRuleCount = Object.keys(merchantDistances).length;
 
   return {
     ok: true,
     overpassFailed: false,
+    source,
+    areaLabel,
     coords,
     fallbackUsed,
     radiusMeters,
     merchantDistances,
-    candidates: candidates.slice(0, 12),
+    candidates,
     totalPois,
     matchedRuleCount
   };

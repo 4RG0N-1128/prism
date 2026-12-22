@@ -1,6 +1,8 @@
 import { icon } from './icons.js';
 import {
   searchMerchants,
+  findBestLocalMerchant,
+  extractStoreNameFromShare,
   resolveMerchantRule,
   filterCampaignsForMerchant,
   buildRankedPaymentRoutes,
@@ -66,6 +68,8 @@ const state = {
   geoCoords: null,
   geoFallbackUsed: false,
   geoOverpassFailed: false,
+  geoSource: 'none',
+  geoAreaLabel: '',
   geoMatchedCount: 0,
   geoTotalPois: 0,
   geoErrorTitle: '',
@@ -397,6 +401,33 @@ function renderGeoErrorBar() {
   });
 }
 
+function buildGoogleMapsNearbyUrl(coords = state.geoCoords) {
+  if (coords && typeof coords.lat === 'number' && typeof coords.lon === 'number') {
+    return `https://www.google.com/maps/@${coords.lat.toFixed(6)},${coords.lon.toFixed(6)},17z`;
+  }
+  return 'https://www.google.com/maps/';
+}
+
+function syncMapPickHref() {
+  if (el.mapPickBtn) {
+    el.mapPickBtn.href = buildGoogleMapsNearbyUrl(state.geoCoords);
+  }
+}
+
+function buildNearbyMapFooterHtml(soft = false) {
+  const mapsUrl = buildGoogleMapsNearbyUrl(state.geoCoords);
+  return `
+    <div class="nearby-map-footer">
+      <a class="nearby-map-btn ${soft ? 'is-soft' : ''}" data-liquid="pill" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener">
+        ${icon('mapPin', 'icon-xs')}
+        <span>Google マップで周辺のお店を探す</span>
+        ${icon('externalLink', 'icon-2xs')}
+      </a>
+      <p class="nearby-map-hint">マップでお店を開き「共有 → Prism」で判定</p>
+    </div>
+  `;
+}
+
 function renderNearbyPanel() {
   if (!state.nearbyOpen) {
     el.nearbyPanel.hidden = true;
@@ -405,16 +436,20 @@ function renderNearbyPanel() {
 
   el.nearbyPanel.hidden = false;
   const accText = state.geoCoords ? `±${state.geoCoords.accuracy}m` : '';
+  const areaPrefix = state.geoAreaLabel ? `${state.geoAreaLabel} · ` : '';
   const coordCaption = state.geoCoords
-    ? `現在地取得済み（${accText}${state.geoFallbackUsed ? ' · 簡易測位' : ''}）`
+    ? `現在地取得済み（${areaPrefix}${accText}${state.geoFallbackUsed ? ' · 簡易測位' : ''}）`
     : '';
 
   if (state.geoStatus === 'loading') {
-    const step1State = state.geoStep === 'matching' ? 'is-done' : 'is-active';
-    const step2State = state.geoStep === 'matching' ? 'is-done' : 'is-pending';
-    const step3State = state.geoStep === 'matching' ? 'is-active' : 'is-pending';
+    const isMatching = state.geoStep === 'matching' || state.geoStep === 'matching_fallback';
+    const step1State = isMatching ? 'is-done' : 'is-active';
+    const step2State = isMatching ? 'is-done' : 'is-pending';
+    const step3State = isMatching ? 'is-active' : 'is-pending';
     const descText =
-      state.geoStep === 'matching'
+      state.geoStep === 'matching_fallback'
+        ? `${coordCaption} · 代替地図APIで周辺施設を検索しています...`
+        : state.geoStep === 'matching'
         ? `${coordCaption} · 周辺の店舗を照合しています...`
         : state.geoStep === 'locating_fallback'
         ? '高精度GPSが応答待ちのため、ネットワーク簡易測位に切り替えています。'
@@ -422,7 +457,7 @@ function renderNearbyPanel() {
 
     el.nearbyPanel.innerHTML = `
       <div class="nearby-header">
-        <span class="nearby-title">${state.geoStep === 'matching' ? '周辺店舗を照合中' : '現在地を測位中'}</span>
+        <span class="nearby-title">${isMatching ? '周辺店舗を照合中' : '現在地を測位中'}</span>
       </div>
       <div class="geo-steps-row" aria-label="測位ステップ">
         <span class="geo-step-chip ${step1State}">1. GPS測位</span>
@@ -444,6 +479,7 @@ function renderNearbyPanel() {
         </button>
       </div>
       <p class="nearby-message">${escapeHtml(state.geoMessage)}</p>
+      ${buildNearbyMapFooterHtml(true)}
     `;
     el.nearbyPanel.querySelector('#nearbyRetryBtn')?.addEventListener('click', () => triggerGeoLookup());
     return;
@@ -452,13 +488,14 @@ function renderNearbyPanel() {
   if (state.geoOverpassFailed) {
     el.nearbyPanel.innerHTML = `
       <div class="nearby-header">
-        <span class="nearby-title">現在地取得済み（地図API混雑中）</span>
+        <span class="nearby-title">現在地取得済み（地図API応答待ち）</span>
         <button type="button" class="text-btn" data-liquid="pill" id="nearbyRetryBtn">
           ${icon('refresh', 'icon-xs')}
           <span>再照合</span>
         </button>
       </div>
-      <p class="nearby-message">${escapeHtml(coordCaption)}。周辺地図データサーバーが一時的に応答しなかったため、少し置いて再照合するか検索バーから店舗をお選びください。</p>
+      <p class="nearby-message">${escapeHtml(coordCaption)}。周辺の地図APIが一時的に混み合っています。下のボタンから Google マップで現在地周辺のお店を開き、「共有 → Prism」で即判定できます。</p>
+      ${buildNearbyMapFooterHtml(false)}
     `;
     el.nearbyPanel.querySelector('#nearbyRetryBtn')?.addEventListener('click', () => triggerGeoLookup());
     return;
@@ -474,16 +511,23 @@ function renderNearbyPanel() {
           <span>更新</span>
         </button>
       </div>
-      <p class="nearby-message">${escapeHtml(coordCaption)}${matchedCount > 0 ? ' · 上の店舗チップは現在地に近い順に並び替え済みです。' : ' · 近傍350m以内に地図登録店舗がありません。検索バーから店舗名で検索できます。'}</p>
+      <p class="nearby-message">${escapeHtml(coordCaption)}${matchedCount > 0 ? ' · 上の店舗チップは現在地に近い順に並び替え済みです。' : ' · 近傍の地図登録店舗が見つかりませんでした。Google マップからお店を選ぶか検索バーをご利用ください。'}</p>
+      ${buildNearbyMapFooterHtml(false)}
     `;
     el.nearbyPanel.querySelector('#nearbyRetryBtn')?.addEventListener('click', () => triggerGeoLookup());
     return;
   }
 
+  const sourceHint =
+    state.geoSource === 'photon'
+      ? ' · 周辺POIから取得'
+      : state.geoSource === 'nominatim'
+      ? ' · 最寄り施設から取得'
+      : '';
   const subMeta =
     state.geoMatchedCount === 0
-      ? `${coordCaption} · 周辺は未登録店のみ（選択して確認／AI調査可）`
-      : `${coordCaption} · 登録チェーン ${state.geoMatchedCount}店を測位`;
+      ? `${coordCaption}${sourceHint} · 周辺は未登録店のみ（選択して確認／AI調査可）`
+      : `${coordCaption}${sourceHint} · 登録チェーン ${state.geoMatchedCount}店を測位`;
 
   el.nearbyPanel.innerHTML = `
     <div class="nearby-header">
@@ -511,6 +555,7 @@ function renderNearbyPanel() {
         )
         .join('')}
     </div>
+    ${buildNearbyMapFooterHtml(true)}
   `;
 
   el.nearbyPanel.querySelector('#nearbyRetryBtn')?.addEventListener('click', () => triggerGeoLookup());
@@ -612,13 +657,15 @@ function renderSearchDropdown() {
   const rawQuery = state.searchQuery.trim();
   const normQuery = normalizeText(rawQuery);
   const results = getCombinedSearchResults(rawQuery);
-  const hasExactMatch =
+  const bestLocal = rawQuery ? findBestLocalMerchant(state.rules, rawQuery) : null;
+  const hasStrongMatch = Boolean(bestLocal) || (
     Boolean(normQuery) &&
     results.some((m) => {
-      const targets = [m.name, m.short_name, ...(m.keywords || [])].map(normalizeText);
+      const targets = [m.name, m.short_name, ...(m.keywords || []), ...(m.aliases || [])].map(normalizeText);
       return targets.includes(normQuery);
-    });
-  const canOfferLookup = rawQuery.length >= 2 && !hasExactMatch;
+    })
+  );
+  const canOfferLookup = rawQuery.length >= 2 && !hasStrongMatch;
   const apiReady = hasGeminiApiKey();
 
   el.searchDropdown.hidden = false;
@@ -685,6 +732,10 @@ function renderSearchDropdown() {
           selectMerchant(aiObj.id, { aiMerchant: aiObj });
           return;
         }
+      }
+      if (targetId === 'generic_store' && rawQuery) {
+        selectMerchant('generic_store', { customLabel: rawQuery });
+        return;
       }
       selectMerchant(targetId);
     });
@@ -1458,7 +1509,7 @@ function renderSettingsModal() {
         <button type="button" class="text-btn is-primary-lite" data-liquid="pill" id="saveGeminiKeyBtn">キーを保存</button>
         ${hasGeminiApiKey() ? '<button type="button" class="text-btn is-danger-lite" data-liquid="pill" id="clearGeminiKeyBtn">キーを削除</button>' : ''}
       </div>
-      <p class="settings-hint">APIキーはこの端末の localStorage のみに保存され、GitHub や他サーバーには一切送信されません。未登録店のみボタン押下時に Google 検索付きで調査し、7日間キャッシュします。</p>
+      <p class="settings-hint">APIキーはこの端末の localStorage のみに保存され、GitHub や他サーバーには一切送信されません。未登録店のみボタン押下時に無料枠優先で判定し（検索枠制限時は軽量モデルへ自動切替）、7日間キャッシュします。</p>
       <div class="ai-cache-row">
         <span class="settings-hint">保存済み AI 検索キャッシュ: ${getAiCacheCount()}件</span>
         <button type="button" class="text-btn" data-liquid="pill" id="clearAiCacheBtn">キャッシュをクリア</button>
@@ -1874,6 +1925,8 @@ async function triggerGeoLookup() {
   state.geoCoords = null;
   state.geoFallbackUsed = false;
   state.geoOverpassFailed = false;
+  state.geoSource = 'none';
+  state.geoAreaLabel = '';
   state.geoMatchedCount = 0;
   state.geoTotalPois = 0;
   state.geoErrorTitle = '';
@@ -1890,6 +1943,7 @@ async function triggerGeoLookup() {
       state.geoStep = prog.step;
       if (prog.coords) {
         state.geoCoords = prog.coords;
+        syncMapPickHref();
       }
       if (typeof prog.fallbackUsed === 'boolean') {
         state.geoFallbackUsed = prog.fallbackUsed;
@@ -1913,8 +1967,11 @@ async function triggerGeoLookup() {
 
   state.geoStep = 'done';
   state.geoCoords = result.coords || state.geoCoords;
+  syncMapPickHref();
   state.geoFallbackUsed = Boolean(result.fallbackUsed);
   state.geoOverpassFailed = Boolean(result.overpassFailed);
+  state.geoSource = result.source || 'none';
+  state.geoAreaLabel = result.areaLabel || '';
   state.geoTotalPois = Number(result.totalPois || 0);
   state.merchantDistances = result.merchantDistances || {};
   state.geoMatchedCount = Object.keys(state.merchantDistances).length;
@@ -2090,12 +2147,18 @@ function bindEvents() {
       renderSearchDropdown();
     } else if (e.key === 'Enter') {
       e.preventDefault();
+      const raw = state.searchQuery.trim();
       const target = results[state.searchHighlightIndex >= 0 ? state.searchHighlightIndex : 0];
       if (target) {
-        if (target.isAiResult) selectMerchant(target.id, { aiMerchant: target });
-        else selectMerchant(target.id);
-      } else if (state.searchQuery.trim()) {
-        selectMerchant('generic_store', { customLabel: state.searchQuery.trim() });
+        if (target.isAiResult) {
+          selectMerchant(target.id, { aiMerchant: target });
+        } else if (target.id === 'generic_store' && raw) {
+          selectMerchant('generic_store', { customLabel: raw });
+        } else {
+          selectMerchant(target.id);
+        }
+      } else if (raw) {
+        selectMerchant('generic_store', { customLabel: raw });
       }
       el.searchInput.blur();
     } else if (e.key === 'Escape') {
@@ -2154,6 +2217,56 @@ function registerServiceWorker() {
   }
 }
 
+function handleIncomingShareParams() {
+  const params = new URLSearchParams(window.location.search || '');
+  const shareTitle = params.get('share_title') || params.get('title') || '';
+  const shareText = params.get('share_text') || params.get('text') || '';
+  const shareUrl = params.get('share_url') || params.get('url') || '';
+
+  if (!shareTitle && !shareText && !shareUrl) {
+    return false;
+  }
+
+  try {
+    window.history.replaceState({}, '', window.location.pathname);
+  } catch {
+    // ignore history replace errors
+  }
+
+  const sharedName = extractStoreNameFromShare({
+    title: shareTitle,
+    text: shareText,
+    url: shareUrl
+  });
+
+  if (!sharedName) {
+    showSimpleToast('共有データから店名を取得できませんでした。検索バーで入力してください');
+    return false;
+  }
+
+  const localMatched = findBestLocalMerchant(state.rules, sharedName);
+  if (localMatched) {
+    selectMerchant(localMatched.id, { closeNearby: true });
+    showSimpleToast(`共有「${sharedName}」→「${localMatched.name}」を判定（AI消費ゼロ）`);
+    return true;
+  }
+
+  const cachedAi = getCachedAiMerchant(sharedName);
+  if (cachedAi) {
+    selectMerchant(cachedAi.id, { aiMerchant: cachedAi, closeNearby: true });
+    showSimpleToast(`共有「${sharedName}」の保存済み結果を表示（消費ゼロ）`);
+    return true;
+  }
+
+  selectMerchant('generic_store', { customLabel: sharedName, closeNearby: true });
+  if (hasGeminiApiKey()) {
+    runAiLookupForStore(sharedName);
+  } else {
+    showSimpleToast(`共有「${sharedName}」を一般ルールで表示中`);
+  }
+  return true;
+}
+
 async function init() {
   el.brandIcon = document.getElementById('brandIcon');
   el.locationPill = document.getElementById('locationPill');
@@ -2162,6 +2275,8 @@ async function init() {
   el.searchIcon = document.getElementById('searchIcon');
   el.searchInput = document.getElementById('searchInput');
   el.searchClearBtn = document.getElementById('searchClearBtn');
+  el.mapPickBtn = document.getElementById('mapPickBtn');
+  el.mapPickIcon = document.getElementById('mapPickIcon');
   el.searchDropdown = document.getElementById('searchDropdown');
   el.shortcutsMeta = document.getElementById('shortcutsMeta');
   el.sortToggleBtn = document.getElementById('sortToggleBtn');
@@ -2189,6 +2304,10 @@ async function init() {
   el.settingsBtn.innerHTML = icon('settings', 'icon-sm');
   el.searchIcon.innerHTML = icon('search', 'icon-sm');
   el.searchClearBtn.innerHTML = icon('x', 'icon-xs');
+  if (el.mapPickIcon) {
+    el.mapPickIcon.innerHTML = icon('mapPin', 'icon-xs');
+  }
+  syncMapPickHref();
 
   initLiquidInteractions(document);
 
@@ -2245,7 +2364,10 @@ async function init() {
   state.activeCustomLabel = initialCustomLabel;
 
   bindEvents();
-  renderAll({ animateLens: false });
+  const handledShare = handleIncomingShareParams();
+  if (!handledShare) {
+    renderAll({ animateLens: false });
+  }
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {

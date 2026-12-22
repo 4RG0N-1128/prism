@@ -59,19 +59,34 @@
     <main class="main-content" id="mainContent">
       <section class="controls-section" aria-label="店舗検索とショートカット">
         <div class="search-wrap" id="searchWrap">
-          <div class="search-bar liquid-glass" data-liquid="pill">
-            <span class="search-icon" id="searchIcon"></span>
-            <input
-              type="search"
-              id="searchInput"
-              class="search-input"
-              placeholder="店舗名で検索（サイゼ・マック等）"
-              autocomplete="off"
-              aria-label="店舗名で検索"
-              aria-controls="searchDropdown"
+          <div class="search-row">
+            <div class="search-bar liquid-glass" data-liquid="pill">
+              <span class="search-icon" id="searchIcon"></span>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="店名で検索（セブン・マック等）"
+                autocomplete="off"
+                aria-label="店舗名で検索"
+                aria-controls="searchDropdown"
+              >
+              <button type="button" class="search-clear" id="searchClearBtn" data-liquid="pill" aria-label="検索をクリア" hidden></button>
+            </div>
+            <a
+              id="mapPickBtn"
+              class="map-pick-btn liquid-glass"
+              data-liquid="pill"
+              href="https://www.google.com/maps/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Google マップからお店を選ぶ"
             >
-            <button type="button" class="search-clear" id="searchClearBtn" data-liquid="pill" aria-label="検索をクリア" hidden></button>
+              <span class="map-pick-icon" id="mapPickIcon"></span>
+              <span>マップから選ぶ</span>
+            </a>
           </div>
+          <p class="map-share-hint">マップでお店を開き「共有 → Prism」で判定</p>
           <div class="search-dropdown liquid-glass liquid-glass-elevated" id="searchDropdown" role="listbox" hidden></div>
         </div>
 

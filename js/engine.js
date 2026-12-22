@@ -3,16 +3,77 @@
  * Zero AI / LLM API usage.
  */
 
+const STRIP_SYMBOLS_RE = /[\s\u3000\-‐‑‒–—―−ーｰ－﹣~〜～・･_'’‘"“”`´/／\\()（）[\]［］{}「」『』【】〈〉《》.,。、:：;；!！?？&＆+＋*＊#＃@＠|｜=＝^＾$＄%％<>＜＞]+/g;
+
 export function normalizeText(input = '') {
-  const nfkc = String(input).normalize('NFKC').toLowerCase();
-  const hira = nfkc.replace(/[\u30a1-\u30f6]/g, (ch) =>
-    String.fromCharCode(ch.charCodeAt(0) - 0x60)
+  const nfkc = String(input || '').normalize('NFKC').toLowerCase();
+  const kata = nfkc.replace(/[\u3041-\u3096]/g, (ch) =>
+    String.fromCharCode(ch.charCodeAt(0) + 0x60)
   );
-  return hira.replace(/[\s\-_'"’・/()（）[\]]+/g, '');
+  return kata.replace(STRIP_SYMBOLS_RE, '');
 }
 
 function isAsciiOnly(str = '') {
   return /^[a-z0-9]+$/.test(str);
+}
+
+function getMerchantTargetNorms(merchant) {
+  const nameNorm = normalizeText(merchant?.name);
+  const shortNorm = normalizeText(merchant?.short_name);
+  const catNorm = normalizeText(merchant?.category);
+  const kwRaw = [
+    ...(Array.isArray(merchant?.keywords) ? merchant.keywords : []),
+    ...(Array.isArray(merchant?.aliases) ? merchant.aliases : [])
+  ];
+  const kwNorms = kwRaw.map(normalizeText).filter(Boolean);
+  const allMatchTargets = Array.from(new Set([nameNorm, shortNorm, ...kwNorms].filter(Boolean)));
+  return { nameNorm, shortNorm, catNorm, kwNorms, allMatchTargets };
+}
+
+function scoreMerchantMatch(merchant, q) {
+  if (!merchant || !q) return 0;
+  const isGeneric = merchant.id === 'generic_store';
+  const { nameNorm, shortNorm, catNorm, kwNorms, allMatchTargets } = getMerchantTargetNorms(merchant);
+
+  if (allMatchTargets.includes(q)) {
+    return 100;
+  }
+  if (allMatchTargets.some((t) => t.startsWith(q))) {
+    return 85;
+  }
+  if (!isGeneric) {
+    const prefixTargets = allMatchTargets.filter((t) => {
+      const minLen = isAsciiOnly(t) ? 3 : 2;
+      return t.length >= minLen && q.startsWith(t);
+    });
+    if (prefixTargets.length > 0) {
+      const bestLen = Math.max(...prefixTargets.map((t) => t.length));
+      return 75 + Math.min(10, bestLen);
+    }
+  }
+  if (nameNorm.includes(q) || (shortNorm && shortNorm.includes(q))) {
+    return 60;
+  }
+  if (kwNorms.some((k) => k.includes(q))) {
+    return 50;
+  }
+  if (!isGeneric) {
+    const revTargets = allMatchTargets.filter((t) => {
+      const minLen = isAsciiOnly(t) ? 3 : 2;
+      return t.length >= minLen && q.includes(t);
+    });
+    if (revTargets.length > 0) {
+      const bestLen = Math.max(...revTargets.map((t) => t.length));
+      return 45 + Math.min(10, bestLen);
+    }
+  }
+  if (catNorm && catNorm.includes(q)) {
+    return 30;
+  }
+  if (isGeneric && kwNorms.some((k) => k.length >= 2 && q.includes(k))) {
+    return 20;
+  }
+  return 0;
 }
 
 export function searchMerchants(rules, query) {
@@ -26,37 +87,7 @@ export function searchMerchants(rules, query) {
 
   const scored = [];
   for (const merchant of merchants) {
-    const nameNorm = normalizeText(merchant.name);
-    const shortNorm = normalizeText(merchant.short_name);
-    const catNorm = normalizeText(merchant.category);
-    const kwNorms = (merchant.keywords || []).map(normalizeText).filter(Boolean);
-    const allMatchTargets = [nameNorm, shortNorm, ...kwNorms].filter(Boolean);
-
-    let score = 0;
-    if (nameNorm === q || shortNorm === q || kwNorms.includes(q)) {
-      score = 100;
-    } else if (
-      nameNorm.startsWith(q) ||
-      shortNorm.startsWith(q) ||
-      kwNorms.some((k) => k.startsWith(q))
-    ) {
-      score = 80;
-    } else if (nameNorm.includes(q) || shortNorm.includes(q)) {
-      score = 60;
-    } else if (kwNorms.some((k) => k.includes(q))) {
-      score = 50;
-    } else if (
-      allMatchTargets.some((t) => {
-        const minLen = isAsciiOnly(t) ? 3 : 2;
-        return t.length >= minLen && q.includes(t);
-      })
-    ) {
-      // Reverse partial match for branch-suffixed queries (e.g., "コメダ珈琲 京都駅前店")
-      score = 45;
-    } else if (catNorm.includes(q)) {
-      score = 30;
-    }
-
+    const score = scoreMerchantMatch(merchant, q);
     if (score > 0) {
       scored.push({ merchant, score });
     }
@@ -70,6 +101,135 @@ export function searchMerchants(rules, query) {
     return a.merchant.name.localeCompare(b.merchant.name, 'ja');
   });
   return scored.slice(0, 12).map((entry) => entry.merchant);
+}
+
+export function findBestLocalMerchant(rules, query) {
+  const merchants = rules?.merchants || [];
+  const q = normalizeText(query);
+  if (!q) return null;
+
+  let best = null;
+  let bestScore = 0;
+
+  for (const merchant of merchants) {
+    if (!merchant || merchant.id === 'generic_store' || merchant.isAiResult) continue;
+    const score = scoreMerchantMatch(merchant, q);
+    if (score >= 45) {
+      if (
+        score > bestScore ||
+        (score === bestScore && best && merchant.name.localeCompare(best.name, 'ja') < 0)
+      ) {
+        best = merchant;
+        bestScore = score;
+      }
+    }
+  }
+
+  return best;
+}
+
+const GENERIC_SHARE_LABELS = new Set([
+  'googleマップ',
+  'googlemaps',
+  '地図',
+  'マップ',
+  '場所を共有',
+  '共有',
+  'pinnedlocation',
+  'droppedpin',
+  'ピンをドロップ'
+]);
+
+const PREFECTURE_START_RE = /^(北海道|東京都|(大阪|京都)府|.{2,3}県)/;
+const RATING_LINE_RE = /^\d(\.\d)?\s*[\u2605\u2606\u2B50]/;
+const COORDS_ONLY_RE = /^-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?$/;
+
+function cleanShareSegment(raw = '') {
+  let s = String(raw || '').trim();
+  if (!s) return '';
+  s = s.replace(/https?:\/\/\S+/gi, ' ');
+  s = s.replace(/maps\.app\.goo\.gl\S*/gi, ' ');
+  s = s.replace(/goo\.gl\/maps\S*/gi, ' ');
+  s = s.replace(/〒\s*\d{3}-?\d{4}.*$/u, ' ');
+  s = s.replace(/\s*[-|｜]\s*Google\s*(マップ|Maps)\s*$/i, ' ');
+  s = s.replace(/^Google\s*(マップ|Maps)\s*[-|｜]\s*/i, ' ');
+  s = s.replace(/Google\s*(マップ|Maps)/gi, ' ');
+  s = s.replace(/を(チェック|共有).*$/u, ' ');
+  s = s.replace(/^[\s「『"'“‘]+|[\s」』"'”’]+$/gu, ' ');
+  s = s.replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  if (COORDS_ONLY_RE.test(s)) return '';
+  const norm = normalizeText(s);
+  if (!norm || GENERIC_SHARE_LABELS.has(norm)) return '';
+  return s;
+}
+
+function extractCandidateFromUrl(rawUrl = '') {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return '';
+  try {
+    const u = new URL(trimmed);
+    const placeMatch = u.pathname.match(/\/maps\/place\/([^/]+)/i);
+    if (placeMatch && placeMatch[1]) {
+      const decoded = decodeURIComponent(placeMatch[1].replace(/\+/g, ' '));
+      const cleaned = cleanShareSegment(decoded);
+      if (cleaned) return cleaned;
+    }
+    const qParam = u.searchParams.get('q') || u.searchParams.get('query');
+    if (qParam) {
+      const cleaned = cleanShareSegment(qParam);
+      if (cleaned) return cleaned;
+    }
+  } catch {
+    const placeMatch = trimmed.match(/\/maps\/place\/([^/?#]+)/i);
+    if (placeMatch && placeMatch[1]) {
+      try {
+        const cleaned = cleanShareSegment(decodeURIComponent(placeMatch[1].replace(/\+/g, ' ')));
+        if (cleaned) return cleaned;
+      } catch {
+        // ignore decode error
+      }
+    }
+  }
+  return '';
+}
+
+export function extractStoreNameFromShare({ title = '', text = '', url = '' } = {}) {
+  const titleCandidate = cleanShareSegment(title);
+  if (titleCandidate) {
+    return titleCandidate;
+  }
+
+  const textLines = String(text || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  for (const line of textLines) {
+    if (/^https?:\/\//i.test(line) || /^maps\.app\.goo\.gl/i.test(line)) continue;
+    if (RATING_LINE_RE.test(line)) continue;
+    if (/^〒\s*\d{3}-?\d{4}/.test(line)) continue;
+    if (PREFECTURE_START_RE.test(line) && !/店$/.test(line)) continue;
+    const head = line.split(/\s*[·|｜]\s*/)[0] || line;
+    const cleaned = cleanShareSegment(head);
+    if (cleaned) {
+      return cleaned;
+    }
+  }
+
+  const urlCandidate = extractCandidateFromUrl(url);
+  if (urlCandidate) {
+    return urlCandidate;
+  }
+
+  // Last resort: check URLs embedded inside text
+  const embeddedUrl = String(text || '').match(/https?:\/\/\S+/i);
+  if (embeddedUrl && embeddedUrl[0]) {
+    const fromEmbedded = extractCandidateFromUrl(embeddedUrl[0]);
+    if (fromEmbedded) return fromEmbedded;
+  }
+
+  return '';
 }
 
 export function resolveMerchantRule(merchant, options = {}) {
@@ -639,20 +799,41 @@ export function matchOsmPoiToMerchant(poiName, osmTags = {}, merchants = []) {
     osmTags['name:en']
   ].filter(Boolean);
 
+  let bestMerchant = null;
+  let bestTargetLen = 0;
+  let bestIsExact = false;
+
   for (const candidate of candidates) {
     const norm = normalizeText(candidate);
     if (!norm) continue;
     for (const merchant of merchants) {
-      if (merchant.id === 'generic_store') continue;
-      const targets = [merchant.name, merchant.short_name, ...(merchant.keywords || [])]
+      if (!merchant || merchant.id === 'generic_store') continue;
+      const targets = [
+        merchant.name,
+        merchant.short_name,
+        ...(Array.isArray(merchant.keywords) ? merchant.keywords : []),
+        ...(Array.isArray(merchant.aliases) ? merchant.aliases : [])
+      ]
         .map(normalizeText)
         .filter((k) => k.length >= 2);
-      if (targets.some((t) => norm === t || norm.includes(t) || (t.length >= 3 && t.includes(norm)))) {
-        return merchant;
+      for (const t of targets) {
+        const minLen = isAsciiOnly(t) ? 3 : 2;
+        if (t.length < minLen) continue;
+        const isExact = norm === t;
+        const isMatch = isExact || norm.includes(t) || (t.length >= 3 && t.includes(norm));
+        if (!isMatch) continue;
+        if (
+          (isExact && !bestIsExact) ||
+          (isExact === bestIsExact && t.length > bestTargetLen)
+        ) {
+          bestMerchant = merchant;
+          bestTargetLen = t.length;
+          bestIsExact = isExact;
+        }
       }
     }
   }
-  return null;
+  return bestMerchant;
 }
 
 export function formatShortDate(dateStr) {

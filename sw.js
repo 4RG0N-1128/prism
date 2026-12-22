@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prism-shell-v11';
+const CACHE_NAME = 'prism-shell-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -39,6 +39,22 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Navigation requests (including share_target query URLs): Network-First, offline fallback to shell index.html
+  if (request.mode === 'navigate' || (url.pathname.endsWith('/index.html') && url.search)) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok && !url.search) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match('./index.html').then((cached) => cached || caches.match('./')))
+    );
+    return;
+  }
+
   // JSON data: Network-First so rules/campaigns stay fresh
   if (url.pathname.endsWith('.json')) {
     event.respondWith(
@@ -60,7 +76,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(request).then((cached) => {
       const fetchPromise = fetch(request)
         .then((response) => {
-          if (response.ok) {
+          if (response.ok && !url.search) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
