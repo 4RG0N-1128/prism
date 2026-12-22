@@ -1,5 +1,5 @@
 /**
- * Local persistence store for Prism settings, custom merchants, and theme.
+ * Local persistence store for Prism settings, custom merchants, theme, and optional local-only API key.
  */
 
 export const STORAGE_KEYS = {
@@ -7,8 +7,16 @@ export const STORAGE_KEYS = {
   storeConfig: 'prism:store_config',
   shortcutSort: 'prism:shortcut_sort',
   lastMerchant: 'prism:last_merchant_id',
-  lastPoiLabel: 'prism:last_poi_label'
+  lastPoiLabel: 'prism:last_poi_label',
+  geminiApiKey: 'prism:gemini_api_key',
+  aiCache: 'prism:ai_lookup_cache_v1'
 };
+
+const VALID_VPOINT_TARGETS = new Set(['vpoint', 'vpoint_pay', 'vpass']);
+
+export function normalizeVpointDockTarget(value) {
+  return VALID_VPOINT_TARGETS.has(value) ? value : 'vpoint';
+}
 
 export const PAYMENT_PRESETS = {
   olive_credit: {
@@ -111,6 +119,31 @@ export function saveShortcutSort(sortMode) {
   }
 }
 
+export function loadGeminiApiKey() {
+  try {
+    return String(localStorage.getItem(STORAGE_KEYS.geminiApiKey) || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+export function saveGeminiApiKey(key) {
+  try {
+    const trimmed = String(key || '').trim();
+    if (!trimmed) {
+      localStorage.removeItem(STORAGE_KEYS.geminiApiKey);
+    } else {
+      localStorage.setItem(STORAGE_KEYS.geminiApiKey, trimmed);
+    }
+  } catch {
+    // ignore
+  }
+}
+
+export function hasGeminiApiKey() {
+  return loadGeminiApiKey().length > 0;
+}
+
 export function loadStoreConfig(defaultShortcuts = []) {
   const fallback = {
     shortcutOrder: [...defaultShortcuts],
@@ -130,7 +163,7 @@ export function loadStoreConfig(defaultShortcuts = []) {
         ? parsed.hiddenIds.filter((id) => typeof id === 'string')
         : [],
       customMerchants: Array.isArray(parsed.customMerchants) ? parsed.customMerchants : [],
-      vpointDockTarget: parsed.vpointDockTarget === 'vpass' ? 'vpass' : 'vpoint'
+      vpointDockTarget: normalizeVpointDockTarget(parsed.vpointDockTarget)
     };
   } catch {
     return fallback;

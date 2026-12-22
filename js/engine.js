@@ -11,21 +11,26 @@ export function normalizeText(input = '') {
   return hira.replace(/[\s\-_'"’・/()（）[\]]+/g, '');
 }
 
+function isAsciiOnly(str = '') {
+  return /^[a-z0-9]+$/.test(str);
+}
+
 export function searchMerchants(rules, query) {
   const merchants = rules?.merchants || [];
   const raw = String(query || '').trim();
   if (!raw) {
-    return merchants.slice(0, 10);
+    return merchants.slice(0, 12);
   }
   const q = normalizeText(raw);
-  if (!q) return merchants.slice(0, 10);
+  if (!q) return merchants.slice(0, 12);
 
   const scored = [];
   for (const merchant of merchants) {
     const nameNorm = normalizeText(merchant.name);
     const shortNorm = normalizeText(merchant.short_name);
     const catNorm = normalizeText(merchant.category);
-    const kwNorms = (merchant.keywords || []).map(normalizeText);
+    const kwNorms = (merchant.keywords || []).map(normalizeText).filter(Boolean);
+    const allMatchTargets = [nameNorm, shortNorm, ...kwNorms].filter(Boolean);
 
     let score = 0;
     if (nameNorm === q || shortNorm === q || kwNorms.includes(q)) {
@@ -40,6 +45,14 @@ export function searchMerchants(rules, query) {
       score = 60;
     } else if (kwNorms.some((k) => k.includes(q))) {
       score = 50;
+    } else if (
+      allMatchTargets.some((t) => {
+        const minLen = isAsciiOnly(t) ? 3 : 2;
+        return t.length >= minLen && q.includes(t);
+      })
+    ) {
+      // Reverse partial match for branch-suffixed queries (e.g., "コメダ珈琲 京都駅前店")
+      score = 45;
     } else if (catNorm.includes(q)) {
       score = 30;
     }
@@ -49,8 +62,14 @@ export function searchMerchants(rules, query) {
     }
   }
 
-  scored.sort((a, b) => b.score - a.score || a.merchant.name.localeCompare(b.merchant.name, 'ja'));
-  return scored.map((entry) => entry.merchant);
+  scored.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    if (Boolean(a.merchant.isAiResult) !== Boolean(b.merchant.isAiResult)) {
+      return a.merchant.isAiResult ? 1 : -1;
+    }
+    return a.merchant.name.localeCompare(b.merchant.name, 'ja');
+  });
+  return scored.slice(0, 12).map((entry) => entry.merchant);
 }
 
 export function resolveMerchantRule(merchant, options = {}) {
@@ -500,6 +519,113 @@ export function buildRankedPaymentRoutes(merchant, rule, matchedCampaigns = [], 
   }));
 
   return options.limit ? top3.slice(0, options.limit) : top3;
+}
+
+const FOUR_MAJOR_POINTS = ['ponta', 'dpoint', 'rakuten_point', 'vpoint'];
+
+/**
+ * Picks the single best campaign/coupon linked to the #1 payment route for prominent display,
+ * and returns the remaining campaigns for the compact secondary list.
+ */
+export function splitCampaignsForTopRoute(matchedCampaigns = [], topRoute = null, rule = null) {
+  if (!Array.isArray(matchedCampaigns) || matchedCampaigns.length === 0) {
+    return { featured: null, featuredLinkLabel: '', others: [] };
+  }
+
+  const ruleMethods = new Set(rule?.payment_methods || []);
+  const topMethods = new Set();
+
+  if (topRoute?.id === 'olive_touch') {
+    topMethods.add('olive_credit');
+    topMethods.add('vpoint');
+    if (!topRoute.step1Optional) {
+      for (const pt of FOUR_MAJOR_POINTS) {
+        if (ruleMethods.has(pt)) topMethods.add(pt);
+      }
+    }
+  } else if (topRoute?.id === 'rakuten_card') {
+    topMethods.add('rakuten_card');
+    if (!topRoute.step1Optional) {
+      for (const pt of FOUR_MAJOR_POINTS) {
+        if (ruleMethods.has(pt)) topMethods.add(pt);
+      }
+    }
+  } else if (topRoute?.id === 'rakuten_pay') {
+    topMethods.add('rakuten_pay');
+    topMethods.add('rakuten_point');
+    if (!topRoute.step1Optional) {
+      for (const pt of FOUR_MAJOR_POINTS) {
+        if (ruleMethods.has(pt)) topMethods.add(pt);
+      }
+    }
+  } else if (topRoute?.id === 'paypay') {
+    topMethods.add('paypay');
+    if (!topRoute.step1Optional) {
+      for (const pt of FOUR_MAJOR_POINTS) {
+        if (ruleMethods.has(pt)) topMethods.add(pt);
+      }
+    }
+  } else if (topRoute?.id === 'welcia_20th') {
+    topMethods.add('vpoint');
+    topMethods.add('waon_point');
+  } else if (topRoute?.id === 'olive_normal') {
+    topMethods.add('olive_credit');
+    topMethods.add('vpoint');
+    if (!topRoute.step1Optional) {
+      for (const pt of FOUR_MAJOR_POINTS) {
+        if (ruleMethods.has(pt)) topMethods.add(pt);
+      }
+    }
+  } else {
+    for (const m of ruleMethods) {
+      topMethods.add(m);
+    }
+  }
+
+  const overlapsTopRoute = (camp) => {
+    const cMethods = Array.isArray(camp?.payment_methods) ? camp.payment_methods : [];
+    return cMethods.some((m) => topMethods.has(m));
+  };
+
+  const compatible = matchedCampaigns.filter(overlapsTopRoute);
+  let featured = null;
+
+  if (compatible.length > 0) {
+    // 1. Linked campaign attached directly to topRoute
+    if (topRoute?.linkedCampaign && compatible.some((c) => c.id === topRoute.linkedCampaign.id)) {
+      featured = compatible.find((c) => c.id === topRoute.linkedCampaign.id);
+    }
+    // 2. Direct merchant, non-fallback, highest bonus_rate
+    if (!featured) {
+      const directNonFallback = compatible
+        .filter((c) => c.isDirect && !c.is_fallback)
+        .sort((a, b) => (Number(b.bonus_rate) || -1) - (Number(a.bonus_rate) || -1));
+      featured = directNonFallback[0] || null;
+    }
+    // 3. Direct merchant (including permanent store guides like V-Coupon)
+    if (!featured) {
+      const directAny = compatible
+        .filter((c) => c.isDirect)
+        .sort((a, b) => (Number(b.bonus_rate) || -1) - (Number(a.bonus_rate) || -1));
+      featured = directAny[0] || null;
+    }
+    // 4. Category / all-merchant with highest bonus_rate (or top compatible)
+    if (!featured) {
+      const rankedGeneral = [...compatible].sort((a, b) => {
+        if (Boolean(a.is_fallback) !== Boolean(b.is_fallback)) return a.is_fallback ? 1 : -1;
+        return (Number(b.bonus_rate) || -1) - (Number(a.bonus_rate) || -1);
+      });
+      featured = rankedGeneral[0] || null;
+    }
+  }
+
+  const others = featured ? matchedCampaigns.filter((c) => c.id !== featured.id) : [...matchedCampaigns];
+  const featuredLinkLabel =
+    featured && topRoute?.shortTitle
+      ? `1位「${topRoute.shortTitle}」対応`
+      : '';
+
+  return { featured, featuredLinkLabel, others };
 }
 
 export function matchOsmPoiToMerchant(poiName, osmTags = {}, merchants = []) {

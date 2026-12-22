@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T09:00:00+09:00",
+  "updated_at": "2026-12-22T15:00:00+09:00",
   "profile": {
     "owner_label": "個人構成",
     "cards": [
@@ -25,7 +25,12 @@
         "role": "個人店・クーポン対象店"
       }
     ],
-    "points": ["楽天ポイント", "dポイント", "Vポイント", "Pontaポイント"]
+    "points": [
+      "楽天ポイント",
+      "dポイント",
+      "Vポイント",
+      "Pontaポイント"
+    ]
   },
   "apps": [
     {
@@ -33,6 +38,9 @@
       "name": "Google ウォレット",
       "short_name": "Wallet",
       "package": "com.google.android.apps.walletnfcrel",
+      "intent_scheme": "https",
+      "intent_host": "pay.google.com",
+      "intent_path": "/gp/wallet/app",
       "fallback_url": "https://wallet.google.com/",
       "category": "wallet",
       "icon": "dockWallet",
@@ -44,6 +52,8 @@
       "name": "PayPay",
       "short_name": "PayPay",
       "package": "jp.ne.paypay.android.app",
+      "intent_scheme": "paypay",
+      "intent_host": "",
       "fallback_url": "https://paypay.ne.jp/",
       "category": "qr",
       "icon": "dockPaypay",
@@ -55,7 +65,22 @@
       "name": "Vポイントアプリ",
       "short_name": "Vポイント",
       "package": "jp.co.ccc.Tsite",
+      "intent_scheme": "tpointapp",
+      "intent_host": "",
       "fallback_url": "https://tsite.jp/",
+      "category": "point",
+      "icon": "dockVpoint",
+      "accent": "#6EE7B7",
+      "contextual_only": false
+    },
+    {
+      "id": "vpoint_pay",
+      "name": "VポイントPay",
+      "short_name": "VポイントPay",
+      "package": "com.smbc_card.vpoint",
+      "intent_scheme": "vpoint",
+      "intent_host": "home",
+      "fallback_url": "https://www.smbc-card.com/mem/cardinfo/cardinfo4010794.jsp",
       "category": "point",
       "icon": "dockVpoint",
       "accent": "#6EE7B7",
@@ -66,6 +91,8 @@
       "name": "Vpass（三井住友カード）",
       "short_name": "Vpass",
       "package": "com.smbc_card.vpass",
+      "intent_scheme": "vpass",
+      "intent_host": "",
       "fallback_url": "https://www.smbc-card.com/mem/index.jsp",
       "category": "card",
       "icon": "dockVpoint",
@@ -77,6 +104,8 @@
       "name": "三井住友銀行 (Olive)",
       "short_name": "Olive",
       "package": "jp.co.smbc.direct",
+      "intent_scheme": "smbcdirectapp",
+      "intent_host": "",
       "fallback_url": "https://www.smbc.co.jp/kojin/olive/",
       "category": "bank",
       "icon": "landmark",
@@ -88,6 +117,8 @@
       "name": "楽天ペイ",
       "short_name": "楽天ペイ",
       "package": "jp.co.rakuten.pay",
+      "intent_scheme": "rakutenpay",
+      "intent_host": "",
       "fallback_url": "https://pay.rakuten.co.jp/",
       "category": "qr",
       "icon": "dockRakuten",
@@ -99,6 +130,8 @@
       "name": "dポイントクラブ",
       "short_name": "dポイント",
       "package": "com.nttdocomo.android.dpoint",
+      "intent_scheme": "com.nttdocomo.dpoint.start",
+      "intent_host": "",
       "fallback_url": "https://dpoint.docomo.ne.jp/",
       "category": "point",
       "icon": "dockDpoint",
@@ -110,6 +143,8 @@
       "name": "Ponta",
       "short_name": "Ponta",
       "package": "jp.ponta.myponta",
+      "intent_scheme": "jp.ponta.myponta",
+      "intent_host": "",
       "fallback_url": "https://www.ponta.jp/",
       "category": "point",
       "icon": "dockPonta",
@@ -121,6 +156,7 @@
       "name": "ローソン",
       "short_name": "ローソン",
       "package": "jp.co.lawson.android",
+      "include_fallback_in_intent": true,
       "fallback_url": "https://www.lawson.co.jp/",
       "category": "store",
       "icon": "store",
@@ -147,7 +183,16 @@
       "name": "セブン-イレブン",
       "short_name": "セブン",
       "category": "コンビニ",
-      "keywords": ["セブン", "セブンイレブン", "7-eleven", "7eleven", "seven", "seven-eleven", "せぶん", "せぶんいれぶん"],
+      "keywords": [
+        "セブン",
+        "セブンイレブン",
+        "7-eleven",
+        "7eleven",
+        "seven",
+        "seven-eleven",
+        "せぶん",
+        "せぶんいれぶん"
+      ],
       "badge": "Olive 8%対象",
       "default_rule": {
         "headline_rate": "8.0",
@@ -161,10 +206,19 @@
         "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
         "step2_caution": "カード現物タッチ・iD決済・差し込み決済は8.0%対象外",
         "alt_note": "セブン-イレブンアプリ会員証スキャン＋Oliveタッチでさらに特典加算の対象になる場合あり",
-        "payment_methods": ["olive_credit", "vpoint"],
+        "payment_methods": [
+          "olive_credit",
+          "vpoint"
+        ],
         "recommended_apps": [
-          { "app_id": "google_wallet", "step_tag": "STEP 2" },
-          { "app_id": "vpass", "step_tag": "確認" }
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "vpass",
+            "step_tag": "確認"
+          }
         ]
       }
     },
@@ -173,7 +227,14 @@
       "name": "ローソン",
       "short_name": "ローソン",
       "category": "コンビニ",
-      "keywords": ["ローソン", "lawson", "ろーそん", "ナチュラルローソン", "ローソンストア100", "natural lawson"],
+      "keywords": [
+        "ローソン",
+        "lawson",
+        "ろーそん",
+        "ナチュラルローソン",
+        "ローソンストア100",
+        "natural lawson"
+      ],
       "badge": "Olive 8%対象",
       "default_rule": {
         "headline_rate": "8.5",
@@ -187,12 +248,29 @@
         "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
         "step2_caution": "カード現物タッチ・iD決済・ローソンPontaプラス等は別扱い",
         "alt_note": "お試し引換券やアプリクーポン併用時はローソンアプリ内のバーコードも利用可",
-        "payment_methods": ["olive_credit", "vpoint", "ponta", "dpoint"],
+        "payment_methods": [
+          "olive_credit",
+          "vpoint",
+          "ponta",
+          "dpoint"
+        ],
         "recommended_apps": [
-          { "app_id": "ponta", "step_tag": "STEP 1" },
-          { "app_id": "google_wallet", "step_tag": "STEP 2" },
-          { "app_id": "dpoint", "step_tag": "STEP 1" },
-          { "app_id": "lawson", "step_tag": "任意" }
+          {
+            "app_id": "ponta",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "lawson",
+            "step_tag": "任意"
+          }
         ]
       }
     },
@@ -201,7 +279,14 @@
       "name": "ファミリーマート",
       "short_name": "ファミマ",
       "category": "コンビニ",
-      "keywords": ["ファミマ", "ファミリーマート", "familymart", "family mart", "ふぁみま", "ふぁみりーまーと"],
+      "keywords": [
+        "ファミマ",
+        "ファミリーマート",
+        "familymart",
+        "family mart",
+        "ふぁみま",
+        "ふぁみりーまーと"
+      ],
       "badge": "Olive 対象外",
       "default_rule": {
         "headline_rate": "1.5",
@@ -215,11 +300,26 @@
         "step2_detail": "ファミリーマートは Olive 8.0% の対象外。通常還元1.0%の楽天カードを優先。",
         "step2_caution": "Olive を使うと 0.5% 還元に下がるため注意",
         "alt_note": "楽天ポイント・dポイント・PayPay の対象クーポン有無をレジ前に確認",
-        "payment_methods": ["rakuten_card", "rakuten_pay", "rakuten_point", "dpoint", "vpoint"],
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "rakuten_point",
+          "dpoint",
+          "vpoint"
+        ],
         "recommended_apps": [
-          { "app_id": "rakuten_pay", "step_tag": "STEP 1/2" },
-          { "app_id": "dpoint", "step_tag": "STEP 1" },
-          { "app_id": "vpass", "step_tag": "STEP 1" }
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1/2"
+          },
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "vpass",
+            "step_tag": "STEP 1"
+          }
         ]
       }
     },
@@ -228,7 +328,17 @@
       "name": "マクドナルド",
       "short_name": "マクド",
       "category": "ファストフード",
-      "keywords": ["マクドナルド", "マクド", "マック", "mcdonalds", "mcdonald's", "mac", "まくど", "まくだなるど", "まっく"],
+      "keywords": [
+        "マクドナルド",
+        "マクド",
+        "マック",
+        "mcdonalds",
+        "mcdonald's",
+        "mac",
+        "まくど",
+        "まくだなるど",
+        "まっく"
+      ],
       "badge": "Olive 8%対象",
       "default_rule": {
         "headline_rate": "8.0",
@@ -242,11 +352,23 @@
         "step2_detail": "支払い方法に Olive フレキシブルペイ（クレジットモード）を指定して決済。",
         "step2_caution": "店頭レジのタッチ決済でも対象だが、モバイルオーダーが最も確実で並ばず完了",
         "alt_note": "PayPayクーポン配布時やキャンペーン期間中は下部の開催中情報も確認",
-        "payment_methods": ["olive_credit", "vpoint"],
+        "payment_methods": [
+          "olive_credit",
+          "vpoint"
+        ],
         "recommended_apps": [
-          { "app_id": "smbc_olive", "step_tag": "確認" },
-          { "app_id": "vpass", "step_tag": "確認" },
-          { "app_id": "google_wallet", "step_tag": "店頭時" }
+          {
+            "app_id": "smbc_olive",
+            "step_tag": "確認"
+          },
+          {
+            "app_id": "vpass",
+            "step_tag": "確認"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "店頭時"
+          }
         ]
       }
     },
@@ -255,7 +377,15 @@
       "name": "ウエルシア",
       "short_name": "ウエルシア",
       "category": "ドラッグストア",
-      "keywords": ["ウエルシア", "ウェルシア", "welcia", "ハックドラッグ", "hac", "うえるしあ", "うぇるしあ"],
+      "keywords": [
+        "ウエルシア",
+        "ウェルシア",
+        "welcia",
+        "ハックドラッグ",
+        "hac",
+        "うえるしあ",
+        "うぇるしあ"
+      ],
       "badge": "毎月20日 特例あり",
       "default_rule": {
         "headline_rate": "1.5",
@@ -269,10 +399,20 @@
         "step2_detail": "通常日は Olive 対象外のため、基本還元率 1.0% の楽天カードで支払う。",
         "step2_caution": "20日以外の日は Vポイント交換よりも貯める日に徹するのがお得",
         "alt_note": "急ぎでない日用品は毎月20日の「ウエル活」までまとめ買いを保留するのが最適",
-        "payment_methods": ["rakuten_card", "vpoint", "paypay"],
+        "payment_methods": [
+          "rakuten_card",
+          "vpoint",
+          "paypay"
+        ],
         "recommended_apps": [
-          { "app_id": "vpass", "step_tag": "STEP 1" },
-          { "app_id": "rakuten_pay", "step_tag": "代替" }
+          {
+            "app_id": "vpass",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
         ]
       },
       "special_rules": [
@@ -292,10 +432,19 @@
           "step2_detail": "会計時に「WAON POINTで支払う」と伝える。200pt以上の利用で1.5倍分お買い物可能。",
           "step2_caution": "Vポイント直接利用は対象外。必ず事前に WAON POINT へ交換すること",
           "alt_note": "処方せん調剤・タバコ・POSAカード等は 1.5倍対象外",
-          "payment_methods": ["vpoint", "waon_point"],
+          "payment_methods": [
+            "vpoint",
+            "waon_point"
+          ],
           "recommended_apps": [
-            { "app_id": "vpass", "step_tag": "STEP 1" },
-            { "app_id": "smbc_olive", "step_tag": "残高確認" }
+            {
+              "app_id": "vpass",
+              "step_tag": "STEP 1"
+            },
+            {
+              "app_id": "smbc_olive",
+              "step_tag": "残高確認"
+            }
           ]
         }
       ]
@@ -305,7 +454,13 @@
       "name": "サイゼリヤ",
       "short_name": "サイゼリヤ",
       "category": "ファミレス・飲食",
-      "keywords": ["サイゼリヤ", "サイゼ", "saizeriya", "さいぜ", "さいぜりや"],
+      "keywords": [
+        "サイゼリヤ",
+        "サイゼ",
+        "saizeriya",
+        "さいぜ",
+        "さいぜりや"
+      ],
       "badge": "Olive 8%対象",
       "default_rule": {
         "headline_rate": "8.0",
@@ -319,10 +474,19 @@
         "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
         "step2_caution": "差し込み・カード現物タッチ・iD決済は 8.0% 対象外",
         "alt_note": "商業施設内のテナント店舗は稀に対象外の場合があるため初回は明細を確認",
-        "payment_methods": ["olive_credit", "vpoint"],
+        "payment_methods": [
+          "olive_credit",
+          "vpoint"
+        ],
         "recommended_apps": [
-          { "app_id": "google_wallet", "step_tag": "STEP 2" },
-          { "app_id": "vpass", "step_tag": "確認" }
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "vpass",
+            "step_tag": "確認"
+          }
         ]
       }
     },
@@ -331,7 +495,22 @@
       "name": "すかいらーく系（ガスト等）",
       "short_name": "すかいらーく",
       "category": "ファミレス・飲食",
-      "keywords": ["すかいらーく", "ガスト", "バーミヤン", "ジョナサン", "夢庵", "しゃぶ葉", "ステーキガスト", "gusto", "bamiyan", "jonathan", "skylark", "がすと", "ばーみやん", "じょなさん"],
+      "keywords": [
+        "すかいらーく",
+        "ガスト",
+        "バーミヤン",
+        "ジョナサン",
+        "夢庵",
+        "しゃぶ葉",
+        "ステーキガスト",
+        "gusto",
+        "bamiyan",
+        "jonathan",
+        "skylark",
+        "がすと",
+        "ばーみやん",
+        "じょなさん"
+      ],
       "badge": "Olive 8%対象",
       "default_rule": {
         "headline_rate": "8.5",
@@ -345,11 +524,25 @@
         "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
         "step2_caution": "iD決済・カード差し込み・現物タッチは 8.0% 対象外",
         "alt_note": "ガスト・バーミヤン・ジョナサン・夢庵・しゃぶ葉・ステーキガスト等が対象",
-        "payment_methods": ["olive_credit", "vpoint", "dpoint", "rakuten_point"],
+        "payment_methods": [
+          "olive_credit",
+          "vpoint",
+          "dpoint",
+          "rakuten_point"
+        ],
         "recommended_apps": [
-          { "app_id": "dpoint", "step_tag": "STEP 1" },
-          { "app_id": "google_wallet", "step_tag": "STEP 2" },
-          { "app_id": "vpass", "step_tag": "STEP 1" }
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "vpass",
+            "step_tag": "STEP 1"
+          }
         ]
       }
     },
@@ -358,7 +551,15 @@
       "name": "ドトール系（エクセルシオール等）",
       "short_name": "ドトール",
       "category": "カフェ",
-      "keywords": ["ドトール", "エクセルシオール", "doutor", "excelsior", "どとーる", "えくせるしおーる", "カフェレクセル"],
+      "keywords": [
+        "ドトール",
+        "エクセルシオール",
+        "doutor",
+        "excelsior",
+        "どとーる",
+        "えくせるしおーる",
+        "カフェレクセル"
+      ],
       "badge": "Olive 8%対象",
       "default_rule": {
         "headline_rate": "8.5",
@@ -372,11 +573,24 @@
         "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
         "step2_caution": "iD・カード現物タッチは 8.0% 対象外。駅ナカ・商業施設店に注意",
         "alt_note": "エクセルシオール カフェも同様に Olive 8.0% 対象",
-        "payment_methods": ["olive_credit", "vpoint", "dpoint"],
+        "payment_methods": [
+          "olive_credit",
+          "vpoint",
+          "dpoint"
+        ],
         "recommended_apps": [
-          { "app_id": "dpoint", "step_tag": "STEP 1" },
-          { "app_id": "google_wallet", "step_tag": "STEP 2" },
-          { "app_id": "vpass", "step_tag": "STEP 1" }
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "vpass",
+            "step_tag": "STEP 1"
+          }
         ]
       }
     },
@@ -385,7 +599,11 @@
       "name": "すき家",
       "short_name": "すき家",
       "category": "牛丼・飲食",
-      "keywords": ["すき家", "すきや", "sukiya"],
+      "keywords": [
+        "すき家",
+        "すきや",
+        "sukiya"
+      ],
       "badge": "Olive 8%対象",
       "default_rule": {
         "headline_rate": "8.5",
@@ -399,11 +617,25 @@
         "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
         "step2_caution": "差し込み・現物タッチ・iD決済は 8.0% 対象外",
         "alt_note": "ゼンショーグループのすき家は Olive 8.0% 対象店舗",
-        "payment_methods": ["olive_credit", "vpoint", "rakuten_point", "dpoint"],
+        "payment_methods": [
+          "olive_credit",
+          "vpoint",
+          "rakuten_point",
+          "dpoint"
+        ],
         "recommended_apps": [
-          { "app_id": "rakuten_pay", "step_tag": "STEP 1" },
-          { "app_id": "google_wallet", "step_tag": "STEP 2" },
-          { "app_id": "dpoint", "step_tag": "STEP 1" }
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          }
         ]
       }
     },
@@ -412,7 +644,12 @@
       "name": "はま寿司",
       "short_name": "はま寿司",
       "category": "寿司・飲食",
-      "keywords": ["はま寿司", "はまずし", "ハマズシ", "hamazushi"],
+      "keywords": [
+        "はま寿司",
+        "はまずし",
+        "ハマズシ",
+        "hamazushi"
+      ],
       "badge": "Olive 8%対象",
       "default_rule": {
         "headline_rate": "8.5",
@@ -426,11 +663,26 @@
         "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
         "step2_caution": "差し込み・現物タッチ・iD決済は 8.0% 対象外",
         "alt_note": "セルフレジの「クレジットカード（タッチ）」を選択してスマホをかざす",
-        "payment_methods": ["olive_credit", "vpoint", "rakuten_point", "dpoint", "ponta"],
+        "payment_methods": [
+          "olive_credit",
+          "vpoint",
+          "rakuten_point",
+          "dpoint",
+          "ponta"
+        ],
         "recommended_apps": [
-          { "app_id": "ponta", "step_tag": "STEP 1" },
-          { "app_id": "google_wallet", "step_tag": "STEP 2" },
-          { "app_id": "dpoint", "step_tag": "STEP 1" }
+          {
+            "app_id": "ponta",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          }
         ]
       }
     },
@@ -439,7 +691,14 @@
       "name": "モスバーガー",
       "short_name": "モス",
       "category": "ファストフード",
-      "keywords": ["モスバーガー", "モス", "mos", "mos burger", "もす", "もすばーがー"],
+      "keywords": [
+        "モスバーガー",
+        "モス",
+        "mos",
+        "mos burger",
+        "もす",
+        "もすばーがー"
+      ],
       "badge": "Olive 8%対象",
       "default_rule": {
         "headline_rate": "8.5",
@@ -453,10 +712,20 @@
         "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
         "step2_caution": "ネット注文の事前決済ではなく店頭スマホタッチを優先",
         "alt_note": "dポイント提示後は Google ウォレットで素早くタッチ",
-        "payment_methods": ["olive_credit", "vpoint", "dpoint"],
+        "payment_methods": [
+          "olive_credit",
+          "vpoint",
+          "dpoint"
+        ],
         "recommended_apps": [
-          { "app_id": "dpoint", "step_tag": "STEP 1" },
-          { "app_id": "google_wallet", "step_tag": "STEP 2" }
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
         ]
       }
     },
@@ -465,7 +734,11 @@
       "name": "ミニストップ",
       "short_name": "ミニストップ",
       "category": "コンビニ",
-      "keywords": ["ミニストップ", "ministop", "みにすとっぷ"],
+      "keywords": [
+        "ミニストップ",
+        "ministop",
+        "みにすとっぷ"
+      ],
       "badge": "Olive 8%対象",
       "default_rule": {
         "headline_rate": "8.0",
@@ -479,10 +752,19 @@
         "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
         "step2_caution": "iD決済・カード現物タッチは 8.0% 対象外",
         "alt_note": "ソフトクリーム等のミニストップアプリクーポンは併用可",
-        "payment_methods": ["olive_credit", "vpoint"],
+        "payment_methods": [
+          "olive_credit",
+          "vpoint"
+        ],
         "recommended_apps": [
-          { "app_id": "google_wallet", "step_tag": "STEP 2" },
-          { "app_id": "vpass", "step_tag": "確認" }
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "vpass",
+            "step_tag": "確認"
+          }
         ]
       }
     },
@@ -491,7 +773,15 @@
       "name": "マツモトキヨシ",
       "short_name": "マツキヨ",
       "category": "ドラッグストア",
-      "keywords": ["マツモトキヨシ", "マツキヨ", "matsukiyo", "matsumoto kiyoshi", "まつきよ", "まつもときよし", "ココカラファイン"],
+      "keywords": [
+        "マツモトキヨシ",
+        "マツキヨ",
+        "matsukiyo",
+        "matsumoto kiyoshi",
+        "まつきよ",
+        "まつもときよし",
+        "ココカラファイン"
+      ],
       "badge": "通常高還元",
       "default_rule": {
         "headline_rate": "2.0",
@@ -505,11 +795,25 @@
         "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カード（または楽天ペイ）を使用。",
         "step2_caution": "10%オフ等のアプリクーポンがある日は会計最初にスキャン",
         "alt_note": "PayPayクーポン配布中はクーポン適用後の PayPay 払いを比較",
-        "payment_methods": ["rakuten_card", "rakuten_pay", "dpoint", "paypay"],
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "dpoint",
+          "paypay"
+        ],
         "recommended_apps": [
-          { "app_id": "dpoint", "step_tag": "STEP 1" },
-          { "app_id": "rakuten_pay", "step_tag": "STEP 2" },
-          { "app_id": "paypay", "step_tag": "クーポン" }
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "paypay",
+            "step_tag": "クーポン"
+          }
         ]
       }
     },
@@ -518,7 +822,12 @@
       "name": "スギ薬局",
       "short_name": "スギ薬局",
       "category": "ドラッグストア",
-      "keywords": ["スギ薬局", "スギドラッグ", "すぎやっきょく", "sugi"],
+      "keywords": [
+        "スギ薬局",
+        "スギドラッグ",
+        "すぎやっきょく",
+        "sugi"
+      ],
       "badge": "楽天カード推奨",
       "default_rule": {
         "headline_rate": "1.0",
@@ -532,10 +841,20 @@
         "step2_detail": "通常 1.0% 還元の楽天カード（または楽天ペイ）で支払う。",
         "step2_caution": "Olive 対象外のためクレジットタッチは使わない",
         "alt_note": "PayPayクーポン対象期間なら PayPay 払いも有力",
-        "payment_methods": ["rakuten_card", "rakuten_pay", "paypay"],
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
         "recommended_apps": [
-          { "app_id": "rakuten_pay", "step_tag": "STEP 2" },
-          { "app_id": "paypay", "step_tag": "クーポン" }
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "paypay",
+            "step_tag": "クーポン"
+          }
         ]
       }
     },
@@ -544,7 +863,11 @@
       "name": "吉野家",
       "short_name": "吉野家",
       "category": "牛丼・飲食",
-      "keywords": ["吉野家", "よしのや", "yoshinoya"],
+      "keywords": [
+        "吉野家",
+        "よしのや",
+        "yoshinoya"
+      ],
       "badge": "楽天カード推奨",
       "default_rule": {
         "headline_rate": "1.5",
@@ -558,11 +881,26 @@
         "step2_detail": "吉野家は Olive 8.0% 対象外のため、1.0% 還元の楽天カード/楽天ペイを優先。",
         "step2_caution": "すき家と異なり Olive 対象外なので注意",
         "alt_note": "PayPayキャンペーンや楽天ポイント増量デーの対象時はそちらを優先",
-        "payment_methods": ["rakuten_card", "rakuten_pay", "rakuten_point", "vpoint", "paypay"],
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "rakuten_point",
+          "vpoint",
+          "paypay"
+        ],
         "recommended_apps": [
-          { "app_id": "rakuten_pay", "step_tag": "STEP 1/2" },
-          { "app_id": "vpass", "step_tag": "STEP 1" },
-          { "app_id": "paypay", "step_tag": "代替" }
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1/2"
+          },
+          {
+            "app_id": "vpass",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "paypay",
+            "step_tag": "代替"
+          }
         ]
       }
     },
@@ -571,7 +909,13 @@
       "name": "松屋",
       "short_name": "松屋",
       "category": "牛丼・飲食",
-      "keywords": ["松屋", "まつや", "matsuya", "松のや", "マイカリー食堂"],
+      "keywords": [
+        "松屋",
+        "まつや",
+        "matsuya",
+        "松のや",
+        "マイカリー食堂"
+      ],
       "badge": "楽天カード推奨",
       "default_rule": {
         "headline_rate": "1.5",
@@ -585,11 +929,26 @@
         "step2_detail": "通常 1.0% の楽天カードか、クーポン配布中の PayPay で支払う。",
         "step2_caution": "松屋は Olive 8.0% 対象外",
         "alt_note": "店頭券売機で PayPay が使えるためクーポン確認が有効",
-        "payment_methods": ["rakuten_card", "paypay", "dpoint", "ponta", "rakuten_point"],
+        "payment_methods": [
+          "rakuten_card",
+          "paypay",
+          "dpoint",
+          "ponta",
+          "rakuten_point"
+        ],
         "recommended_apps": [
-          { "app_id": "paypay", "step_tag": "STEP 2" },
-          { "app_id": "rakuten_pay", "step_tag": "代替" },
-          { "app_id": "dpoint", "step_tag": "STEP 1" }
+          {
+            "app_id": "paypay",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          },
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          }
         ]
       }
     },
@@ -598,7 +957,13 @@
       "name": "スターバックス",
       "short_name": "スタバ",
       "category": "カフェ",
-      "keywords": ["スターバックス", "スタバ", "starbucks", "すたば", "すたーばっくす"],
+      "keywords": [
+        "スターバックス",
+        "スタバ",
+        "starbucks",
+        "すたば",
+        "すたーばっくす"
+      ],
       "badge": "楽天カード推奨",
       "default_rule": {
         "headline_rate": "1.0",
@@ -612,10 +977,19 @@
         "step2_detail": "Olive 8.0% 対象外。通常還元 1.0% の楽天カードで直接決済またはチャージ。",
         "step2_caution": "ドトール系と異なり Olive 8.0% 対象外",
         "alt_note": "PayPayクーポンやキャンペーン開催時はそちらも確認",
-        "payment_methods": ["rakuten_card", "paypay"],
+        "payment_methods": [
+          "rakuten_card",
+          "paypay"
+        ],
         "recommended_apps": [
-          { "app_id": "google_wallet", "step_tag": "STEP 2" },
-          { "app_id": "paypay", "step_tag": "代替" }
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "paypay",
+            "step_tag": "代替"
+          }
         ]
       }
     },
@@ -624,7 +998,14 @@
       "name": "イオン",
       "short_name": "イオン",
       "category": "スーパー",
-      "keywords": ["イオン", "aeon", "いおん", "イオンスタイル", "マックスバリュ", "まいばすけっと"],
+      "keywords": [
+        "イオン",
+        "aeon",
+        "いおん",
+        "イオンスタイル",
+        "マックスバリュ",
+        "まいばすけっと"
+      ],
       "badge": "楽天カード推奨",
       "default_rule": {
         "headline_rate": "1.0",
@@ -638,10 +1019,18 @@
         "step2_detail": "基本還元率 1.0% の楽天カード（タッチまたは差し込み）で支払う。",
         "step2_caution": "Olive は通常 0.5% のため非推奨",
         "alt_note": "手持ちカード構成では楽天カード一択でシンプルに決済",
-        "payment_methods": ["rakuten_card"],
+        "payment_methods": [
+          "rakuten_card"
+        ],
         "recommended_apps": [
-          { "app_id": "google_wallet", "step_tag": "STEP 2" },
-          { "app_id": "rakuten_pay", "step_tag": "代替" }
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
         ]
       }
     },
@@ -650,7 +1039,12 @@
       "name": "ライフ",
       "short_name": "ライフ",
       "category": "スーパー",
-      "keywords": ["ライフ", "life", "らいふ", "セントラルスクエア"],
+      "keywords": [
+        "ライフ",
+        "life",
+        "らいふ",
+        "セントラルスクエア"
+      ],
       "badge": "楽天カード推奨",
       "default_rule": {
         "headline_rate": "1.5",
@@ -664,11 +1058,3946 @@
         "step2_detail": "基本還元率 1.0% の楽天カードで支払う。",
         "step2_caution": "クレジット払いでポイント提示ができるかを初回レジで確認",
         "alt_note": "食品のまとめ買い時はポイント倍付けデーのクーポンもチェック",
-        "payment_methods": ["rakuten_card", "dpoint", "ponta"],
+        "payment_methods": [
+          "rakuten_card",
+          "dpoint",
+          "ponta"
+        ],
         "recommended_apps": [
-          { "app_id": "dpoint", "step_tag": "STEP 1" },
-          { "app_id": "ponta", "step_tag": "STEP 1" },
-          { "app_id": "google_wallet", "step_tag": "STEP 2" }
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "ponta",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kfc",
+      "name": "ケンタッキーフライドチキン",
+      "short_name": "ケンタッキー",
+      "category": "ファストフード",
+      "keywords": [
+        "ケンタッキー",
+        "ケンタ",
+        "kfc",
+        "kentucky",
+        "けんたっきー",
+        "けんた",
+        "フライドチキン"
+      ],
+      "badge": "Olive 8%対象",
+      "default_rule": {
+        "headline_rate": "8.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "決済 8.0% ＋ 提示 0.5%",
+        "step1_title": "Ponta・楽天ポイントのいずれかを提示",
+        "step1_detail": "Ponta または楽天ポイントを提示（200円ごとに1pt）。公式アプリクーポンも併用可。",
+        "step1_optional": false,
+        "step2_title": "Olive スマホタッチ決済",
+        "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
+        "step2_caution": "カード現物タッチ・iD決済・差し込み決済は 8.0% 対象外",
+        "alt_note": "KFCネットオーダーは対象外の場合あり。店頭スマホタッチを優先",
+        "payment_methods": [
+          "olive_credit",
+          "vpoint",
+          "ponta",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "ponta",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kappazushi",
+      "name": "かっぱ寿司",
+      "short_name": "かっぱ寿司",
+      "category": "寿司・飲食",
+      "keywords": [
+        "かっぱ寿司",
+        "かっぱ",
+        "カッパ寿司",
+        "kappa",
+        "かっぱずし"
+      ],
+      "badge": "Olive 8%対象",
+      "default_rule": {
+        "headline_rate": "8.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "決済 8.0% ＋ 提示 0.5%",
+        "step1_title": "dポイントカードを提示",
+        "step1_detail": "dポイントカードを提示（200円税込ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "Olive スマホタッチ決済",
+        "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
+        "step2_caution": "カード現物タッチ・iD決済・差し込み決済は 8.0% 対象外",
+        "alt_note": "セルフレジのクレジットカード（タッチ）でスマホをかざす",
+        "payment_methods": [
+          "olive_credit",
+          "vpoint",
+          "dpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cocos",
+      "name": "ココス",
+      "short_name": "ココス",
+      "category": "ファミレス・飲食",
+      "keywords": [
+        "ココス",
+        "cocos",
+        "coco's",
+        "ここす"
+      ],
+      "badge": "Olive 8%対象",
+      "default_rule": {
+        "headline_rate": "8.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "決済 8.0% ＋ 提示 0.5%",
+        "step1_title": "楽天ポイント・dポイント・Vポイントのいずれかを提示",
+        "step1_detail": "楽天・d・Vポイントのいずれかを提示（200円税込ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "Olive スマホタッチ決済",
+        "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
+        "step2_caution": "カード現物タッチ・iD決済・差し込み決済は 8.0% 対象外",
+        "alt_note": "ココス公式アプリ（ココウェブ）のポイントとも併用可",
+        "payment_methods": [
+          "olive_credit",
+          "vpoint",
+          "rakuten_point",
+          "dpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dennys",
+      "name": "デニーズ",
+      "short_name": "デニーズ",
+      "category": "ファミレス・飲食",
+      "keywords": [
+        "デニーズ",
+        "dennys",
+        "denny's",
+        "でにーず"
+      ],
+      "badge": "Olive 8%対象",
+      "default_rule": {
+        "headline_rate": "8.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "Olive スマホタッチ 8.0%",
+        "step1_title": "ポイント提示不要",
+        "step1_detail": "共通ポイント提示は非対応。デニーズアプリのクーポン・ぷにを先にスキャン。",
+        "step1_optional": true,
+        "step2_title": "Olive スマホタッチ決済",
+        "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
+        "step2_caution": "カード現物タッチ・iD決済・差し込み決済は 8.0% 対象外",
+        "alt_note": "商業施設内のテナント店舗は対象外になる場合があるため初回は明細を確認",
+        "payment_methods": [
+          "olive_credit",
+          "vpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "vpass",
+            "step_tag": "確認"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bigboy",
+      "name": "ビッグボーイ",
+      "short_name": "ビッグボーイ",
+      "category": "ファミレス・飲食",
+      "keywords": [
+        "ビッグボーイ",
+        "bigboy",
+        "big boy",
+        "びっぐぼーい",
+        "ヴィクトリアステーション"
+      ],
+      "badge": "Olive 8%対象",
+      "default_rule": {
+        "headline_rate": "8.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "決済 8.0% ＋ 提示 0.5%",
+        "step1_title": "楽天ポイント・dポイント・Vポイントのいずれかを提示",
+        "step1_detail": "楽天・d・Vポイントのいずれかを提示（200円税込ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "Olive スマホタッチ決済",
+        "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
+        "step2_caution": "カード現物タッチ・iD決済・差し込み決済は 8.0% 対象外",
+        "alt_note": "商業施設内のテナント店舗は対象外になる場合があるため初回は明細を確認",
+        "payment_methods": [
+          "olive_credit",
+          "vpoint",
+          "rakuten_point",
+          "dpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seicomart",
+      "name": "セイコーマート",
+      "short_name": "セコマ",
+      "category": "コンビニ",
+      "keywords": [
+        "セイコーマート",
+        "セコマ",
+        "seicomart",
+        "せいこーまーと",
+        "せこま"
+      ],
+      "badge": "Olive 8%対象",
+      "default_rule": {
+        "headline_rate": "8.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "Olive スマホタッチ 8.0%",
+        "step1_title": "ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。ペコマカードをお持ちでない場合はそのまま決済。",
+        "step1_optional": true,
+        "step2_title": "Olive スマホタッチ決済",
+        "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
+        "step2_caution": "カード現物タッチ・iD決済・差し込み決済は 8.0% 対象外",
+        "alt_note": "商業施設内のテナント店舗は対象外になる場合があるため初回は明細を確認",
+        "payment_methods": [
+          "olive_credit",
+          "vpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "vpass",
+            "step_tag": "確認"
+          }
+        ]
+      }
+    },
+    {
+      "id": "poplar",
+      "name": "ポプラ",
+      "short_name": "ポプラ",
+      "category": "コンビニ",
+      "keywords": [
+        "ポプラ",
+        "poplar",
+        "ぽぷら",
+        "生活彩家"
+      ],
+      "badge": "Olive 8%対象",
+      "default_rule": {
+        "headline_rate": "8.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "決済 8.0% ＋ 提示 0.5%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイントカードを提示（100円〜200円ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "Olive スマホタッチ決済",
+        "step2_detail": "Google ウォレットの Visa のタッチ決済（クレジットモード）で支払う。",
+        "step2_caution": "カード現物タッチ・iD決済・差し込み決済は 8.0% 対象外",
+        "alt_note": "商業施設内のテナント店舗は対象外になる場合があるため初回は明細を確認",
+        "payment_methods": [
+          "olive_credit",
+          "vpoint",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily_yamazaki",
+      "name": "デイリーヤマザキ",
+      "short_name": "デイリー",
+      "category": "コンビニ",
+      "keywords": [
+        "デイリーヤマザキ",
+        "デイリー",
+        "daily yamazaki",
+        "でいりー",
+        "でいりーやまざき"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイントカードを提示（100円税抜ごとに1pt相当の場合あり）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "newdays",
+      "name": "NewDays",
+      "short_name": "NewDays",
+      "category": "コンビニ",
+      "keywords": [
+        "newdays",
+        "ニューデイズ",
+        "にゅーでいず",
+        "キオスク",
+        "kiosk"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。JRE POINT連携Suicaや楽天カードで決済。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seiyu",
+      "name": "西友",
+      "short_name": "西友",
+      "category": "スーパー",
+      "keywords": [
+        "西友",
+        "seiyu",
+        "せいゆう",
+        "サニー",
+        "リヴィン"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイントカードを提示（200円税抜ごとに1pt）。楽天カードでさらに上乗せ。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "itoyokado",
+      "name": "イトーヨーカドー",
+      "short_name": "ヨーカドー",
+      "category": "スーパー",
+      "keywords": [
+        "イトーヨーカドー",
+        "ヨーカドー",
+        "ito yokado",
+        "いとーよーかどー",
+        "よーかどー",
+        "ヨークマート"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。セブンマイルやアプリクーポンを確認。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gyomu_super",
+      "name": "業務スーパー",
+      "short_name": "業スー",
+      "category": "スーパー",
+      "keywords": [
+        "業務スーパー",
+        "業スー",
+        "ぎょうむすーぱー",
+        "ぎょうすー",
+        "gyomu"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。店舗によりクレカ非対応のFC店があるためレジ表示を確認。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "FC店舗によってクレカ・QR非対応の場合あり",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ok_store",
+      "name": "オーケー",
+      "short_name": "OKストア",
+      "category": "スーパー",
+      "keywords": [
+        "オーケー",
+        "okストア",
+        "ok",
+        "おーけー",
+        "オーケーストア"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "オーケークラブ会員の食料品3%相当割引は現金払い限定。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "食料品は「オーケークラブ会員＋現金（約3%割引）」が楽天カード（1.0%）より有利。非食品や会員カードなしは楽天カード。",
+        "step2_caution": "クレカ・QR決済時はオーケークラブの約3%割引が適用外",
+        "alt_note": "まとめ買いの食料品は現金割引とクレカ1%を比較して選択",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lopia",
+      "name": "ロピア",
+      "short_name": "ロピア",
+      "category": "スーパー",
+      "keywords": [
+        "ロピア",
+        "lopia",
+        "ろぴあ"
+      ],
+      "badge": "現金原則",
+      "default_rule": {
+        "headline_rate": "0.0",
+        "rate_unit": "%",
+        "rate_label": "現金原則",
+        "rate_breakdown": "現金払い中心（店舗により一部対応）",
+        "step1_title": "公式アプリ・会員証を確認（任意）",
+        "step1_detail": "ロピアは原則現金払い（一部ロピア公式アプリ内チャージ払い対応）。",
+        "step1_optional": true,
+        "step2_title": "現金払い推奨（クレカ/QR非対応店あり）",
+        "step2_detail": "クレジット・PayPay等は原則非対応のため現金を準備。",
+        "step2_caution": "100円硬貨（カート用）が必要な店舗が多いので注意",
+        "alt_note": "一部大型店・新店舗ではクレジット・アプリ決済を導入済みの場合あり",
+        "payment_methods": [
+          "rakuten_card",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "paypay",
+            "step_tag": "対応時"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "対応時"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seijo_ishii",
+      "name": "成城石井",
+      "short_name": "成城石井",
+      "category": "スーパー",
+      "keywords": [
+        "成城石井",
+        "せいじょういしい",
+        "seijoishii"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "dポイントカードを提示",
+        "step1_detail": "一部店舗でdポイント対応（レジ横マークを確認）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "dpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kaldi",
+      "name": "カルディコーヒーファーム",
+      "short_name": "カルディ",
+      "category": "スーパー",
+      "keywords": [
+        "カルディ",
+        "kaldi",
+        "かるでぃ",
+        "カルディコーヒーファーム"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。商業施設内は施設ポイントの提示を確認。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "heiwado",
+      "name": "平和堂（フレンドマート）",
+      "short_name": "平和堂",
+      "category": "スーパー",
+      "keywords": [
+        "平和堂",
+        "フレンドマート",
+        "アルプラザ",
+        "heiwado",
+        "へいわどう",
+        "ふれんどまーと"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。HOPカードをお持ちなら先に提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mandai",
+      "name": "万代",
+      "short_name": "万代",
+      "category": "スーパー",
+      "keywords": [
+        "万代",
+        "まんだい",
+        "mandai"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。万代ポイントカード／アプリがあれば提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "店舗によりクレカ不可・現金または万代Payのみの場合あり",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "valor",
+      "name": "バロー",
+      "short_name": "バロー",
+      "category": "スーパー",
+      "keywords": [
+        "バロー",
+        "valor",
+        "ばろー"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。ルビットアプリクーポンがあれば確認。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yaoko",
+      "name": "ヤオコー",
+      "short_name": "ヤオコー",
+      "category": "スーパー",
+      "keywords": [
+        "ヤオコー",
+        "yaoko",
+        "やおこー"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。ヤオコーカードがあれば先に提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "summit",
+      "name": "サミット",
+      "short_name": "サミット",
+      "category": "スーパー",
+      "keywords": [
+        "サミット",
+        "summit",
+        "さみっと",
+        "サミットストア"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。サミットポイントカードがあれば先に提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maruetsu",
+      "name": "マルエツ",
+      "short_name": "マルエツ",
+      "category": "スーパー",
+      "keywords": [
+        "マルエツ",
+        "maruetsu",
+        "まるえつ",
+        "マルエツプチ",
+        "リンコス"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "Vポイントカードを提示",
+        "step1_detail": "Vポイントカードを提示（200円税抜ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "vpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "vpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tokyu_store",
+      "name": "東急ストア",
+      "short_name": "東急ストア",
+      "category": "スーパー",
+      "keywords": [
+        "東急ストア",
+        "とうきゅうすとあ",
+        "tokyu store",
+        "プレッセ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイントカードを提示（200円税抜ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hankyu_oasis",
+      "name": "阪急オアシス・イズミヤ",
+      "short_name": "オアシス",
+      "category": "スーパー",
+      "keywords": [
+        "阪急オアシス",
+        "イズミヤ",
+        "オアシス",
+        "はんきゅうおあしす",
+        "いずみや",
+        "カナート"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。Sポイントカードがあれば先に提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "coop",
+      "name": "コープ（生協）",
+      "short_name": "コープ",
+      "category": "スーパー",
+      "keywords": [
+        "コープ",
+        "生協",
+        "coop",
+        "こーぷ",
+        "せいきょう",
+        "コープこうべ",
+        "コープみらい"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。組合員証アプリ・カードがあれば先に提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tsuruha",
+      "name": "ツルハドラッグ",
+      "short_name": "ツルハ",
+      "category": "ドラッグストア",
+      "keywords": [
+        "ツルハ",
+        "ツルハドラッグ",
+        "tsuruha",
+        "つるは",
+        "つるはどらっぐ",
+        "レデイ薬局",
+        "B&D"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイントカードを提示（200円税抜ごとに1pt）。ツルハ公式アプリと二重取り可。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sundrug",
+      "name": "サンドラッグ",
+      "short_name": "サンドラッグ",
+      "category": "ドラッグストア",
+      "keywords": [
+        "サンドラッグ",
+        "sundrug",
+        "さんどらっぐ",
+        "ドラッグトップス"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイントカードを提示（200円税抜ごとに1pt）。公式アプリとも併用可。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cosmos",
+      "name": "ディスカウントドラッグコスモス",
+      "short_name": "コスモス",
+      "category": "ドラッグストア",
+      "keywords": [
+        "コスモス",
+        "ドラッグコスモス",
+        "cosmos",
+        "こすもす",
+        "ディスカウントドラッグコスモス"
+      ],
+      "badge": "現金原則",
+      "default_rule": {
+        "headline_rate": "0.0",
+        "rate_unit": "%",
+        "rate_label": "現金原則",
+        "rate_breakdown": "現金払い中心（店舗により一部対応）",
+        "step1_title": "公式アプリ・会員証を確認（任意）",
+        "step1_detail": "コスモスは原則現金払いのみ（ポイントカードもなし）。",
+        "step1_optional": true,
+        "step2_title": "現金払い推奨（クレカ/QR非対応店あり）",
+        "step2_detail": "税込安値の現金専用モデルのため現金で支払う。",
+        "step2_caution": "クレジットカード・PayPay・楽天ペイは原則利用不可",
+        "alt_note": "一部大型店・新店舗ではクレジット・アプリ決済を導入済みの場合あり",
+        "payment_methods": [
+          "rakuten_card",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "paypay",
+            "step_tag": "対応時"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "対応時"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create_sd",
+      "name": "クリエイトSD",
+      "short_name": "クリエイト",
+      "category": "ドラッグストア",
+      "keywords": [
+        "クリエイト",
+        "クリエイトsd",
+        "create",
+        "くりえいと"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。クリエイト公式アプリ会員証を提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kusuri_aoki",
+      "name": "クスリのアオキ",
+      "short_name": "アオキ",
+      "category": "ドラッグストア",
+      "keywords": [
+        "クスリのアオキ",
+        "アオキ",
+        "aoki",
+        "くすりのあおき",
+        "あおき"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。Aoca公式アプリを提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tomods",
+      "name": "トモズ",
+      "short_name": "トモズ",
+      "category": "ドラッグストア",
+      "keywords": [
+        "トモズ",
+        "tomods",
+        "ともず",
+        "tomod's"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "Ponta・dポイント・Vポイントのいずれかを提示",
+        "step1_detail": "Ponta・d・Vポイントのいずれかを提示（200円税抜ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "ponta",
+          "dpoint",
+          "vpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "ponta",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kirindo",
+      "name": "キリン堂",
+      "short_name": "キリン堂",
+      "category": "ドラッグストア",
+      "keywords": [
+        "キリン堂",
+        "きりんどう",
+        "kirindo"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。キリン堂公式アプリ・クーポンを先に提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daikoku",
+      "name": "ダイコクドラッグ",
+      "short_name": "ダイコク",
+      "category": "ドラッグストア",
+      "keywords": [
+        "ダイコクドラッグ",
+        "ダイコク",
+        "daikoku",
+        "だいこく"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイントカードを提示（200円税抜ごとに1pt）。毎月特定日の割引デーも確認。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "komeda",
+      "name": "コメダ珈琲店",
+      "short_name": "コメダ",
+      "category": "カフェ",
+      "keywords": [
+        "コメダ",
+        "コメダ珈琲",
+        "コメダ珈琲店",
+        "komeda",
+        "こめだ",
+        "こめだこーひー"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。コメカ（KOMECA）や店舗クーポンがある場合は確認。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "楽天カード1.0%が基本。店舗によりPayPayクーポン対象の場合あり",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tullys",
+      "name": "タリーズコーヒー",
+      "short_name": "タリーズ",
+      "category": "カフェ",
+      "keywords": [
+        "タリーズ",
+        "タリーズコーヒー",
+        "tullys",
+        "tully's",
+        "たりーず"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "一部店舗で楽天ポイントカード対応（レジ横表示を確認）。タリーズカードも併用可。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saintmarc",
+      "name": "サンマルクカフェ",
+      "short_name": "サンマルク",
+      "category": "カフェ",
+      "keywords": [
+        "サンマルク",
+        "サンマルクカフェ",
+        "saintmarc",
+        "さんまるく",
+        "チョコクロ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイント・dポイントのいずれかを提示",
+        "step1_detail": "楽天ポイントまたは dポイントを提示（200円税込ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point",
+          "dpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pronto",
+      "name": "プロント",
+      "short_name": "プロント",
+      "category": "カフェ",
+      "keywords": [
+        "プロント",
+        "pronto",
+        "ぷろんと",
+        "キッサカバ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイントカードを提示（100円税抜ごとに1pt相当の場合あり）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "veloce",
+      "name": "カフェ・ベローチェ",
+      "short_name": "ベローチェ",
+      "category": "カフェ",
+      "keywords": [
+        "ベローチェ",
+        "カフェベローチェ",
+        "veloce",
+        "べろーちぇ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。ベローチェアプリクーポンがあれば提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hoshino",
+      "name": "星乃珈琲店",
+      "short_name": "星乃珈琲",
+      "category": "カフェ",
+      "keywords": [
+        "星乃珈琲",
+        "星乃珈琲店",
+        "ほしのこーひー",
+        "hoshino"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。店舗により現金のみの場合があるため事前確認。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ueshima",
+      "name": "上島珈琲店",
+      "short_name": "上島珈琲",
+      "category": "カフェ",
+      "keywords": [
+        "上島珈琲",
+        "上島珈琲店",
+        "うえしまこーひー",
+        "ueshima"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mister_donut",
+      "name": "ミスタードーナツ",
+      "short_name": "ミスド",
+      "category": "カフェ",
+      "keywords": [
+        "ミスタードーナツ",
+        "ミスド",
+        "mister donut",
+        "misdo",
+        "みすど",
+        "みすたーどーなつ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "dポイント・楽天ポイントのいずれかを提示",
+        "step1_detail": "dポイントまたは楽天ポイントを提示（100円税込ごとに1pt / 還元率1.0%相当の店舗あり）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "dpoint",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nakau",
+      "name": "なか卯",
+      "short_name": "なか卯",
+      "category": "牛丼・飲食",
+      "keywords": [
+        "なか卯",
+        "なかう",
+        "nakau"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイント・dポイント・Pontaのいずれかを提示",
+        "step1_detail": "券売機で楽天・d・Pontaポイントが選択可能（200円税込ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "すき家と異なりなか卯は Olive 8.0% 対象外",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point",
+          "dpoint",
+          "ponta"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "burger_king",
+      "name": "バーガーキング",
+      "short_name": "バーキン",
+      "category": "ファストフード",
+      "keywords": [
+        "バーガーキング",
+        "バーキン",
+        "burger king",
+        "burgerking",
+        "ばーがーきんぐ",
+        "ばーきん"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。公式アプリのモバイルオーダー・クーポンを確認。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "Olive 8.0% 対象外のため楽天カード（1.0%）またはモバイルオーダー",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lotteria",
+      "name": "ロッテリア・ゼッテリア",
+      "short_name": "ロッテリア",
+      "category": "ファストフード",
+      "keywords": [
+        "ロッテリア",
+        "ゼッテリア",
+        "lotteria",
+        "zetteria",
+        "ろってりあ",
+        "ぜってりあ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "Vポイント・dポイント・楽天ポイントのいずれかを提示",
+        "step1_detail": "V・d・楽天ポイントのいずれかを提示（店舗・ブランドにより対応が異なる場合あり）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "vpoint",
+          "dpoint",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "vpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "subway",
+      "name": "サブウェイ",
+      "short_name": "サブウェイ",
+      "category": "ファストフード",
+      "keywords": [
+        "サブウェイ",
+        "subway",
+        "さぶうぇい"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sushiro",
+      "name": "スシロー",
+      "short_name": "スシロー",
+      "category": "寿司・飲食",
+      "keywords": [
+        "スシロー",
+        "すしろー",
+        "sushiro"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。セルフレジで楽天カードまたはPayPayで決済。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "はま寿司・かっぱ寿司と異なりスシローは Olive 8.0% 対象外",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kurazushi",
+      "name": "くら寿司",
+      "short_name": "くら寿司",
+      "category": "寿司・飲食",
+      "keywords": [
+        "くら寿司",
+        "くらずし",
+        "kurazushi",
+        "クラズシ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイントカードを提示（200円税込ごとに1pt）。セルフレジでスキャン可能。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "はま寿司と異なりくら寿司は Olive 8.0% 対象外",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "marugame",
+      "name": "丸亀製麺",
+      "short_name": "丸亀製麺",
+      "category": "うどん・麺類",
+      "keywords": [
+        "丸亀製麺",
+        "丸亀",
+        "まるがめ",
+        "まるがめせいめん",
+        "marugame"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。丸亀製麺アプリのレシートQRクーポンを必ず確認。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "PayPayクーポンやd払いキャンペーン対象時はそちらも比較",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hanamaru",
+      "name": "はなまるうどん",
+      "short_name": "はなまる",
+      "category": "うどん・麺類",
+      "keywords": [
+        "はなまるうどん",
+        "はなまる",
+        "hanamaru"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "dポイント・楽天ポイントのいずれかを提示",
+        "step1_detail": "dポイントまたは楽天ポイントを提示（100円税抜ごとに1pt相当の場合あり）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "dpoint",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ohsho",
+      "name": "餃子の王将",
+      "short_name": "餃子の王将",
+      "category": "中華・飲食",
+      "keywords": [
+        "餃子の王将",
+        "王将",
+        "おうしょう",
+        "ぎょうざのおうしょう",
+        "ohsho"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。ぎょうざ倶楽部会員証やアプリクーポンがあれば提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "一部店舗ではキャッシュレス・クレカ非対応の場合あり",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hidakaya",
+      "name": "日高屋",
+      "short_name": "日高屋",
+      "category": "中華・飲食",
+      "keywords": [
+        "日高屋",
+        "ひだかや",
+        "hidakaya"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tenkaippin",
+      "name": "天下一品",
+      "short_name": "天一",
+      "category": "ラーメン・麺類",
+      "keywords": [
+        "天下一品",
+        "天一",
+        "てんいち",
+        "てんかいっぴん",
+        "tenkaippin"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。店舗により現金のみの場合あり。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cocoichi",
+      "name": "CoCo壱番屋（ココイチ）",
+      "short_name": "ココイチ",
+      "category": "カレー・飲食",
+      "keywords": [
+        "coco壱番屋",
+        "ココイチ",
+        "ここいち",
+        "cocoichi",
+        "カレーハウスcoco壱番屋"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイントカードを提示（200円税抜ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "royal_host",
+      "name": "ロイヤルホスト",
+      "short_name": "ロイホ",
+      "category": "ファミレス・飲食",
+      "keywords": [
+        "ロイヤルホスト",
+        "ロイホ",
+        "royal host",
+        "ろいやるほすと",
+        "ろいほ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイントカードを提示（200円税込ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "すかいらーく・サイゼリヤと異なり Olive 8.0% 対象外",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bikkuri_donkey",
+      "name": "びっくりドンキー",
+      "short_name": "びくドン",
+      "category": "ファミレス・飲食",
+      "keywords": [
+        "びっくりドンキー",
+        "びくドン",
+        "びくどん",
+        "びっくりどんきー",
+        "bikkuri donkey"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "dポイント・Pontaのいずれかを提示",
+        "step1_detail": "一部店舗でdポイント等に対応。公式アプリ（もぐチャレ等）もチェック。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "FC店舗により決済手段・ポイント対応が異なる場合あり",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "dpoint",
+          "ponta"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kamakura_pasta",
+      "name": "鎌倉パスタ",
+      "short_name": "鎌倉パスタ",
+      "category": "ファミレス・飲食",
+      "keywords": [
+        "鎌倉パスタ",
+        "かまくらぱすた",
+        "kamakura pasta"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "dポイント・楽天ポイントのいずれかを提示",
+        "step1_detail": "店舗によりdポイント・楽天ポイント対応（会計前にレジで確認）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "dpoint",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gyukaku",
+      "name": "牛角",
+      "short_name": "牛角",
+      "category": "焼肉・飲食",
+      "keywords": [
+        "牛角",
+        "ぎゅうかく",
+        "gyukaku"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "Vポイント・楽天ポイントのいずれかを提示",
+        "step1_detail": "一部店舗でVポイント・楽天ポイント対応。公式アプリ割引クーポンを確認。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "vpoint",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "vpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yakiniku_king",
+      "name": "焼肉きんぐ",
+      "short_name": "焼肉きんぐ",
+      "category": "焼肉・飲食",
+      "keywords": [
+        "焼肉きんぐ",
+        "きんぐ",
+        "やきにくきんぐ",
+        "yakiniku king"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。公式アプリクーポン・EPARK等を確認。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "torikizoku",
+      "name": "鳥貴族",
+      "short_name": "鳥貴族",
+      "category": "居酒屋・飲食",
+      "keywords": [
+        "鳥貴族",
+        "トリキ",
+        "とりき",
+        "とりきぞく",
+        "torikizoku"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hottomotto",
+      "name": "ほっともっと",
+      "short_name": "ほっともっと",
+      "category": "弁当",
+      "keywords": [
+        "ほっともっと",
+        "hottomotto",
+        "ホットモット"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。My Hotto Mottoアプリ会員証があれば提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "origin_bento",
+      "name": "オリジン弁当・キッチンオリジン",
+      "short_name": "オリジン",
+      "category": "弁当",
+      "keywords": [
+        "オリジン弁当",
+        "キッチンオリジン",
+        "オリジン",
+        "おりじん",
+        "origin"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yodobashi",
+      "name": "ヨドバシカメラ",
+      "short_name": "ヨドバシ",
+      "category": "家電量販店",
+      "keywords": [
+        "ヨドバシカメラ",
+        "ヨドバシ",
+        "yodobashi",
+        "よどばし",
+        "よどばしかめら"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。ゴールドポイントカードを必ず先に提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "通常ポイント10%対象商品は現金10%・楽天カード8%+1%=9%相当。ポイント対象外品や実質比較で選択。",
+        "step2_caution": "他社クレカ払い時はヨドバシポイントが10%→8%に下がる商品が多い",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bic_camera",
+      "name": "ビックカメラ",
+      "short_name": "ビックカメラ",
+      "category": "家電量販店",
+      "keywords": [
+        "ビックカメラ",
+        "コジマ",
+        "ソフマップ",
+        "bic camera",
+        "biccamera",
+        "びっくかめら",
+        "こじま",
+        "そふまっぷ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイント提示（8%還元）かビックポイント（10%等）のどちらか有利な方を提示。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "楽天カード1.0%で支払う際、他社クレカ払いだとビックポイントが2%減る商品があるため実質還元率を比較。",
+        "step2_caution": "ビックポイントと楽天ポイントは併用不可（どちらか1つ）",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yamada_denki",
+      "name": "ヤマダデンキ",
+      "short_name": "ヤマダ",
+      "category": "家電量販店",
+      "keywords": [
+        "ヤマダデンキ",
+        "ヤマダ電機",
+        "ヤマダ",
+        "yamada",
+        "やまだ",
+        "やまだでんき",
+        "テックランド",
+        "LABI"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。ヤマダデジタル会員アプリを提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "クレカ払い時に店舗ポイント率が2%下がる商品あり",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edion",
+      "name": "エディオン",
+      "short_name": "エディオン",
+      "category": "家電量販店",
+      "keywords": [
+        "エディオン",
+        "edion",
+        "えでぃおん",
+        "100満ボルト"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "dポイント・楽天ポイント・Vポイントのいずれかを提示",
+        "step1_detail": "d・楽天・Vポイントのいずれかを提示（エディオンポイントとの併用可否を確認）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "dポイント・楽天ポイントの大型キャンペーン対象になりやすい家電量販店",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "dpoint",
+          "rakuten_point",
+          "vpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ks_denki",
+      "name": "ケーズデンキ",
+      "short_name": "ケーズ",
+      "category": "家電量販店",
+      "keywords": [
+        "ケーズデンキ",
+        "ケーズ",
+        "k'sデンキ",
+        "ksdenki",
+        "けーずでんき",
+        "けーず"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。あんしんパスポートアプリ（現金値引き）を提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "値引き後価格が同じため楽天カード（1.0%）で支払いやすい",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "joshin",
+      "name": "ジョーシン（上新電機）",
+      "short_name": "ジョーシン",
+      "category": "家電量販店",
+      "keywords": [
+        "ジョーシン",
+        "上新電機",
+        "joshin",
+        "じょーしん"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイント・dポイント・Pontaのいずれかを提示",
+        "step1_detail": "楽天・d・Pontaポイントのいずれかを提示（ジョーシンポイントとの同時付与条件を確認）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point",
+          "dpoint",
+          "ponta"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nojima",
+      "name": "ノジマ",
+      "short_name": "ノジマ",
+      "category": "家電量販店",
+      "keywords": [
+        "ノジマ",
+        "nojima",
+        "のじま"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "dポイント・Vポイントのいずれかを提示",
+        "step1_detail": "ノジマモバイル会員証を提示。dポイント・Vポイントキャンペーン対象時を確認。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "dpoint",
+          "vpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daiso",
+      "name": "ダイソー",
+      "short_name": "ダイソー",
+      "category": "100均・雑貨",
+      "keywords": [
+        "ダイソー",
+        "daiso",
+        "だいそー",
+        "スタンダードプロダクツ",
+        "threeppy"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。セルフレジでも楽天カード・PayPay対応店舗が増加中。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "商業施設内テナントは施設ポイント付与を確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seria",
+      "name": "セリア",
+      "short_name": "セリア",
+      "category": "100均・雑貨",
+      "keywords": [
+        "セリア",
+        "seria",
+        "せりあ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "有人レジは現金のみの店舗もあるためセルフレジ・店頭表示を確認",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cando",
+      "name": "キャンドゥ",
+      "short_name": "キャンドゥ",
+      "category": "100均・雑貨",
+      "keywords": [
+        "キャンドゥ",
+        "can do",
+        "cando",
+        "きゃんどぅ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "muji",
+      "name": "無印良品",
+      "short_name": "無印良品",
+      "category": "雑貨・衣料",
+      "keywords": [
+        "無印良品",
+        "無印",
+        "muji",
+        "むじるし",
+        "むじ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。MUJI passportアプリ（マイル）を先に提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uniqlo",
+      "name": "ユニクロ",
+      "short_name": "ユニクロ",
+      "category": "衣料・アパレル",
+      "keywords": [
+        "ユニクロ",
+        "uniqlo",
+        "ゆにくろ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。ユニクロアプリ会員証を提示（抽選・履歴用）。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "PayPayクーポン配布時やオンライン購入キャンペーンも確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gu",
+      "name": "ジーユー（GU）",
+      "short_name": "GU",
+      "category": "衣料・アパレル",
+      "keywords": [
+        "gu",
+        "ジーユー",
+        "じーゆー"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。GUアプリ会員証を提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nitori",
+      "name": "ニトリ",
+      "short_name": "ニトリ",
+      "category": "家具・ホーム",
+      "keywords": [
+        "ニトリ",
+        "nitori",
+        "にとり",
+        "デコホーム"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。ニトリアプリ会員証を必ず提示（100円税抜ごとに1〜2pt）。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "loft",
+      "name": "ロフト",
+      "short_name": "ロフト",
+      "category": "雑貨",
+      "keywords": [
+        "ロフト",
+        "loft",
+        "ろふと"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。ロフトアプリで割引クーポン有無を確認。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hands",
+      "name": "ハンズ",
+      "short_name": "ハンズ",
+      "category": "雑貨",
+      "keywords": [
+        "ハンズ",
+        "東急ハンズ",
+        "hands",
+        "はんず",
+        "とうきゅうはんず"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "一部店舗で楽天ポイントカード対応。ハンズクラブアプリと併用可否を確認。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "donki",
+      "name": "ドン・キホーテ",
+      "short_name": "ドンキ",
+      "category": "ディスカウント",
+      "keywords": [
+        "ドンキホーテ",
+        "ドン・キホーテ",
+        "ドンキ",
+        "don quijote",
+        "donki",
+        "どんき",
+        "メガドンキ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。majicaアプリクーポンがあれば先に提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cainz",
+      "name": "カインズ",
+      "short_name": "カインズ",
+      "category": "ホームセンター",
+      "keywords": [
+        "カインズ",
+        "カインズホーム",
+        "cainz",
+        "かいんず"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。カインズアプリ会員証を提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kohnan",
+      "name": "コーナン",
+      "short_name": "コーナン",
+      "category": "ホームセンター",
+      "keywords": [
+        "コーナン",
+        "ホームセンターコーナン",
+        "kohnan",
+        "こーなん",
+        "コーナンpro"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイントカードを提示",
+        "step1_detail": "楽天ポイントカードを提示（200円税抜ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shimamura",
+      "name": "しまむら",
+      "short_name": "しまむら",
+      "category": "衣料・アパレル",
+      "keywords": [
+        "しまむら",
+        "アベイル",
+        "バースデイ",
+        "shimamura",
+        "あべいる",
+        "ばーすでい"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。しまむらアプリ会員証があれば提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "abc_mart",
+      "name": "ABCマート",
+      "short_name": "ABCマート",
+      "category": "靴・アパレル",
+      "keywords": [
+        "abcマート",
+        "abc-mart",
+        "abcmart",
+        "エービーシーマート",
+        "えーびーしーまーと"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。ABC-MARTアプリポイントを提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kinokuniya",
+      "name": "紀伊國屋書店",
+      "short_name": "紀伊國屋",
+      "category": "書店",
+      "keywords": [
+        "紀伊國屋書店",
+        "紀伊國屋",
+        "きのくにや",
+        "kinokuniya"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "Vポイントカードを提示",
+        "step1_detail": "店舗によりVポイント・紀伊國屋ポイントに対応（レジで確認）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "vpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "vpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maruzen_junkudo",
+      "name": "丸善・ジュンク堂書店",
+      "short_name": "丸善・ジュンク",
+      "category": "書店",
+      "keywords": [
+        "丸善",
+        "ジュンク堂",
+        "ジュンク堂書店",
+        "maruzen",
+        "junkudo",
+        "まるぜん",
+        "じゅんくどう"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "dポイント・Ponta・楽天ポイントのいずれかを提示",
+        "step1_detail": "honto・d・Ponta・楽天ポイント（店舗ごとに対応確認）を提示。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "dpoint",
+          "ponta",
+          "rakuten_point"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tsutaya",
+      "name": "TSUTAYA",
+      "short_name": "TSUTAYA",
+      "category": "書店・レンタル",
+      "keywords": [
+        "tsutaya",
+        "ツタヤ",
+        "つたや",
+        "蔦屋書店"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "Vポイントカードを提示",
+        "step1_detail": "Vポイントカードを提示（200円税抜ごとに1pt）。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "vpoint"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "vpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bookoff",
+      "name": "ブックオフ",
+      "short_name": "ブックオフ",
+      "category": "リユース・書店",
+      "keywords": [
+        "ブックオフ",
+        "bookoff",
+        "book off",
+        "ぶっくおふ"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。ブックオフ公式アプリを提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "toho_cinemas",
+      "name": "TOHOシネマズ",
+      "short_name": "TOHOシネマ",
+      "category": "映画・エンタメ",
+      "keywords": [
+        "tohoシネマズ",
+        "toho",
+        "トーホーシネマズ",
+        "とーほーしねまず",
+        "東宝"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。シネマイレージカードを提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "オンライン予約も楽天カード1.0%で決済",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jankara",
+      "name": "ジャンカラ",
+      "short_name": "ジャンカラ",
+      "category": "カラオケ・エンタメ",
+      "keywords": [
+        "ジャンカラ",
+        "じゃんから",
+        "jankara"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。すぐカラ・アプリ決済でも楽天カードを指定。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kaikatsu",
+      "name": "快活CLUB",
+      "short_name": "快活CLUB",
+      "category": "ネットカフェ・エンタメ",
+      "keywords": [
+        "快活club",
+        "快活クラブ",
+        "快活",
+        "かいかつ",
+        "kaikatsu"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。快活CLUBアプリ会員証を提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "takashimaya",
+      "name": "高島屋",
+      "short_name": "高島屋",
+      "category": "百貨店",
+      "keywords": [
+        "高島屋",
+        "タカシマヤ",
+        "takashimaya",
+        "たかしまや"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "dポイント・Pontaのいずれかを提示",
+        "step1_detail": "店舗・売場によりdポイント・Ponta等の対応を確認。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "dpoint",
+          "ponta"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "dpoint",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daimaru",
+      "name": "大丸・松坂屋",
+      "short_name": "大丸・松坂屋",
+      "category": "百貨店",
+      "keywords": [
+        "大丸",
+        "松坂屋",
+        "daimaru",
+        "matsuzakaya",
+        "だいまる",
+        "まつざかや"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.5",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "提示 0.5% ＋ 楽天カード 1.0%",
+        "step1_title": "楽天ポイント・dポイント・Pontaのいずれかを提示",
+        "step1_detail": "楽天ポイント・dポイント・Ponta（一部売場・対象条件あり）を提示。",
+        "step1_optional": false,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay",
+          "rakuten_point",
+          "dpoint",
+          "ponta"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "STEP 1"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mitsukoshi_isetan",
+      "name": "三越・伊勢丹",
+      "short_name": "三越・伊勢丹",
+      "category": "百貨店",
+      "keywords": [
+        "三越",
+        "伊勢丹",
+        "mitsukoshi",
+        "isetan",
+        "みつこし",
+        "いせたん"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。エムアイカード以外のクレカは楽天カード（1.0%）。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hankyu_dept",
+      "name": "阪急百貨店・阪神百貨店",
+      "short_name": "阪急・阪神",
+      "category": "百貨店",
+      "keywords": [
+        "阪急百貨店",
+        "阪神百貨店",
+        "阪急うめだ",
+        "はんきゅうひゃっかてん",
+        "はんしんひゃっかてん"
+      ],
+      "badge": "楽天カード推奨",
+      "default_rule": {
+        "headline_rate": "1.0",
+        "rate_unit": "%",
+        "rate_label": "最大還元率",
+        "rate_breakdown": "楽天カード 1.0%",
+        "step1_title": "共通ポイント提示不要",
+        "step1_detail": "共通4大ポイントは非対応。Sポイント対象の場合はカード・アプリを提示。",
+        "step1_optional": true,
+        "step2_title": "楽天カード（または楽天ペイ）",
+        "step2_detail": "Olive 8% 対象外のため、基本 1.0% の楽天カードを優先。PayPayクーポン時は PayPay と比較。",
+        "step2_caution": "Olive は対象外店舗のため通常 0.5% 還元になる点に注意",
+        "alt_note": "店舗アプリクーポンや PayPay クーポン配布時は併用・上乗せを確認",
+        "payment_methods": [
+          "rakuten_card",
+          "rakuten_pay",
+          "paypay"
+        ],
+        "recommended_apps": [
+          {
+            "app_id": "google_wallet",
+            "step_tag": "STEP 2"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          }
         ]
       }
     },
@@ -677,7 +5006,20 @@
       "name": "個人店・一般店舗",
       "short_name": "個人店・一般",
       "category": "一般・個人店",
-      "keywords": ["個人店", "一般", "その他", "居酒屋", "ラーメン", "定食", "パン屋", "美容室", "病院", "クリニック", "other", "generic"],
+      "keywords": [
+        "個人店",
+        "一般",
+        "その他",
+        "居酒屋",
+        "ラーメン",
+        "定食",
+        "パン屋",
+        "美容室",
+        "病院",
+        "クリニック",
+        "other",
+        "generic"
+      ],
       "badge": "基本ルール",
       "default_rule": {
         "headline_rate": "1.0",
@@ -691,11 +5033,24 @@
         "step2_detail": "クレカ対応店なら楽天カード（1.0%）。QRのみ・個人店・クーポン対象店は PayPay。",
         "step2_caution": "Olive は対象外店舗だと 0.5% 還元になるため注意",
         "alt_note": "自治体キャンペーンや PayPay クーポンがある場合は PayPay が最優先",
-        "payment_methods": ["rakuten_card", "paypay", "rakuten_pay"],
+        "payment_methods": [
+          "rakuten_card",
+          "paypay",
+          "rakuten_pay"
+        ],
         "recommended_apps": [
-          { "app_id": "paypay", "step_tag": "QR時" },
-          { "app_id": "rakuten_pay", "step_tag": "代替" },
-          { "app_id": "google_wallet", "step_tag": "タッチ時" }
+          {
+            "app_id": "paypay",
+            "step_tag": "QR時"
+          },
+          {
+            "app_id": "rakuten_pay",
+            "step_tag": "代替"
+          },
+          {
+            "app_id": "google_wallet",
+            "step_tag": "タッチ時"
+          }
         ]
       }
     }

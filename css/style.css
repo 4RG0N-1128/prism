@@ -2140,6 +2140,384 @@ a {
   background: var(--surface-control);
 }
 
+/* Geo step progress chips inside Nearby Panel */
+.nearby-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nearby-submeta {
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+  line-height: 1.3;
+}
+
+.geo-steps-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.geo-step-chip {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2.5px 8px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.geo-step-chip.is-active {
+  background: var(--surface-control);
+  box-shadow: var(--surface-rim);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.geo-step-chip.is-done {
+  background: var(--surface-control);
+  color: var(--text-secondary);
+}
+
+/* Search AI Lookup & Branch Tag */
+.search-option-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.search-option-tag {
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--surface-control);
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.search-extra-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 7px;
+  border-top: 0.5px solid var(--hairline);
+}
+
+.search-extra-actions.is-standalone {
+  margin-top: 0;
+  padding: 4px 2px 2px;
+  border-top: none;
+}
+
+.search-empty-note {
+  margin: 0 2px 2px;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.search-ai-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-chip);
+  background: var(--primary-btn-bg);
+  color: var(--primary-btn-fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.search-ai-btn-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.search-ai-btn-main span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-ai-btn-meta {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.78;
+  flex-shrink: 0;
+}
+
+/* Hero AI Lookup & Fallback Bar */
+.hero-ai-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+  padding-top: 11px;
+  border-top: 0.5px solid var(--hairline);
+}
+
+.hero-ai-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.hero-ai-note {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.hero-ai-error {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--danger-fg);
+}
+
+.hero-ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Featured Campaign Card (1st Route Linked) */
+.campaign-card.is-featured {
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  background-color: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.62),
+    inset 1px 0 0.5px rgba(255, 255, 255, 0.24),
+    0 12px 30px rgba(0, 0, 0, 0.46);
+  padding: 15px 16px 14px;
+}
+
+html[data-theme='light'] .campaign-card.is-featured {
+  border: 1.5px solid rgba(15, 23, 42, 0.22);
+  background-color: rgba(255, 255, 255, 0.86);
+  box-shadow:
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
+    0 10px 26px rgba(15, 23, 42, 0.12);
+}
+
+.featured-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.featured-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2.5px 8px;
+  border-radius: 6px;
+  background: var(--primary-btn-bg);
+  color: var(--primary-btn-fg);
+  white-space: nowrap;
+}
+
+.featured-pill.is-soft {
+  background: var(--surface-strong);
+  color: var(--text-primary);
+  box-shadow: var(--surface-rim);
+}
+
+.featured-benefit-badge {
+  font-variant-numeric: tabular-nums;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 3.5px 10px;
+  border-radius: 7px;
+  background: var(--primary-btn-bg);
+  color: var(--primary-btn-fg);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.featured-link-meta {
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.campaign-title.is-featured-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.campaign-footer.is-featured-footer {
+  padding-top: 11px;
+}
+
+.featured-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: var(--radius-chip);
+  background: var(--primary-btn-bg);
+  color: var(--primary-btn-fg);
+  white-space: nowrap;
+}
+
+/* Collapsible Secondary Campaigns (Compact List) */
+.other-campaigns-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: var(--radius-control);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.other-campaigns-note {
+  margin: 0 2px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.compact-campaigns-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campaign-compact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.compact-row-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.compact-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.compact-benefit {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.compact-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.compact-row-action {
+  flex-shrink: 0;
+}
+
+.compact-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--surface-control);
+  box-shadow: var(--surface-rim);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Settings AI Key Section */
+.settings-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.settings-status-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.settings-status-badge.is-set {
+  background: var(--surface-strong);
+  color: var(--text-primary);
+  box-shadow: var(--surface-rim);
+}
+
+.ai-key-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.text-btn.is-primary-lite {
+  background: var(--primary-btn-bg);
+  color: var(--primary-btn-fg);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.text-btn.is-danger-lite {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  border: 1px solid var(--danger-border);
+  box-shadow: none;
+}
+
+.ai-cache-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-liquid],
   .sliding-lens,

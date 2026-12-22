@@ -1,8 +1,10 @@
 /**
- * Android direct app launcher using Intent URIs without Play Store fallback.
- * - Never appends S.browser_fallback_url so installed apps launch directly
+ * Android direct app launcher using CATEGORY_BROWSABLE Intent URIs.
+ * - Uses ACTION_VIEW + CATEGORY_BROWSABLE so Android Chrome / WebAPK
+ *   ExternalNavigationHandler resolves and launches installed apps in one tap.
+ * - Omits S.browser_fallback_url by default so installed apps launch directly
  *   without erroneously bouncing to Google Play or a web page.
- * - Uses native anchor (<a href="intent://...">) navigation on Android devices.
+ *   Only apps explicitly marked with include_fallback_in_intent: true append it.
  * - Shows a preview toast on non-Android environments (e.g., desktop browsers).
  */
 
@@ -13,12 +15,26 @@ export function isAndroidDevice() {
 export function buildAndroidIntentUri(app) {
   if (!app || !app.package) return '#';
   const pkg = String(app.package).trim();
+
   if (app.intent_scheme) {
     const scheme = String(app.intent_scheme).trim();
     const host = app.intent_host ? String(app.intent_host).trim() : '';
-    return `intent://${host}#Intent;scheme=${scheme};package=${pkg};end`;
+    const rawPath = app.intent_path ? String(app.intent_path).trim() : '';
+    const path = rawPath ? (rawPath.startsWith('/') ? rawPath : `/${rawPath}`) : '';
+    const authorityAndPath = host ? `${host}${path}` : '';
+
+    let uri = `intent://${authorityAndPath}#Intent;scheme=${scheme};package=${pkg};action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE`;
+    if (app.include_fallback_in_intent === true && app.fallback_url) {
+      uri += `;S.browser_fallback_url=${encodeURIComponent(String(app.fallback_url).trim())}`;
+    }
+    return `${uri};end`;
   }
-  return `intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${pkg};end`;
+
+  let fallbackUri = `intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${pkg}`;
+  if (app.include_fallback_in_intent === true && app.fallback_url) {
+    fallbackUri += `;S.browser_fallback_url=${encodeURIComponent(String(app.fallback_url).trim())}`;
+  }
+  return `${fallbackUri};end`;
 }
 
 export function handleAppLaunch(event, app, onPreviewFallback, customFallbackUrl = '') {

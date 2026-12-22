@@ -4,9 +4,18 @@ import {
   resolveMerchantRule,
   filterCampaignsForMerchant,
   buildRankedPaymentRoutes,
+  splitCampaignsForTopRoute,
+  normalizeText,
   formatShortDate,
   formatRate
 } from './engine.js';
+import {
+  getAiCacheCount,
+  clearAiMerchantCache,
+  getCachedAiMerchant,
+  searchCachedAiMerchants,
+  lookupMerchantWithGemini
+} from './ai-lookup.js';
 import { findNearbyMerchants, formatDistance } from './geo.js';
 import { buildAndroidIntentUri, handleAppLaunch, isAndroidDevice } from './launcher.js';
 import { initLiquidInteractions, moveSlidingLens, pulseGlassRefraction } from './liquid.js';
@@ -19,6 +28,10 @@ import {
   applyTheme,
   loadShortcutSort,
   saveShortcutSort,
+  loadGeminiApiKey,
+  saveGeminiApiKey,
+  hasGeminiApiKey,
+  normalizeVpointDockTarget,
   loadStoreConfig,
   saveStoreConfig,
   resetStoreConfig,
@@ -49,6 +62,12 @@ const state = {
   activeRouteIndex: 0,
   preview20th: false,
   geoStatus: 'idle', // idle | loading | ready | empty | error
+  geoStep: 'idle', // idle | locating | locating_fallback | matching | done | error
+  geoCoords: null,
+  geoFallbackUsed: false,
+  geoOverpassFailed: false,
+  geoMatchedCount: 0,
+  geoTotalPois: 0,
   geoErrorTitle: '',
   geoMessage: '',
   geoErrorDismissed: false,
@@ -57,6 +76,10 @@ const state = {
   searchQuery: '',
   searchOpen: false,
   searchHighlightIndex: -1,
+  activeAiMerchant: null,
+  aiLookupLoading: false,
+  aiLookupError: '',
+  otherCampaignsOpen: false,
   currentMatchedCampaigns: [],
   currentRankedRoutes: [],
   resetConfirming: false,
@@ -78,6 +101,9 @@ function escapeHtml(value = '') {
 }
 
 function getMerchantById(id) {
+  if (state.activeAiMerchant && state.activeAiMerchant.id === id) {
+    return state.activeAiMerchant;
+  }
   return state.rules?.merchants?.find((m) => m.id === id) || null;
 }
 
@@ -86,7 +112,7 @@ function getAppById(id) {
 }
 
 function getVpointDockAppId() {
-  return state.storeConfig?.vpointDockTarget === 'vpass' ? 'vpass' : 'vpoint';
+  return normalizeVpointDockTarget(state.storeConfig?.vpointDockTarget);
 }
 
 function getDockSlotApp(slotId) {
@@ -132,18 +158,25 @@ function getDisplayedShortcutIds() {
 }
 
 function selectMerchant(merchantId, options = {}) {
-  const merchant = getMerchantById(merchantId);
+  if (options.aiMerchant) {
+    state.activeAiMerchant = options.aiMerchant;
+  }
+  const merchant = options.aiMerchant || getMerchantById(merchantId);
   if (!merchant) return;
 
+  const nextCustomLabel = merchant.isAiResult ? null : (options.customLabel || null);
   const changed =
     state.activeMerchantId !== merchant.id ||
-    state.activeCustomLabel !== (options.customLabel || null);
+    state.activeCustomLabel !== nextCustomLabel;
 
   state.activeMerchantId = merchant.id;
-  state.activeCustomLabel = options.customLabel || null;
+  state.activeCustomLabel = nextCustomLabel;
+  if (!merchant.isAiResult && options.clearAi !== false) {
+    state.activeAiMerchant = null;
+  }
   if (typeof options.distance === 'number') {
     state.activeDistance = options.distance;
-  } else if (typeof state.merchantDistances[merchant.id] === 'number' && !options.customLabel) {
+  } else if (typeof state.merchantDistances[merchant.id] === 'number' && !nextCustomLabel && !merchant.isAiResult) {
     state.activeDistance = state.merchantDistances[merchant.id];
   } else {
     state.activeDistance = null;
@@ -154,6 +187,10 @@ function selectMerchant(merchantId, options = {}) {
   state.searchQuery = '';
   state.searchHighlightIndex = -1;
   state.swipeDir = options.swipeDir || null;
+  if (changed) {
+    state.otherCampaignsOpen = false;
+    state.aiLookupError = '';
+  }
 
   if (options.closeNearby) {
     state.nearbyOpen = false;
@@ -165,11 +202,16 @@ function selectMerchant(merchantId, options = {}) {
   }
 
   try {
-    localStorage.setItem(STORAGE_KEYS.lastMerchant, merchant.id);
-    if (state.activeCustomLabel) {
-      localStorage.setItem(STORAGE_KEYS.lastPoiLabel, state.activeCustomLabel);
+    if (merchant.isAiResult) {
+      localStorage.setItem(STORAGE_KEYS.lastMerchant, 'generic_store');
+      localStorage.setItem(STORAGE_KEYS.lastPoiLabel, merchant.aiQuery || merchant.name);
     } else {
-      localStorage.removeItem(STORAGE_KEYS.lastPoiLabel);
+      localStorage.setItem(STORAGE_KEYS.lastMerchant, merchant.id);
+      if (state.activeCustomLabel) {
+        localStorage.setItem(STORAGE_KEYS.lastPoiLabel, state.activeCustomLabel);
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.lastPoiLabel);
+      }
     }
   } catch {
     // ignore storage errors
@@ -180,6 +222,56 @@ function selectMerchant(merchantId, options = {}) {
   }
   renderAll({ animateLens: changed });
   state.swipeDir = null;
+}
+
+async function runAiLookupForStore(storeName, options = {}) {
+  const cleaned = String(storeName || '').trim();
+  if (!cleaned) return;
+
+  const cached = !options.forceRefresh ? getCachedAiMerchant(cleaned) : null;
+  if (cached) {
+    selectMerchant(cached.id, { aiMerchant: cached, closeNearby: options.closeNearby });
+    showSimpleToast(`「${cached.name}」の保存済み結果を表示（消費ゼロ）`);
+    return;
+  }
+
+  const apiKey = loadGeminiApiKey();
+  if (!apiKey) {
+    selectMerchant('generic_store', { customLabel: cleaned, closeNearby: options.closeNearby });
+    showSimpleToast('AIキー未設定のため一般ルールと確認リンクを表示しています');
+    return;
+  }
+
+  state.aiLookupLoading = true;
+  state.aiLookupError = '';
+  state.searchOpen = false;
+  state.activeMerchantId = 'generic_store';
+  state.activeCustomLabel = cleaned;
+  state.activeAiMerchant = null;
+  state.activeRouteIndex = 0;
+  if (el.searchInput) {
+    el.searchInput.value = '';
+    el.searchClearBtn.hidden = true;
+  }
+  renderAll({ animateLens: false });
+
+  try {
+    const { merchant, fromCache } = await lookupMerchantWithGemini(cleaned, apiKey, {
+      forceRefresh: Boolean(options.forceRefresh)
+    });
+    state.aiLookupLoading = false;
+    state.aiLookupError = '';
+    selectMerchant(merchant.id, { aiMerchant: merchant });
+    showSimpleToast(
+      fromCache
+        ? `「${merchant.name}」のキャッシュを表示しました`
+        : `「${merchant.name}」の最適決済を判定しました`
+    );
+  } catch (err) {
+    state.aiLookupLoading = false;
+    state.aiLookupError = err?.message || 'AI検索に失敗しました。少し置いて再試行してください。';
+    renderAll({ animateLens: false });
+  }
 }
 
 function showSimpleToast(message) {
@@ -252,13 +344,19 @@ function renderLocationPill() {
   let metaText = '現在地';
   if (state.geoStatus === 'loading') {
     dotClass += ' is-loading';
-    metaText = '測位中';
+    if (state.geoStep === 'matching') {
+      metaText = '照合中';
+    } else if (state.geoStep === 'locating_fallback') {
+      metaText = '簡易測位';
+    } else {
+      metaText = '測位中';
+    }
   } else if (state.geoStatus === 'ready') {
     dotClass += ' is-ready';
     metaText = typeof dist === 'number' ? formatDistance(dist) : `${state.nearbyCandidates.length}件`;
   } else if (state.geoStatus === 'empty') {
     dotClass += ' is-ready';
-    metaText = '周辺なし';
+    metaText = state.geoOverpassFailed ? '測位済' : '周辺なし';
   } else if (state.geoStatus === 'error') {
     dotClass += ' is-error';
     metaText = '再試行';
@@ -306,13 +404,32 @@ function renderNearbyPanel() {
   }
 
   el.nearbyPanel.hidden = false;
+  const accText = state.geoCoords ? `±${state.geoCoords.accuracy}m` : '';
+  const coordCaption = state.geoCoords
+    ? `現在地取得済み（${accText}${state.geoFallbackUsed ? ' · 簡易測位' : ''}）`
+    : '';
 
   if (state.geoStatus === 'loading') {
+    const step1State = state.geoStep === 'matching' ? 'is-done' : 'is-active';
+    const step2State = state.geoStep === 'matching' ? 'is-done' : 'is-pending';
+    const step3State = state.geoStep === 'matching' ? 'is-active' : 'is-pending';
+    const descText =
+      state.geoStep === 'matching'
+        ? `${coordCaption} · 周辺の店舗を照合しています...`
+        : state.geoStep === 'locating_fallback'
+        ? '高精度GPSが応答待ちのため、ネットワーク簡易測位に切り替えています。'
+        : 'GPS / 端末の測位情報を取得しています（直近のキャッシュも活用）。';
+
     el.nearbyPanel.innerHTML = `
       <div class="nearby-header">
-        <span class="nearby-title">現在地と半径2kmの店舗を検索中</span>
+        <span class="nearby-title">${state.geoStep === 'matching' ? '周辺店舗を照合中' : '現在地を測位中'}</span>
       </div>
-      <p class="nearby-message">高精度GPS測位（失敗時は簡易測位へ自動切替）で周辺店舗を取得しています。</p>
+      <div class="geo-steps-row" aria-label="測位ステップ">
+        <span class="geo-step-chip ${step1State}">1. GPS測位</span>
+        <span class="geo-step-chip ${step2State}">2. 座標取得</span>
+        <span class="geo-step-chip ${step3State}">3. 店舗照合</span>
+      </div>
+      <p class="nearby-message">${escapeHtml(descText)}</p>
     `;
     return;
   }
@@ -332,25 +449,48 @@ function renderNearbyPanel() {
     return;
   }
 
-  if (state.nearbyCandidates.length === 0) {
-    const matchedCount = Object.keys(state.merchantDistances).length;
+  if (state.geoOverpassFailed) {
     el.nearbyPanel.innerHTML = `
       <div class="nearby-header">
-        <span class="nearby-title">${matchedCount > 0 ? `半径2km以内に登録店 ${matchedCount}件` : '近傍250m以内に候補なし'}</span>
+        <span class="nearby-title">現在地取得済み（地図API混雑中）</span>
         <button type="button" class="text-btn" data-liquid="pill" id="nearbyRetryBtn">
           ${icon('refresh', 'icon-xs')}
-          <span>更新</span>
+          <span>再照合</span>
         </button>
       </div>
-      <p class="nearby-message">${matchedCount > 0 ? '上の店舗チップは現在地に近い順に並び替え済みです。' : '屋内や地図未登録の店舗は検索バー・ショートカットから即選択できます。'}</p>
+      <p class="nearby-message">${escapeHtml(coordCaption)}。周辺地図データサーバーが一時的に応答しなかったため、少し置いて再照合するか検索バーから店舗をお選びください。</p>
     `;
     el.nearbyPanel.querySelector('#nearbyRetryBtn')?.addEventListener('click', () => triggerGeoLookup());
     return;
   }
 
+  if (state.nearbyCandidates.length === 0) {
+    const matchedCount = Object.keys(state.merchantDistances).length;
+    el.nearbyPanel.innerHTML = `
+      <div class="nearby-header">
+        <span class="nearby-title">${matchedCount > 0 ? `半径1.2km以内に登録店 ${matchedCount}件` : '現在地取得済み（近傍に候補なし）'}</span>
+        <button type="button" class="text-btn" data-liquid="pill" id="nearbyRetryBtn">
+          ${icon('refresh', 'icon-xs')}
+          <span>更新</span>
+        </button>
+      </div>
+      <p class="nearby-message">${escapeHtml(coordCaption)}${matchedCount > 0 ? ' · 上の店舗チップは現在地に近い順に並び替え済みです。' : ' · 近傍350m以内に地図登録店舗がありません。検索バーから店舗名で検索できます。'}</p>
+    `;
+    el.nearbyPanel.querySelector('#nearbyRetryBtn')?.addEventListener('click', () => triggerGeoLookup());
+    return;
+  }
+
+  const subMeta =
+    state.geoMatchedCount === 0
+      ? `${coordCaption} · 周辺は未登録店のみ（選択して確認／AI調査可）`
+      : `${coordCaption} · 登録チェーン ${state.geoMatchedCount}店を測位`;
+
   el.nearbyPanel.innerHTML = `
     <div class="nearby-header">
-      <span class="nearby-title">近くの店舗候補（${state.nearbyCandidates.length}件）</span>
+      <div class="nearby-title-stack">
+        <span class="nearby-title">近くの店舗候補（${state.nearbyCandidates.length}件）</span>
+        <span class="nearby-submeta">${escapeHtml(subMeta)}</span>
+      </div>
       <button type="button" class="text-btn" data-liquid="pill" id="nearbyRetryBtn">
         ${icon('refresh', 'icon-xs')}
         <span>更新</span>
@@ -363,7 +503,7 @@ function renderNearbyPanel() {
           <button type="button" class="nearby-item ${c.merchantId === state.activeMerchantId && (!c.isMatchedRule ? c.displayName === state.activeCustomLabel : !state.activeCustomLabel) ? 'is-active' : ''}" data-idx="${idx}">
             <span class="nearby-item-main">
               <span class="nearby-item-name">${escapeHtml(c.displayName)}</span>
-              <span class="nearby-item-tag">${c.isMatchedRule ? 'ルール対応' : '個人店・一般'}</span>
+              <span class="nearby-item-tag">${c.isMatchedRule ? 'ルール対応' : '未登録・一般'}</span>
             </span>
             <span class="nearby-item-dist">${escapeHtml(formatDistance(c.distance))}</span>
           </button>
@@ -393,7 +533,7 @@ function renderShortcutsBar() {
 
   el.shortcutsMeta.textContent =
     isNearest && distCount > 0
-      ? `近い順（半径2km内 ${distCount}店を測位）`
+      ? `近い順（半径1.2km内 ${distCount}店を測位）`
       : isNearest
       ? '近い順（タップで測位）'
       : 'よく行くお店（マイ順）';
@@ -446,38 +586,54 @@ function syncShortcuts(animate = false) {
   }
 }
 
+function getCombinedSearchResults(query) {
+  const localResults = searchMerchants(state.rules, query);
+  const raw = String(query || '').trim();
+  if (!raw) return localResults;
+
+  const aiResults = searchCachedAiMerchants(raw);
+  const seenIds = new Set(localResults.map((m) => m.id));
+  const merged = [...localResults];
+  for (const ai of aiResults) {
+    if (!seenIds.has(ai.id)) {
+      merged.push(ai);
+      seenIds.add(ai.id);
+    }
+  }
+  return merged.slice(0, 12);
+}
+
 function renderSearchDropdown() {
   if (!state.searchOpen) {
     el.searchDropdown.hidden = true;
     return;
   }
 
-  const results = searchMerchants(state.rules, state.searchQuery);
+  const rawQuery = state.searchQuery.trim();
+  const normQuery = normalizeText(rawQuery);
+  const results = getCombinedSearchResults(rawQuery);
+  const hasExactMatch =
+    Boolean(normQuery) &&
+    results.some((m) => {
+      const targets = [m.name, m.short_name, ...(m.keywords || [])].map(normalizeText);
+      return targets.includes(normQuery);
+    });
+  const canOfferLookup = rawQuery.length >= 2 && !hasExactMatch;
+  const apiReady = hasGeminiApiKey();
+
   el.searchDropdown.hidden = false;
 
-  if (results.length === 0) {
-    el.searchDropdown.innerHTML = `
-      <div class="search-empty">
-        <p>「${escapeHtml(state.searchQuery)}」に一致する店舗がありません</p>
-        <button type="button" class="search-fallback-btn" data-liquid="pill" id="searchUseGenericBtn">
-          <span>「${escapeHtml(state.searchQuery)}」を個人店・一般ルールで表示</span>
-          ${icon('chevronRight', 'icon-xs')}
-        </button>
-      </div>
-    `;
-    el.searchDropdown.querySelector('#searchUseGenericBtn')?.addEventListener('click', () => {
-      selectMerchant('generic_store', { customLabel: state.searchQuery.trim() });
-    });
-    return;
-  }
-
-  el.searchDropdown.innerHTML = results
+  const optionsHtml = results
     .map((m, idx) => {
       const isHigh = Number(m.default_rule?.headline_rate || 0) >= 8;
+      const aiBadge = m.isAiResult ? '<span class="search-option-tag">AI調査済</span>' : '';
       return `
-        <button type="button" class="search-option ${idx === state.searchHighlightIndex ? 'is-highlighted' : ''}" data-id="${escapeHtml(m.id)}" role="option">
+        <button type="button" class="search-option ${idx === state.searchHighlightIndex ? 'is-highlighted' : ''}" data-id="${escapeHtml(m.id)}" data-is-ai="${m.isAiResult ? '1' : '0'}" role="option">
           <div class="search-option-left">
-            <span class="search-option-name">${escapeHtml(m.name)}</span>
+            <span class="search-option-name-row">
+              <span class="search-option-name">${escapeHtml(m.name)}</span>
+              ${aiBadge}
+            </span>
             <span class="search-option-cat">${escapeHtml(m.category)}</span>
           </div>
           <span class="search-option-rate ${isHigh ? 'is-high' : ''}">${escapeHtml(m.default_rule?.headline_rate || '1.0')}%</span>
@@ -486,15 +642,71 @@ function renderSearchDropdown() {
     })
     .join('');
 
+  const lookupActionsHtml = canOfferLookup
+    ? `
+      <div class="search-extra-actions ${results.length === 0 ? 'is-standalone' : ''}">
+        ${results.length === 0 ? `<p class="search-empty-note">「${escapeHtml(rawQuery)}」はローカル辞書に未登録です</p>` : ''}
+        <button type="button" class="search-ai-btn" data-liquid="pill" id="searchAiLookupBtn">
+          <span class="search-ai-btn-main">
+            ${icon('sparkles', 'icon-xs')}
+            <span>「${escapeHtml(rawQuery)}」の最適決済を調べる</span>
+          </span>
+          <span class="search-ai-btn-meta">${apiReady ? 'AI検索' : '確認リンク'}</span>
+        </button>
+        <button type="button" class="search-fallback-btn" data-liquid="pill" id="searchUseGenericBtn">
+          <span>「${escapeHtml(rawQuery)}」を個人店・一般ルールで表示</span>
+          ${icon('chevronRight', 'icon-xs')}
+        </button>
+      </div>
+    `
+    : '';
+
+  if (results.length === 0 && !lookupActionsHtml) {
+    el.searchDropdown.innerHTML = `
+      <div class="search-empty">
+        <p>「${escapeHtml(rawQuery)}」に一致する店舗がありません</p>
+        <button type="button" class="search-fallback-btn" data-liquid="pill" id="searchUseGenericBtn">
+          <span>「${escapeHtml(rawQuery)}」を個人店・一般ルールで表示</span>
+          ${icon('chevronRight', 'icon-xs')}
+        </button>
+      </div>
+    `;
+  } else {
+    el.searchDropdown.innerHTML = `${optionsHtml}${lookupActionsHtml}`;
+  }
+
   el.searchDropdown.querySelectorAll('.search-option').forEach((btn) => {
     btn.addEventListener('mousedown', (e) => e.preventDefault());
-    btn.addEventListener('click', () => selectMerchant(btn.dataset.id));
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.id;
+      if (btn.dataset.isAi === '1') {
+        const aiObj = results.find((m) => m.id === targetId);
+        if (aiObj) {
+          selectMerchant(aiObj.id, { aiMerchant: aiObj });
+          return;
+        }
+      }
+      selectMerchant(targetId);
+    });
+  });
+
+  el.searchDropdown.querySelector('#searchAiLookupBtn')?.addEventListener('mousedown', (e) => e.preventDefault());
+  el.searchDropdown.querySelector('#searchAiLookupBtn')?.addEventListener('click', () => {
+    runAiLookupForStore(rawQuery);
+  });
+
+  el.searchDropdown.querySelector('#searchUseGenericBtn')?.addEventListener('mousedown', (e) => e.preventDefault());
+  el.searchDropdown.querySelector('#searchUseGenericBtn')?.addEventListener('click', () => {
+    selectMerchant('generic_store', { customLabel: rawQuery });
   });
 }
 
 function getHeroStatusPillText(merchant, rule, activeRoute) {
   if (rule.isSpecialActive) {
     return rule.isActual20thToday ? '毎月20日 特例' : '20日プレビュー';
+  }
+  if (merchant.isAiResult) {
+    return 'AI調査済';
   }
   if (activeRoute && activeRoute.rank === 1 && activeRoute.bonusRate > 0) {
     return 'クーポン上乗せ中';
@@ -503,6 +715,91 @@ function getHeroStatusPillText(merchant, rule, activeRoute) {
   if (badge.includes('対象外')) return 'Olive 対象外';
   if (merchant.isCustom) return 'マイ店舗';
   return '';
+}
+
+function buildHeroAiLookupBar(merchant, displayName) {
+  const isUnregistered = merchant.id === 'generic_store' && Boolean(state.activeCustomLabel);
+  if (!isUnregistered && !merchant.isAiResult) return '';
+
+  const targetName = merchant.isAiResult ? (merchant.aiQuery || merchant.name) : displayName;
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(targetName)}`;
+  const webUrl = `https://www.google.com/search?q=${encodeURIComponent(`${targetName} 支払い方法 キャッシュレス ポイント`)}`;
+  const apiReady = hasGeminiApiKey();
+
+  if (state.aiLookupLoading) {
+    return `
+      <div class="hero-ai-bar">
+        <div class="hero-ai-status">
+          ${icon('sparkles', 'icon-xs')}
+          <span>「${escapeHtml(targetName)}」の対応決済・ポイントをAI調査中...</span>
+        </div>
+      </div>
+    `;
+  }
+
+  if (merchant.isAiResult) {
+    return `
+      <div class="hero-ai-bar">
+        <div class="hero-ai-actions">
+          <button type="button" class="action-chip" data-liquid="pill" id="heroSaveAiAsCustomBtn">
+            ${icon('plus', 'icon-xs')}
+            <span>マイ店舗に保存</span>
+          </button>
+          <button type="button" class="action-chip" data-liquid="pill" id="heroAiRecheckBtn">
+            ${icon('refresh', 'icon-xs')}
+            <span>再調査</span>
+          </button>
+          <a class="action-chip" data-liquid="pill" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener">
+            ${icon('mapPin', 'icon-xs')}
+            <span>マップ</span>
+          </a>
+        </div>
+      </div>
+    `;
+  }
+
+  // Unregistered store with custom label
+  if (apiReady) {
+    return `
+      <div class="hero-ai-bar">
+        ${state.aiLookupError ? `<p class="hero-ai-error">${escapeHtml(state.aiLookupError)}</p>` : ''}
+        <div class="hero-ai-actions">
+          <button type="button" class="action-chip is-primary" data-liquid="pill" id="heroAiLookupBtn">
+            ${icon('sparkles', 'icon-xs')}
+            <span>この店の最適決済をAIで調べる</span>
+          </button>
+          <a class="action-chip" data-liquid="pill" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener">
+            ${icon('mapPin', 'icon-xs')}
+            <span>マップ</span>
+          </a>
+          <a class="action-chip" data-liquid="pill" href="${escapeHtml(webUrl)}" target="_blank" rel="noopener">
+            ${icon('externalLink', 'icon-xs')}
+            <span>Web検索</span>
+          </a>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="hero-ai-bar">
+      <div class="hero-ai-note">一般ルールを表示中です（APIキー未設定でもそのまま使えます）。</div>
+      <div class="hero-ai-actions">
+        <a class="action-chip" data-liquid="pill" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener">
+          ${icon('mapPin', 'icon-xs')}
+          <span>Google マップ</span>
+        </a>
+        <a class="action-chip" data-liquid="pill" href="${escapeHtml(webUrl)}" target="_blank" rel="noopener">
+          ${icon('externalLink', 'icon-xs')}
+          <span>支払い方法を検索</span>
+        </a>
+        <button type="button" class="action-chip" data-liquid="pill" id="heroOpenAiSettingsBtn">
+          ${icon('settings', 'icon-xs')}
+          <span>AIキー設定</span>
+        </button>
+      </div>
+    </div>
+  `;
 }
 
 function buildStepCouponActionsHtml(activeRoute) {
@@ -620,6 +917,8 @@ function renderHero(merchant, rule, routes) {
     `
     : '';
 
+  const aiBarHtml = buildHeroAiLookupBar(merchant, displayName);
+
   const swipeCls = state.swipeDir === 'next' ? 'is-swipe-next' : state.swipeDir === 'prev' ? 'is-swipe-prev' : '';
   if (swipeCls) {
     el.heroCard.classList.remove('is-swipe-next', 'is-swipe-prev');
@@ -681,6 +980,7 @@ function renderHero(merchant, rule, routes) {
     </div>
 
     ${altHtml}
+    ${aiBarHtml}
   `;
 
   el.heroCard.querySelector('#toggle20thBtn')?.addEventListener('click', (e) => {
@@ -713,6 +1013,55 @@ function renderHero(merchant, rule, routes) {
       openFocusModal(activeRoute.linkedCampaign);
     }
   });
+
+  el.heroCard.querySelector('#heroAiLookupBtn')?.addEventListener('click', () => {
+    runAiLookupForStore(displayName);
+  });
+
+  el.heroCard.querySelector('#heroAiRecheckBtn')?.addEventListener('click', () => {
+    runAiLookupForStore(merchant.aiQuery || merchant.name, { forceRefresh: true });
+  });
+
+  el.heroCard.querySelector('#heroOpenAiSettingsBtn')?.addEventListener('click', () => {
+    openSettingsModal();
+  });
+
+  el.heroCard.querySelector('#heroSaveAiAsCustomBtn')?.addEventListener('click', () => {
+    if (!merchant.isAiResult) return;
+    const methods = merchant.default_rule?.payment_methods || [];
+    const paymentKey = methods.includes('olive_credit')
+      ? 'olive_credit'
+      : methods.includes('rakuten_pay')
+      ? 'rakuten_pay'
+      : methods.includes('paypay')
+      ? 'paypay'
+      : 'rakuten_card';
+    const pointKey = methods.includes('dpoint')
+      ? 'dpoint'
+      : methods.includes('ponta')
+      ? 'ponta'
+      : methods.includes('rakuten_point')
+      ? 'rakuten_point'
+      : methods.includes('vpoint') && paymentKey !== 'olive_credit'
+      ? 'vpoint'
+      : 'none';
+    const record = buildCustomMerchantRecord({
+      name: merchant.name,
+      shortName: merchant.short_name,
+      category: merchant.category,
+      paymentKey,
+      pointKey,
+      pointRate: 0.5,
+      rate: merchant.default_rule?.headline_rate || '1.0',
+      memo: merchant.default_rule?.step2_detail || ''
+    });
+    state.storeConfig.customMerchants = [...(state.storeConfig.customMerchants || []), record];
+    state.storeConfig.shortcutOrder = [record.id, ...(state.rules.shortcuts || [])];
+    saveStoreConfig(state.storeConfig);
+    rebuildRules();
+    selectMerchant(record.id);
+    showSimpleToast(`「${record.name}」をマイ店舗に保存しました`);
+  });
 }
 
 function getPeriodText(item) {
@@ -729,7 +1078,134 @@ function getRemainingText(item) {
   return item.daysRemaining === 0 ? '本日終了' : `あと${item.daysRemaining}日`;
 }
 
-function renderCampaigns(matched) {
+function buildFeaturedCampaignCardHtml(item, idx, linkLabel) {
+  const periodText = getPeriodText(item);
+  const remainingText = getRemainingText(item);
+  const launchApp = item.launch_app_id ? getAppById(item.launch_app_id) : null;
+  const isDirectLink = item.url_type === 'direct';
+  const urlBtnLabel = isDirectLink ? 'エントリー・詳細' : '公式ページ';
+
+  const primaryBtnHtml = launchApp
+    ? `
+      <a
+        class="featured-cta-btn"
+        data-liquid="pill"
+        data-stop-focus="true"
+        data-campaign-app-id="${escapeHtml(launchApp.id)}"
+        data-fallback-url="${escapeHtml(item.url)}"
+        href="${escapeHtml(buildAndroidIntentUri(launchApp))}"
+      >
+        ${icon('smartphone', 'icon-xs')}
+        <span>${escapeHtml(item.action_label || `${launchApp.short_name}で開く`)}</span>
+      </a>
+    `
+    : `
+      <a
+        class="featured-cta-btn"
+        data-liquid="pill"
+        data-stop-focus="true"
+        href="${escapeHtml(item.url)}"
+        target="_blank"
+        rel="noopener"
+      >
+        <span>${escapeHtml(urlBtnLabel)}</span>
+        ${icon('externalLink', 'icon-xs')}
+      </a>
+    `;
+
+  const secondaryBtnHtml = launchApp
+    ? `
+      <a class="campaign-link is-secondary" data-liquid="pill" data-stop-focus="true" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
+        <span>${escapeHtml(isDirectLink ? '個別ページ' : '公式一覧')}</span>
+        ${icon('externalLink', 'icon-2xs')}
+      </a>
+    `
+    : `
+      <button type="button" class="campaign-link is-secondary" data-liquid="pill" data-focus-idx="${idx}">
+        <span>手順・条件</span>
+      </button>
+    `;
+
+  return `
+    <article class="campaign-card is-featured liquid-glass" data-liquid="card" data-focus-idx="${idx}">
+      <span class="glass-refract-rim" aria-hidden="true"></span>
+      <div class="featured-top-row">
+        <div class="campaign-labels">
+          <span class="featured-pill">最適ルート連動</span>
+          <span class="featured-pill is-soft">イチオシ</span>
+          <span class="glass-tag">${escapeHtml(item.source_label)}</span>
+        </div>
+        <span class="featured-benefit-badge">${escapeHtml(item.benefit_summary)}</span>
+      </div>
+
+      ${linkLabel ? `<p class="featured-link-meta">${escapeHtml(linkLabel)} · ${escapeHtml(item.entry_label || (item.requires_entry ? '要エントリー' : 'エントリー不要'))}</p>` : ''}
+
+      <h3 class="campaign-title is-featured-title">${escapeHtml(item.title)}</h3>
+      <p class="campaign-desc">${escapeHtml(item.description)}</p>
+
+      <div class="campaign-footer is-featured-footer">
+        <div class="campaign-period">
+          ${icon('calendar', 'icon-2xs')}
+          <span>${escapeHtml(periodText)}</span>
+          ${remainingText ? `<span class="period-left">${escapeHtml(remainingText)}</span>` : ''}
+        </div>
+        <div class="campaign-actions">
+          ${primaryBtnHtml}
+          ${secondaryBtnHtml}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function buildCompactCampaignRowHtml(item, idx) {
+  const launchApp = item.launch_app_id ? getAppById(item.launch_app_id) : null;
+  const miniActionHtml = launchApp
+    ? `
+      <a
+        class="compact-mini-btn"
+        data-liquid="pill"
+        data-stop-focus="true"
+        data-campaign-app-id="${escapeHtml(launchApp.id)}"
+        data-fallback-url="${escapeHtml(item.url)}"
+        href="${escapeHtml(buildAndroidIntentUri(launchApp))}"
+        aria-label="${escapeHtml(launchApp.short_name)}で開く"
+      >
+        ${icon('smartphone', 'icon-2xs')}
+        <span>開く</span>
+      </a>
+    `
+    : `
+      <a
+        class="compact-mini-btn"
+        data-liquid="pill"
+        data-stop-focus="true"
+        href="${escapeHtml(item.url)}"
+        target="_blank"
+        rel="noopener"
+        aria-label="公式ページを開く"
+      >
+        ${icon('externalLink', 'icon-2xs')}
+      </a>
+    `;
+
+  return `
+    <div class="campaign-compact-row liquid-glass" data-focus-idx="${idx}" role="button" tabindex="0">
+      <div class="compact-row-main">
+        <div class="compact-row-meta">
+          <span class="glass-tag">${escapeHtml(item.source_label)}</span>
+          <span class="compact-benefit">${escapeHtml(item.benefit_summary)}</span>
+        </div>
+        <p class="compact-title">${escapeHtml(item.title)}</p>
+      </div>
+      <div class="compact-row-action">
+        ${miniActionHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderCampaigns(matched, topRoute, rule) {
   const updatedText = formatUpdatedAt(state.campaignsData?.updated_at || state.campaignsData?.updatedAt);
   const isSample = Boolean(state.campaignsData?.is_sample);
 
@@ -752,73 +1228,42 @@ function renderCampaigns(matched) {
     return;
   }
 
-  el.campaignsList.innerHTML = matched
-    .map((item, idx) => {
-      const periodText = getPeriodText(item);
-      const remainingText = getRemainingText(item);
-      const launchApp = item.launch_app_id ? getAppById(item.launch_app_id) : null;
-      const isDirectLink = item.url_type === 'direct';
-      const urlBtnLabel = isDirectLink ? '個別ページ' : '公式一覧';
+  const { featured, featuredLinkLabel, others } = splitCampaignsForTopRoute(matched, topRoute, rule);
+  const parts = [];
 
-      const actionsHtml = launchApp
-        ? `
-            <div class="campaign-actions">
-              <a
-                class="campaign-link"
-                data-liquid="pill"
-                data-stop-focus="true"
-                data-campaign-app-id="${escapeHtml(launchApp.id)}"
-                data-fallback-url="${escapeHtml(item.url)}"
-                href="${escapeHtml(buildAndroidIntentUri(launchApp))}"
-              >
-                ${icon('smartphone', 'icon-2xs')}
-                <span>${escapeHtml(item.action_label || `${launchApp.short_name}で開く`)}</span>
-              </a>
-              <a class="campaign-link is-secondary" data-liquid="pill" data-stop-focus="true" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
-                <span>${escapeHtml(urlBtnLabel)}</span>
-                ${icon('externalLink', 'icon-2xs')}
-              </a>
-            </div>
-          `
-        : `
-            <div class="campaign-actions">
-              <button type="button" class="campaign-link" data-liquid="pill" data-focus-idx="${idx}">
-                <span>詳細・手順</span>
-              </button>
-              <a class="campaign-link is-secondary" data-liquid="pill" data-stop-focus="true" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
-                <span>${escapeHtml(urlBtnLabel)}</span>
-                ${icon('externalLink', 'icon-2xs')}
-              </a>
-            </div>
-          `;
+  if (featured) {
+    const featuredIdx = matched.indexOf(featured);
+    parts.push(buildFeaturedCampaignCardHtml(featured, featuredIdx, featuredLinkLabel));
+  }
 
-      return `
-        <article class="campaign-card liquid-glass" data-liquid="card" data-focus-idx="${idx}">
-          <span class="glass-refract-rim" aria-hidden="true"></span>
-          <div class="campaign-top">
-            <div class="campaign-labels">
-              <span class="glass-tag">${escapeHtml(item.source_label)}</span>
-              <span class="glass-tag ${item.requires_entry ? 'is-emphasized' : ''}">${escapeHtml(item.entry_label || (item.requires_entry ? '要エントリー' : 'エントリー不要'))}</span>
-              ${item.scope === 'sku_or_cond' ? '<span class="glass-tag">条件付</span>' : ''}
-            </div>
-            <span class="campaign-benefit">${escapeHtml(item.benefit_summary)}</span>
-          </div>
+  if (others.length > 0) {
+    const showListDirectly = !featured || state.otherCampaignsOpen;
+    if (featured) {
+      parts.push(`
+        <button type="button" class="other-campaigns-toggle liquid-glass" data-liquid="pill" id="toggleOtherCampaignsBtn" aria-expanded="${state.otherCampaignsOpen}">
+          <span>${state.otherCampaignsOpen ? 'その他のキャンペーンを閉じる' : `その他のキャンペーン・クーポンを見る（${others.length}件）`}</span>
+          ${icon(state.otherCampaignsOpen ? 'chevronUp' : 'chevronDown', 'icon-xs')}
+        </button>
+      `);
+    } else {
+      parts.push(`<p class="other-campaigns-note">1位ルートに直結するキャンペーンはありません（参考候補 ${others.length}件）</p>`);
+    }
 
-          <h3 class="campaign-title">${escapeHtml(item.title)}</h3>
-          <p class="campaign-desc">${escapeHtml(item.description)}</p>
+    if (showListDirectly) {
+      parts.push(`
+        <div class="compact-campaigns-list">
+          ${others.map((item) => buildCompactCampaignRowHtml(item, matched.indexOf(item))).join('')}
+        </div>
+      `);
+    }
+  }
 
-          <div class="campaign-footer">
-            <div class="campaign-period">
-              ${icon('calendar', 'icon-2xs')}
-              <span>${escapeHtml(periodText)}</span>
-              ${remainingText ? `<span class="period-left">${escapeHtml(remainingText)}</span>` : ''}
-            </div>
-            ${actionsHtml}
-          </div>
-        </article>
-      `;
-    })
-    .join('');
+  el.campaignsList.innerHTML = parts.join('');
+
+  el.campaignsList.querySelector('#toggleOtherCampaignsBtn')?.addEventListener('click', () => {
+    state.otherCampaignsOpen = !state.otherCampaignsOpen;
+    renderCampaigns(matched, topRoute, rule);
+  });
 
   el.campaignsList.querySelectorAll('[data-campaign-app-id]').forEach((link) => {
     const app = getAppById(link.dataset.campaignAppId);
@@ -835,10 +1280,20 @@ function renderCampaigns(matched) {
   });
 
   el.campaignsList.querySelectorAll('[data-focus-idx]').forEach((node) => {
+    const idx = Number(node.dataset.focusIdx);
     node.addEventListener('click', () => {
-      const camp = state.currentMatchedCampaigns[Number(node.dataset.focusIdx)];
+      const camp = state.currentMatchedCampaigns[idx];
       if (camp) openFocusModal(camp);
     });
+    if (node.getAttribute('role') === 'button') {
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const camp = state.currentMatchedCampaigns[idx];
+          if (camp) openFocusModal(camp);
+        }
+      });
+    }
   });
 }
 
@@ -970,13 +1425,43 @@ function renderSettingsModal() {
 
     <div class="settings-section">
       <h3 class="settings-section-title">下部ドック「Vポイント」の起動アプリ</h3>
-      <div class="segmented-control is-two" role="radiogroup" aria-label="Vポイント起動アプリ">
+      <div class="segmented-control" role="radiogroup" aria-label="Vポイント起動アプリ">
         <button type="button" class="seg-btn ${getVpointDockAppId() === 'vpoint' ? 'is-active' : ''}" data-vpoint-target="vpoint">
-          <span>Vポイントアプリ</span>
+          <span>Vポイント</span>
+        </button>
+        <button type="button" class="seg-btn ${getVpointDockAppId() === 'vpoint_pay' ? 'is-active' : ''}" data-vpoint-target="vpoint_pay">
+          <span>VポイントPay</span>
         </button>
         <button type="button" class="seg-btn ${getVpointDockAppId() === 'vpass' ? 'is-active' : ''}" data-vpoint-target="vpass">
-          <span>Vpassアプリ</span>
+          <span>Vpass</span>
         </button>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-head">
+        <h3 class="settings-section-title">AI店舗検索（任意・未設定でも通常動作）</h3>
+        <span class="settings-status-badge ${hasGeminiApiKey() ? 'is-set' : ''}">${hasGeminiApiKey() ? '設定済み（端末内のみ保存）' : '未設定'}</span>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="geminiApiKeyInput">Gemini API キー</label>
+        <input
+          class="form-input"
+          id="geminiApiKeyInput"
+          type="password"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="${hasGeminiApiKey() ? '保存済み（変更時のみ入力）' : 'AIza...（Google AI Studio）'}"
+        >
+      </div>
+      <div class="ai-key-actions">
+        <button type="button" class="text-btn is-primary-lite" data-liquid="pill" id="saveGeminiKeyBtn">キーを保存</button>
+        ${hasGeminiApiKey() ? '<button type="button" class="text-btn is-danger-lite" data-liquid="pill" id="clearGeminiKeyBtn">キーを削除</button>' : ''}
+      </div>
+      <p class="settings-hint">APIキーはこの端末の localStorage のみに保存され、GitHub や他サーバーには一切送信されません。未登録店のみボタン押下時に Google 検索付きで調査し、7日間キャッシュします。</p>
+      <div class="ai-cache-row">
+        <span class="settings-hint">保存済み AI 検索キャッシュ: ${getAiCacheCount()}件</span>
+        <button type="button" class="text-btn" data-liquid="pill" id="clearAiCacheBtn">キャッシュをクリア</button>
       </div>
     </div>
 
@@ -1097,12 +1582,38 @@ function renderSettingsModal() {
 
   el.settingsModalCard.querySelectorAll('[data-vpoint-target]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.storeConfig.vpointDockTarget = btn.dataset.vpointTarget === 'vpass' ? 'vpass' : 'vpoint';
+      state.storeConfig.vpointDockTarget = normalizeVpointDockTarget(btn.dataset.vpointTarget);
       saveStoreConfig(state.storeConfig);
       renderDockItems();
       renderSettingsModal();
       syncDock(state.currentRankedRoutes[state.activeRouteIndex], false);
     });
+  });
+
+  el.settingsModalCard.querySelector('#saveGeminiKeyBtn')?.addEventListener('click', () => {
+    const inputEl = el.settingsModalCard.querySelector('#geminiApiKeyInput');
+    const val = inputEl ? inputEl.value.trim() : '';
+    if (!val) {
+      showSimpleToast('APIキーを入力してください');
+      return;
+    }
+    saveGeminiApiKey(val);
+    renderSettingsModal();
+    renderAll({ animateLens: false });
+    showSimpleToast('Gemini APIキーを端末内に保存しました');
+  });
+
+  el.settingsModalCard.querySelector('#clearGeminiKeyBtn')?.addEventListener('click', () => {
+    saveGeminiApiKey('');
+    renderSettingsModal();
+    renderAll({ animateLens: false });
+    showSimpleToast('Gemini APIキーを削除しました');
+  });
+
+  el.settingsModalCard.querySelector('#clearAiCacheBtn')?.addEventListener('click', () => {
+    clearAiMerchantCache();
+    renderSettingsModal();
+    showSimpleToast('AI検索キャッシュをクリアしました');
   });
 
   el.settingsModalCard.querySelectorAll('[data-move-up]').forEach((btn) => {
@@ -1292,7 +1803,7 @@ function renderDockItems() {
 }
 
 function mapAppIdToDockSlot(appId) {
-  if (appId === 'vpoint' || appId === 'vpass') return 'vpoint_slot';
+  if (appId === 'vpoint' || appId === 'vpoint_pay' || appId === 'vpass') return 'vpoint_slot';
   return FIXED_DOCK_SLOTS.some((s) => s.id === appId) ? appId : null;
 }
 
@@ -1353,12 +1864,18 @@ function renderAll(options = {}) {
   syncShortcuts(animateLens);
   renderSearchDropdown();
   renderHero(merchant, rule, rankedRoutes);
-  renderCampaigns(matchedCampaigns);
+  renderCampaigns(matchedCampaigns, rankedRoutes[0] || null, rule);
   syncDock(activeRoute, animateLens);
 }
 
 async function triggerGeoLookup() {
   state.geoStatus = 'loading';
+  state.geoStep = 'locating';
+  state.geoCoords = null;
+  state.geoFallbackUsed = false;
+  state.geoOverpassFailed = false;
+  state.geoMatchedCount = 0;
+  state.geoTotalPois = 0;
   state.geoErrorTitle = '';
   state.geoMessage = '';
   state.geoErrorDismissed = false;
@@ -1367,9 +1884,24 @@ async function triggerGeoLookup() {
   renderGeoErrorBar();
   renderNearbyPanel();
 
-  const result = await findNearbyMerchants(state.rules.merchants, 2000);
+  const result = await findNearbyMerchants(state.rules.merchants, {
+    radiusMeters: 1200,
+    onProgress: (prog) => {
+      state.geoStep = prog.step;
+      if (prog.coords) {
+        state.geoCoords = prog.coords;
+      }
+      if (typeof prog.fallbackUsed === 'boolean') {
+        state.geoFallbackUsed = prog.fallbackUsed;
+      }
+      renderLocationPill();
+      renderNearbyPanel();
+    }
+  });
+
   if (!result.ok) {
     state.geoStatus = 'error';
+    state.geoStep = 'error';
     state.geoErrorTitle = result.errorTitle || '現在地取得エラー';
     state.geoMessage = result.message;
     state.nearbyCandidates = [];
@@ -1379,9 +1911,22 @@ async function triggerGeoLookup() {
     return;
   }
 
+  state.geoStep = 'done';
+  state.geoCoords = result.coords || state.geoCoords;
+  state.geoFallbackUsed = Boolean(result.fallbackUsed);
+  state.geoOverpassFailed = Boolean(result.overpassFailed);
+  state.geoTotalPois = Number(result.totalPois || 0);
   state.merchantDistances = result.merchantDistances || {};
+  state.geoMatchedCount = Object.keys(state.merchantDistances).length;
   state.nearbyCandidates = result.candidates || [];
-  state.geoStatus = state.nearbyCandidates.length > 0 || Object.keys(state.merchantDistances).length > 0 ? 'ready' : 'empty';
+
+  if (state.geoOverpassFailed) {
+    state.geoStatus = 'empty';
+    renderAll({ animateLens: false });
+    return;
+  }
+
+  state.geoStatus = state.nearbyCandidates.length > 0 || state.geoMatchedCount > 0 ? 'ready' : 'empty';
   state.shortcutSortMode = 'nearest';
   saveShortcutSort('nearest');
 
@@ -1389,18 +1934,22 @@ async function triggerGeoLookup() {
     const top = state.nearbyCandidates[0];
     state.activeMerchantId = top.merchantId;
     state.activeCustomLabel = top.isMatchedRule ? null : top.displayName;
+    state.activeAiMerchant = null;
     state.activeDistance = top.distance;
     state.activeRouteIndex = 0;
     state.preview20th = false;
+    state.otherCampaignsOpen = false;
   } else {
     const nearestIds = getDisplayedShortcutIds();
     const firstWithDist = nearestIds.find((id) => typeof state.merchantDistances[id] === 'number');
     if (firstWithDist) {
       state.activeMerchantId = firstWithDist;
       state.activeCustomLabel = null;
+      state.activeAiMerchant = null;
       state.activeDistance = state.merchantDistances[firstWithDist];
       state.activeRouteIndex = 0;
       state.preview20th = false;
+      state.otherCampaignsOpen = false;
     }
   }
 
@@ -1529,7 +2078,7 @@ function bindEvents() {
   });
 
   el.searchInput.addEventListener('keydown', (e) => {
-    const results = searchMerchants(state.rules, state.searchQuery);
+    const results = getCombinedSearchResults(state.searchQuery);
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       state.searchOpen = true;
@@ -1543,7 +2092,8 @@ function bindEvents() {
       e.preventDefault();
       const target = results[state.searchHighlightIndex >= 0 ? state.searchHighlightIndex : 0];
       if (target) {
-        selectMerchant(target.id);
+        if (target.isAiResult) selectMerchant(target.id, { aiMerchant: target });
+        else selectMerchant(target.id);
       } else if (state.searchQuery.trim()) {
         selectMerchant('generic_store', { customLabel: state.searchQuery.trim() });
       }
@@ -1591,9 +2141,16 @@ function bindEvents() {
 
 function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
-      // Ignore SW registration failure on unsupported local origins
-    });
+    navigator.serviceWorker
+      .register('./sw.js')
+      .then((reg) => {
+        if (reg && typeof reg.update === 'function') {
+          reg.update().catch(() => {});
+        }
+      })
+      .catch(() => {
+        // Ignore SW registration failure on unsupported local origins
+      });
   }
 }
 
@@ -1661,7 +2218,17 @@ async function init() {
   try {
     const savedId = localStorage.getItem(STORAGE_KEYS.lastMerchant);
     const savedLabel = localStorage.getItem(STORAGE_KEYS.lastPoiLabel);
-    if (savedId && getMerchantById(savedId)) {
+    if (savedId === 'generic_store' && savedLabel) {
+      const cachedAi = getCachedAiMerchant(savedLabel);
+      if (cachedAi) {
+        state.activeAiMerchant = cachedAi;
+        initialId = cachedAi.id;
+        initialCustomLabel = null;
+      } else {
+        initialId = savedId;
+        initialCustomLabel = savedLabel;
+      }
+    } else if (savedId && getMerchantById(savedId)) {
       initialId = savedId;
       initialCustomLabel = savedLabel || null;
     }
