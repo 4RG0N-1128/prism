@@ -89,6 +89,55 @@ TITLE_SPLIT_RE = re.compile(
     r"期間\s*[:：]|進呈条件|対象条件)"
 )
 
+# 街の店舗決済と無関係な純デジタル/旅行/EC特集等を除外するフィルタ
+NON_STREET_RE = re.compile(
+    r"(kindle|lineマンガ|マンガ|電子書籍|dブック|dbook|コミック|宿予約|宿泊|じゃらん|"
+    r"旅行|ホテル|映画gift|映画ギフト|ギフトを送る|paypayギフト|楽天モバイル|"
+    r"楽天ブックス|楽天kobo|楽天ファッション|楽天市場|spu楽天カード|最強トクトク特集|"
+    r"見てポイント|ポイ活情報を掲載|ポイントギャラリー|ファンケル|dショッピング|"
+    r"エディオンネットショップ|ネットショップ|オンライン限定|リクルートid連携)",
+    re.IGNORECASE,
+)
+
+# 対象商品限定（SKU）や条件付き還元を識別するパターン
+SKU_OR_COND_RE = re.compile(
+    r"(対象商品|skuキャンペーン|各種対象|ブライトニング|エリクシール|マキアージュ|"
+    r"アベンヌ|nオーガニック|抽選で|当たる|山分け|スクラッチ|くじ|スタンプ|"
+    r"はじめて|対象者限定|自治体|宅配・テイクアウト|テイクアウト)",
+    re.IGNORECASE,
+)
+
+# 公式キャンペーンドメイン（ブログ記事から直リンクを優先抽出する対象）
+OFFICIAL_CAMPAIGN_DOMAINS = (
+    "rakuten-card.co.jp",
+    "pay.rakuten.co.jp",
+    "point.rakuten.co.jp",
+    "dpoint.docomo.ne.jp",
+    "paypay.ne.jp",
+    "smbc-card.com",
+    "smbc.co.jp",
+    "ponta.jp",
+    "tsite.jp",
+    "vpoint.jp",
+)
+
+# 一覧トップページとみなして個別案件から除外するパス正規化セット
+LIST_INDEX_PATHS = {
+    "",
+    "/",
+    "/campaign",
+    "/campaign/index.html",
+    "/event",
+    "/event/index.html",
+    "/list/all",
+    "/point",
+    "/c/campaign",
+    "/c/campaign/index.html",
+    "/camp/vcoupon",
+    "/camp/vcoupon/index.jsp",
+    "/event/jumbo-coupon",
+}
+
 UNRELATED_ONLY_RE = re.compile(
     r"(au\s?pay|d払い|メルペイ|ファミペイ|nanaco|suica|pasmo|quicpay|jcb|amex|ダイナース)",
     re.IGNORECASE,
@@ -357,6 +406,89 @@ def extract_dates(text: str, today: date) -> tuple[str | None, str | None]:
     return None, None
 
 
+def is_list_index_url(url: str) -> bool:
+    parsed = urlparse(url)
+    path = parsed.path.rstrip("/").lower()
+    if path in LIST_INDEX_PATHS:
+        return True
+    if parsed.netloc.lower() == "point.recruit.co.jp" and path in {"", "/point"} and "tab=campaign" in parsed.query.lower():
+        return True
+    return False
+
+
+def unwrap_redirect_url(url: str) -> str:
+    """dポイント等の redirectID 付き中間LPから可能であれば元URLを保持しつつ判定に使う"""
+    return url
+
+
+def extract_bonus_rate(text: str, is_fallback: bool = False) -> float | None:
+    """決定論的に計算可能な還元上乗せ率（%）のみ数値で返す。抽選・山分け・固定円は None。"""
+    if is_fallback:
+        return None
+    if re.search(r"(抽選|当たる|全額|山分け|スクラッチ|くじ|100ポイント|円オフ|円引き|倍|宿予約)", text):
+        # ただし「最大20%戻ってくる」のような明確なパーセント付与が「抽選」以外で書かれている場合は許容
+        if re.search(r"(抽選|当たる|全額|山分け|スクラッチ|くじ|倍)", text):
+            return None
+    # 明示的な +X% または 最大X%還元/戻ってくる/オフ
+    m_plus = re.search(r"[+＋]\s*(\d+(?:\.\d+)?)\s*[%％]", text)
+    if m_plus:
+        val = float(m_plus.group(1))
+        if 0 < val <= 50:
+            return val
+    m_pct = re.search(r"(?:最大\s*)?(\d+(?:\.\d+)?)\s*[%％]\s*(?:還元|戻ってくる|オフ|割引|相当)", text)
+    if m_pct:
+        val = float(m_pct.group(1))
+        if 0 < val <= 50:
+            return val
+    return None
+
+
+def classify_scope(merchant_ids: list[str], categories: list[str], combined: str, is_fallback: bool, force_all_merchants: bool) -> str:
+    if is_fallback:
+        return "merchant" if merchant_ids else "street_wide"
+    if SKU_OR_COND_RE.search(combined):
+        return "sku_or_cond"
+    if merchant_ids:
+        return "merchant"
+    if categories:
+        return "category"
+    if force_all_merchants:
+        return "street_wide"
+    return "sku_or_cond"
+
+
+def build_guide_steps(
+    *,
+    source_label: str,
+    requires_entry: bool,
+    entry_label: str,
+    launch_app_id: str | None,
+    url_type: str,
+    scope: str,
+) -> list[str]:
+    steps: list[str] = []
+    if launch_app_id:
+        steps.append(f"{source_label}アプリを開き、クーポン・キャンペーン画面で対象内容を確認する。")
+    elif url_type == "direct":
+        steps.append(f"公式の個別ページを開き、{entry_label}の条件を確認する。")
+    else:
+        steps.append(f"{source_label}の公式一覧ページで、今いるお店向けの企画を探す。")
+
+    if requires_entry:
+        if "クーポン" in entry_label:
+            steps.append("会計前に必ずクーポンを獲得・セット済みの状態にする。")
+        else:
+            steps.append("決済・提示の前にエントリーを完了させておく。")
+    else:
+        steps.append("事前エントリー不要でそのまま対象条件を満たせば適用される。")
+
+    if scope == "sku_or_cond":
+        steps.append("対象商品や決済金額などの条件に当てはまるか会計前に確認する。")
+    else:
+        steps.append("レジでは該当のポイント提示または決済手段で支払う。")
+    return steps
+
+
 def extract_benefit(text: str, default: str = "特典あり") -> str:
     for pat in BENEFIT_PATTERNS:
         m = pat.search(text)
@@ -448,7 +580,16 @@ def make_campaign_item(
     if not is_valid_url(url) or "/closed/" in url.lower():
         return None
 
+    # 個別案件（フォールバック以外）では一覧トップURL自体を除外
+    if not is_fallback and is_list_index_url(url):
+        return None
+
     combined = f"{title} {desc}"
+
+    # 街の店舗決済と無関係な純デジタル/旅行/EC特集は除外
+    if not is_fallback and NON_STREET_RE.search(f"{combined} {url}"):
+        return None
+
     payments = detect_payment_methods(combined, default_payments)
     if from_official:
         for dp in default_payments:
@@ -465,11 +606,33 @@ def make_campaign_item(
         except ValueError:
             end_date = None
 
-    merchant_ids, categories = match_merchants(combined, merchant_index)
-    all_merchants = force_all_merchants or len(merchant_ids) == 0
+    # URLスラッグ（例: /cp_7/skylark_261201_8023/）も店舗照合に活用
+    parsed_url = urlparse(url)
+    url_slug_hint = re.sub(r"[/_\-\d]+", " ", parsed_url.path)
+    merchant_ids, categories = match_merchants(f"{combined} {url_slug_hint}", merchant_index)
+    all_merchants = force_all_merchants or (len(merchant_ids) == 0 and not SKU_OR_COND_RE.search(combined))
 
     benefit = extract_benefit(combined, default_benefit)
     req_entry, entry_label = extract_entry_info(combined, default_entry_required, default_entry_label)
+
+    # url_type / bonus_rate / scope / guide_steps
+    if is_fallback:
+        url_type = "app_only" if (launch_app_id and ("vcoupon" in source or "jumbo" in source)) else "list"
+    elif is_list_index_url(url):
+        url_type = "list"
+    else:
+        url_type = "direct"
+
+    bonus_rate = extract_bonus_rate(combined, is_fallback=is_fallback)
+    scope = classify_scope(merchant_ids, categories, combined, is_fallback, force_all_merchants)
+    guide_steps = build_guide_steps(
+        source_label=action_label.replace("で開く", "") if action_label and "で開く" in action_label else source_label,
+        requires_entry=req_entry,
+        entry_label=entry_label,
+        launch_app_id=launch_app_id,
+        url_type=url_type,
+        scope=scope,
+    )
 
     item: dict[str, Any] = {
         "id": make_id(source, title, url),
@@ -487,6 +650,10 @@ def make_campaign_item(
         "start_date": start_date,
         "end_date": end_date,
         "url": url,
+        "url_type": url_type,
+        "bonus_rate": bonus_rate,
+        "scope": scope,
+        "guide_steps": guide_steps,
         "is_fallback": is_fallback,
     }
     if launch_app_id:
@@ -534,6 +701,8 @@ def extract_campaign_cards_smart(
             return False
         if href_re and not href_re.search(full_url):
             return False
+        if is_list_index_url(full_url):
+            return False
 
         title_clean = clean_text(raw_title)
         desc_clean = clean_text(raw_desc)
@@ -571,20 +740,37 @@ def extract_campaign_cards_smart(
         results.append(item)
         return True
 
-    # Pass 1: カードコンテナ単位でタイトル・本文・リンクを精度良く取得
+    # Pass 1: カードコンテナ単位でタイトル・本文・最適詳細リンクを精度良く取得
     containers = soup.select(
         "article, li, [class*='campaign' i], [class*='cpn' i], [class*='coupon' i], [class*='card' i]"
     )
     for node in containers:
         if len(results) >= limit:
             break
-        a = node.find("a", href=True)
-        if not a:
+        anchors = node.find_all("a", href=True)
+        if not anchors:
+            continue
+        # パンくず・一覧リンクを避けて個別詳細URLを持つ最適アンカーを選ぶ
+        best_anchor = None
+        for cand_a in anchors:
+            cand_href = cand_a.get("href", "").strip()
+            if not cand_href or cand_href.startswith(("#", "javascript:", "mailto:", "tel:")):
+                continue
+            cand_full = urljoin(base_url, cand_href)
+            if not is_valid_url(cand_full) or is_list_index_url(cand_full):
+                continue
+            if allowed_domains and not domain_allowed(cand_full, allowed_domains):
+                continue
+            if href_re and not href_re.search(cand_full):
+                continue
+            best_anchor = cand_a
+            break
+        if not best_anchor:
             continue
         heading = node.find(["h2", "h3", "h4", "p", "strong"], class_=re.compile("title|name|head|ttl", re.I))
         if heading is None:
             heading = node.find(["h2", "h3", "h4"])
-        raw_title = heading.get_text(" ", strip=True) if heading else a.get_text(" ", strip=True)
+        raw_title = heading.get_text(" ", strip=True) if heading else best_anchor.get_text(" ", strip=True)
         if len(clean_text(raw_title)) < 7:
             img = node.find("img", alt=True)
             if img and img.get("alt"):
@@ -594,7 +780,7 @@ def extract_campaign_cards_smart(
             # 親リスト全体などの巨大コンテナはスキップ
             continue
         desc = full_text.replace(clean_text(raw_title), "").strip(" ・|｜")
-        try_add(raw_title, desc, a["href"])
+        try_add(raw_title, desc, best_anchor["href"])
 
     # Pass 2: 不足分は <a> 要素ベースで補完
     if len(results) < limit:
@@ -653,26 +839,36 @@ def extract_blog_items(
 
         desc = ""
         link_url = page_url
+        official_link_url = ""
         if node.name in {"h2", "h3", "h4"}:
             parts: list[str] = []
-            for sib in node.find_all_next(["p", "li", "h2", "h3", "h4"], limit=3):
+            for sib in node.find_all_next(["p", "li", "h2", "h3", "h4"], limit=4):
                 if sib.name in {"h2", "h3", "h4"}:
                     break
                 st = clean_text(sib.get_text(" ", strip=True))
                 if st:
                     parts.append(st)
-                a = sib.find("a", href=True)
-                if a and link_url == page_url:
+                for a in sib.find_all("a", href=True):
                     cand = urljoin(page_url, a["href"].strip())
-                    if is_valid_url(cand):
+                    if not is_valid_url(cand) or is_list_index_url(cand):
+                        continue
+                    if not official_link_url and domain_allowed(cand, OFFICIAL_CAMPAIGN_DOMAINS):
+                        official_link_url = cand
+                    elif link_url == page_url:
                         link_url = cand
             desc = " ".join(parts)[:200]
         else:
-            a = node.find("a", href=True)
-            if a:
+            for a in node.find_all("a", href=True):
                 cand = urljoin(page_url, a["href"].strip())
-                if is_valid_url(cand):
+                if not is_valid_url(cand) or is_list_index_url(cand):
+                    continue
+                if not official_link_url and domain_allowed(cand, OFFICIAL_CAMPAIGN_DOMAINS):
+                    official_link_url = cand
+                elif link_url == page_url:
                     link_url = cand
+
+        if official_link_url:
+            link_url = official_link_url
 
         hay = f"{raw_title} {desc}".lower()
         if not any(k in hay for k in BLOG_TARGET_KEYWORDS):
@@ -763,7 +959,7 @@ def run_smbc_vcoupon(session, pw, mi, today):
             today=today,
             default_payments=["olive_credit", "vpoint"],
             allowed_domains=("smbc-card.com", "smbc.co.jp"),
-            href_pattern=r"/(camp|mem|vcoupon|personal)",
+            href_pattern=r"/(camp|mem|vcoupon|personal)/[^/?#]+",
             require_keywords=("クーポン", "ポイント", "還元", "キャンペーン", "%", "vポイント", "タッチ"),
             default_benefit="Vクーポン還元",
             default_entry_required=True,
@@ -791,7 +987,7 @@ def run_vpoint_tsite(session, pw, mi, today):
             today=today,
             default_payments=["vpoint"],
             allowed_domains=("tsite.jp", "vpoint.jp", "ccc.co.jp"),
-            href_pattern=r"/(detail|offer|cpn|campaign|list)",
+            href_pattern=r"/(detail|offer|cpn|campaign)/[^/?#]+",
             require_keywords=("ポイント", "キャンペーン", "倍", "還元", "抽選", "プレゼント", "ウエルシア", "vポイント", "%"),
             default_benefit="ポイント特典",
             default_entry_required=True,
@@ -873,14 +1069,14 @@ def run_rakuten_card(session, pw, mi, today):
             today=today,
             default_payments=["rakuten_card"],
             allowed_domains=("rakuten-card.co.jp",),
-            href_pattern=r"/campaign/",
+            href_pattern=r"/campaign/[^/?#]+",
             require_keywords=("ポイント", "還元", "キャンペーン", "倍", "進呈", "抽選", "クーポン", "街"),
             default_benefit="ポイント特典",
             default_entry_required=True,
             default_entry_label="要エントリー",
             limit=6,
         ),
-        prefer_playwright=False,
+        prefer_playwright=True,
     )
 
 
@@ -939,29 +1135,44 @@ def run_dpoint(session, pw, mi, today):
 
 
 def run_ponta(session, pw, mi, today):
-    url = "https://point.recruit.co.jp/point/?tab=campaign"
-    return fetch_with_fallback_pw(
-        session,
-        pw,
-        url,
-        lambda html, base: extract_campaign_cards_smart(
-            html,
-            base,
-            source="ponta",
-            source_label="Ponta",
-            merchant_index=mi,
-            today=today,
-            default_payments=["ponta"],
-            allowed_domains=("recruit.co.jp", "ponta.jp"),
-            href_pattern=r"/(campaign|ponta|point|cp|member)",
-            require_keywords=("ponta", "ポンタ", "ポイント", "キャンペーン", "倍", "抽選", "ローソン", "プレゼント", "%"),
-            default_benefit="ポイント特典",
-            default_entry_required=True,
-            default_entry_label="要エントリー",
-            limit=6,
-        ),
-        prefer_playwright=True,
+    candidate_urls = (
+        "https://www.ponta.jp/c/campaign/",
+        "https://point.recruit.co.jp/point/?tab=campaign",
     )
+    last_err: Exception | None = None
+    last_mode = "playwright"
+    for url in candidate_urls:
+        try:
+            items, mode = fetch_with_fallback_pw(
+                session,
+                pw,
+                url,
+                lambda html, base: extract_campaign_cards_smart(
+                    html,
+                    base,
+                    source="ponta",
+                    source_label="Ponta",
+                    merchant_index=mi,
+                    today=today,
+                    default_payments=["ponta"],
+                    allowed_domains=("recruit.co.jp", "ponta.jp"),
+                    href_pattern=r"/(campaign|c/campaign|ponta|cp)/[^/?#]+",
+                    require_keywords=("ponta", "ポンタ", "ポイント", "キャンペーン", "倍", "抽選", "ローソン", "プレゼント", "%"),
+                    default_benefit="ポイント特典",
+                    default_entry_required=True,
+                    default_entry_label="要エントリー",
+                    limit=6,
+                ),
+                prefer_playwright=True,
+            )
+            last_mode = mode
+            if items:
+                return items, mode
+        except Exception as exc:
+            last_err = exc
+    if last_err is not None:
+        raise last_err
+    return [], last_mode
 
 
 def run_paynomi(session, pw, mi, today):
@@ -1092,6 +1303,8 @@ def build_official_fallbacks(merchant_index: list[dict[str, Any]], today: date) 
             default_benefit="一覧確認",
             default_entry_required=True,
             default_entry_label="要エントリー確認",
+            launch_app_id="vpoint",
+            action_label="Vポイントで開く",
             force_all_merchants=True,
         ),
         dict(
@@ -1144,6 +1357,8 @@ def build_official_fallbacks(merchant_index: list[dict[str, Any]], today: date) 
             default_benefit="一覧確認",
             default_entry_required=True,
             default_entry_label="要エントリー確認",
+            launch_app_id="dpoint",
+            action_label="dポイントで開く",
             force_all_merchants=True,
         ),
         dict(
@@ -1151,11 +1366,13 @@ def build_official_fallbacks(merchant_index: list[dict[str, Any]], today: date) 
             source_label="Ponta",
             title="Ponta 開催中キャンペーン一覧",
             description="ローソンやはま寿司などPonta提携先向けのポイント倍付け・抽選キャンペーンを確認。",
-            url="https://point.recruit.co.jp/point/?tab=campaign",
+            url="https://www.ponta.jp/c/campaign/",
             default_payments=["ponta"],
             default_benefit="一覧確認",
             default_entry_required=True,
             default_entry_label="要エントリー確認",
+            launch_app_id="ponta",
+            action_label="Pontaで開く",
             force_all_merchants=True,
         ),
     ]

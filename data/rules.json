@@ -51,10 +51,21 @@
       "contextual_only": false
     },
     {
-      "id": "vpass",
-      "name": "Vpass（Vポイント）",
+      "id": "vpoint",
+      "name": "Vポイントアプリ",
       "short_name": "Vポイント",
-      "package": "jp.co.smbc.card.vpass",
+      "package": "jp.co.ccc.Tsite",
+      "fallback_url": "https://tsite.jp/",
+      "category": "point",
+      "icon": "dockVpoint",
+      "accent": "#6EE7B7",
+      "contextual_only": false
+    },
+    {
+      "id": "vpass",
+      "name": "Vpass（三井住友カード）",
+      "short_name": "Vpass",
+      "package": "com.smbc_card.vpass",
       "fallback_url": "https://www.smbc-card.com/mem/index.jsp",
       "category": "card",
       "icon": "dockVpoint",
@@ -98,7 +109,7 @@
       "id": "ponta",
       "name": "Ponta",
       "short_name": "Ponta",
-      "package": "jp.ponta.android.pontaapp",
+      "package": "jp.ponta.myponta",
       "fallback_url": "https://www.ponta.jp/",
       "category": "point",
       "icon": "dockPonta",

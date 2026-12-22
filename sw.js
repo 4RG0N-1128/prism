@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prism-shell-v9';
+const CACHE_NAME = 'prism-shell-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   './js/icons.js',
   './js/launcher.js',
   './js/liquid.js',
+  './js/store.js',
   './assets/icon.svg',
   './assets/icon-maskable.svg',
   './data/rules.json',
