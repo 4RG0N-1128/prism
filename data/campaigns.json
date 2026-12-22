@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-22T11:23:57+09:00",
+  "updatedAt": "2026-12-22T11:23:57+09:00",
+  "is_sample": false,
+  "source_stats": [
+    {
+      "id": "dpoint",
+      "url": "https://dpoint.docomo.ne.jp/campaign/index.html",
+      "mode": "playwright",
+      "status": "ok",
+      "fetched": 6,
+      "added": 6,
+      "error": null
+    },
+    {
+      "id": "paypay_event",
+      "url": "https://paypay.ne.jp/event/",
+      "mode": "playwright",
+      "status": "ok",
+      "fetched": 6,
+      "added": 6,
+      "error": null
+    },
+    {
+      "id": "paypay_jumbo",
+      "url": "https://paypay.ne.jp/event/jumbo-coupon/",
+      "mode": "playwright",
+      "status": "empty",
+      "fetched": 0,
+      "added": 0,
+      "error": null
+    },
+    {
+      "id": "smbc_vcoupon",
+      "url": "https://www.smbc-card.com/camp/vcoupon/index.jsp",
+      "mode": "playwright",
+      "status": "empty",
+      "fetched": 0,
+      "added": 0,
+      "error": null
+    },
+    {
+      "id": "vpoint_tsite",
+      "url": "https://cpn.tsite.jp/list/all",
+      "mode": "playwright",
+      "status": "empty",
+      "fetched": 0,
+      "added": 0,
+      "error": null
+    },
+    {
+      "id": "ponta",
+      "url": "https://point.recruit.co.jp/point/?tab=campaign",
+      "mode": "playwright",
+      "status": "empty",
+      "fetched": 0,
+      "added": 0,
+      "error": null
+    },
+    {
+      "id": "rakuten_card",
+      "url": "https://www.rakuten-card.co.jp/campaign/",
+      "mode": "requests",
+      "status": "ok",
+      "fetched": 3,
+      "added": 3,
+      "error": null
+    },
+    {
+      "id": "rakuten_pay",
+      "url": "https://pay.rakuten.co.jp/campaign/",
+      "mode": "playwright",
+      "status": "empty",
+      "fetched": 0,
+      "added": 0,
+      "error": null
+    },
+    {
+      "id": "paynomi",
+      "url": "https://paynomi.com/",
+      "mode": "requests",
+      "status": "empty",
+      "fetched": 0,
+      "added": 0,
+      "error": null
+    },
+    {
+      "id": "beedash_rakuten",
+      "url": "https://bee-dash.com/blog-entry-18253.html",
+      "mode": "requests",
+      "status": "ok",
+      "fetched": 1,
+      "added": 1,
+      "error": null
+    },
+    {
+      "id": "dpinvest",
+      "url": "https://dp-invest.hateblo.jp/entry/2021/05/17/133745",
+      "mode": "playwright",
+      "status": "ok",
+      "fetched": 2,
+      "added": 2,
+      "error": null
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "paypay-553ac095de",
+      "source": "paypay",
+      "source_label": "PayPay",
+      "title": "「ツルハグループ・ウエルシアグループでNオーガニック対象商品の購入で最大20%戻ってくる」キャンペーン",
+      "benefit_summary": "最大20%戻ってくる",
+      "description": "キャンペーン 外部主催 skuキャンペーン",
+      "merchant_ids": [
+        "welcia"
+      ],
+      "categories": [
+        "ドラッグストア"
+      ],
+      "payment_methods": [
+        "paypay",
+        "vpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": true,
+      "entry_label": "要クーポン獲得",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://paypay.ne.jp/event/retail-sirok-20261201/",
+      "is_fallback": false,
+      "launch_app_id": "paypay",
+      "action_label": "PayPayで開く"
+    },
+    {
+      "id": "paypay-673cb857ed",
+      "source": "paypay",
+      "source_label": "PayPay",
+      "title": "LINEマンガで最大全額戻ってくるPayPayスクラッチくじ",
+      "benefit_summary": "クーポン・還元",
+      "description": "PayPay祭 キャンペーン 外部主催 2026/12/4 〜 12/27",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "paypay"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要クーポン獲得",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-27",
+      "url": "https://paypay.ne.jp/event/line-manga-20261204/",
+      "is_fallback": false,
+      "launch_app_id": "paypay",
+      "action_label": "PayPayで開く"
+    },
+    {
+      "id": "paypay-98034018a2",
+      "source": "paypay",
+      "source_label": "PayPay",
+      "title": "「対象の店舗でエリクシール・マキアージュ・アベンヌ各種対象商品を購入すると最大10%戻ってくる」キャンペーン",
+      "benefit_summary": "最大10%戻ってくる",
+      "description": "キャンペーン 外部主催 skuキャンペーン 2026/12/1 〜 12/31",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "paypay"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要クーポン獲得",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "url": "https://paypay.ne.jp/event/retail-shiseido-20261201/",
+      "is_fallback": false,
+      "launch_app_id": "paypay",
+      "action_label": "PayPayで開く"
+    },
+    {
+      "id": "paypay-4dd2984c26",
+      "source": "paypay",
+      "source_label": "PayPay",
+      "title": "「対象の店舗でONE BY KOSÉ・雪肌精ブライトニングシリーズ各種対象商品を購入すると最大10%戻ってくる」キャンペーン",
+      "benefit_summary": "最大10%戻ってくる",
+      "description": "キャンペーン 外部主催 skuキャンペーン 2026/12/1 〜 12/31",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "paypay"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要クーポン獲得",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "url": "https://paypay.ne.jp/event/retail-kose-20261201/",
+      "is_fallback": false,
+      "launch_app_id": "paypay",
+      "action_label": "PayPayで開く"
+    },
+    {
+      "id": "rakuten_card-e3fa002bfe",
+      "source": "rakuten_card",
+      "source_label": "楽天カード",
+      "title": "抽選で最大10万ポイント!エントリーだけでも1ポイント!",
+      "benefit_summary": "ポイント特典",
+      "description": "開催期間: 2026/12/1(火)10:00~2026/12/31(木)23:59 進呈条件あり 期間限定ポイント",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "rakuten_card"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "url": "https://www.rakuten-card.co.jp/campaign/xlo/jumbo/?l-id=corp_oo_cpnll_corp_jumbo",
+      "is_fallback": false
+    },
+    {
+      "id": "dpoint-04c034d9ba",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "抽選で2人に1人が最大10万dポイント当たる!",
+      "benefit_summary": "ポイント特典",
+      "description": "NEW 要エントリー dポイント連携 リクルートID [PR] 2026/12/21 〜 2027/01/10 ※このキャンペーンのエントリー状況は本画面に反映されません。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": "2026-12-21",
+      "end_date": "2027-01-10",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8034&utm_content=web&redirectID=https%3A%2F%2Fpoint.recruit.co.jp%2Frecruitid%2Fdoc%2Fcampaign%2Fpoint202612_02%2FM5u1a%2F%3Fvos%3Dwercdcapbnrlink20261221016",
+      "is_fallback": false
+    },
+    {
+      "id": "dpoint-2a26d529bf",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "対象商品のご購入で、dポイント最大20倍プレゼント!",
+      "benefit_summary": "最大20倍",
+      "description": "NEW エントリー不要 dポイント連携 エディオンネットショップ 2026/12/21 〜 2027/01/11",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": false,
+      "entry_label": "エントリー不要",
+      "start_date": "2026-12-21",
+      "end_date": "2027-01-11",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8022&redirectID=https%3A%2F%2Fwww.edion.com%2Fspecial.html%3Fidentificationid%3Ddpointupitem%26utm_source%3Ddpoint_ec%26utm_medium%3Dcpv%26utm_campaign%3D2026_12_dpointup20bai",
+      "is_fallback": false
+    },
+    {
+      "id": "paypay-070d764aa0",
+      "source": "paypay",
+      "source_label": "PayPay",
+      "title": "はじめてPayPayギフトを送ると100ポイント戻ってくるキャンペーン",
+      "benefit_summary": "クーポン・還元",
+      "description": "対象者限定 キャンペーン PayPay主催 2026/12/18 〜 2027/1/17",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "paypay"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要クーポン獲得",
+      "start_date": "2026-12-18",
+      "end_date": "2027-01-17",
+      "url": "https://paypay.ne.jp/event/gift-20261218/",
+      "is_fallback": false,
+      "launch_app_id": "paypay",
+      "action_label": "PayPayで開く"
+    },
+    {
+      "id": "rakuten_card-f6b56dcc94",
+      "source": "rakuten_card",
+      "source_label": "楽天カード",
+      "title": "ファンケル200円オフクーポン期間限定で配布中",
+      "benefit_summary": "ポイント特典",
+      "description": "開催期間: 2026/11/19(木)10:00~2027/1/19(火)23:59 進呈条件あり",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "rakuten_card"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": "2026-11-19",
+      "end_date": "2027-01-19",
+      "url": "https://www.rakuten-card.co.jp/campaign/sales/ichiba_recommend?default-tab=fancl&l-id=corp_ad_fancl_corp_cpn_2611",
+      "is_fallback": false
+    },
+    {
+      "id": "beedash_rakuten-60618fd9a0",
+      "source": "beedash_rakuten",
+      "source_label": "楽天まとめ",
+      "title": "【楽天ポイント】ポイントプレゼントキャンペーンまとめ【毎週更新】",
+      "benefit_summary": "まとめ情報",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "rakuten_point"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要確認",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://bee-dash.com/blog-entry-18253.html",
+      "is_fallback": false
+    },
+    {
+      "id": "dpinvest-fb1f374390",
+      "source": "dpinvest",
+      "source_label": "ポイ活まとめ",
+      "title": "dポイント増量が11月1日開始。全員8%、抽選で最大15%",
+      "benefit_summary": "最大15%",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要確認",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://dp-invest.hateblo.jp/entry/2021/05/17/133745#campaign-dpoint",
+      "is_fallback": false
+    },
+    {
+      "id": "dpinvest-33dc1299fc",
+      "source": "dpinvest",
+      "source_label": "ポイ活まとめ",
+      "title": "Kindle本|まとめ買いは最大+15%。d曜日の+3%は金・土曜のみ",
+      "benefit_summary": "+15%",
+      "description": "読み放題のKindle+とは別に、 読みたい本を買って手元に残す なら、金・土曜日が狙い目です。Kindle本の商品ポイントとまとめ買いのボーナスに、対象のd払いでdポイントも加算できます。 本を買う前に毎週エントリー。 冬のまとめ買い…",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://dp-invest.hateblo.jp/entry/2021/05/17/133745",
+      "is_fallback": false
+    },
+    {
+      "id": "dpoint-92cd7087a4",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "合計300円以上購入すると抽選でdポイント最大全額還元!",
+      "benefit_summary": "ポイント特典",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://dbook.docomo.ne.jp/campaign/detail/2612-nenmatsu-point/?utm_source=dpointclub&utm_medium=free-display&utm_campaign=dbook_202612_dptccp3&utm_content=dad_non_non_kangen",
+      "is_fallback": false
+    },
+    {
+      "id": "dpoint-9138d6fd01",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "お買物で総額1億ポイント山分け!",
+      "benefit_summary": "ポイント特典",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://dpoint.docomo.ne.jp/cp_7/list_261101_7820/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202611_7820",
+      "is_fallback": false
+    },
+    {
+      "id": "dpoint-0fe893e398",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "対象宿予約とチェックアウトで最大65%ポイント追加還元!",
+      "benefit_summary": "最大65%",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_7508&utm_content=web&redirectID=https%3A%2F%2Fwww.jalan.net%2Ftheme%2Fpointup%2F%3Fvos%3Dotjlnxodbnzzx00000390",
+      "is_fallback": false
+    },
+    {
+      "id": "dpoint-0969e32f8e",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "会員限定!映画GIFT or dポイントプレゼント",
+      "benefit_summary": "ポイント特典",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://comotto.docomo.ne.jp/campaign/00000042/?utm_source=dpointclub&utm_medium=applink&utm_campaign=comotto_202612&utm_content=dpc_banner",
+      "is_fallback": false
+    },
+    {
+      "id": "paypay-c9fcc4de55",
+      "source": "paypay",
+      "source_label": "PayPay",
+      "title": "あなたの街のおトクをチェック! 各自治体のキャンペーンも開催中",
+      "benefit_summary": "クーポン・還元",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "paypay"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要クーポン獲得",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://paypay.ne.jp/event/support-local",
+      "is_fallback": false,
+      "launch_app_id": "paypay",
+      "action_label": "PayPayで開く"
+    },
+    {
+      "id": "rakuten_card-0c11e359de",
+      "source": "rakuten_card",
+      "source_label": "楽天カード",
+      "title": "SPU楽天カード特典分+1倍",
+      "benefit_summary": "1倍",
+      "description": "開催期間: 常時開催 進呈条件・上限あり 期間限定ポイント",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "rakuten_card"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://www.rakuten-card.co.jp/campaign/rakuten-card/point-up/",
+      "is_fallback": false
+    },
+    {
+      "id": "ponta-b88ed9fee4",
+      "source": "ponta",
+      "source_label": "Ponta",
+      "title": "Ponta 開催中キャンペーン一覧",
+      "benefit_summary": "一覧確認",
+      "description": "ローソンやはま寿司などPonta提携先向けのポイント倍付け・抽選キャンペーンを確認。",
+      "merchant_ids": [
+        "lawson",
+        "hamazushi"
+      ],
+      "categories": [
+        "コンビニ",
+        "寿司・飲食"
+      ],
+      "payment_methods": [
+        "ponta"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー確認",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://point.recruit.co.jp/point/?tab=campaign",
+      "is_fallback": true
+    },
+    {
+      "id": "rakuten_pay-1759a9af36",
+      "source": "rakuten_pay",
+      "source_label": "楽天ペイ",
+      "title": "楽天ペイ 超トク還元・ポイント二重取り",
+      "benefit_summary": "最大1.5%還元",
+      "description": "楽天キャッシュ払いとポイントカード提示を組み合わせる定番企画。ファミリーマート・吉野家等で有効。",
+      "merchant_ids": [
+        "familymart",
+        "yoshinoya"
+      ],
+      "categories": [
+        "コンビニ",
+        "牛丼・飲食"
+      ],
+      "payment_methods": [
+        "rakuten_card",
+        "rakuten_pay"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー確認",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://pay.rakuten.co.jp/campaign/chotoku-kangen/",
+      "is_fallback": true,
+      "launch_app_id": "rakuten_pay",
+      "action_label": "楽天ペイで開く"
+    },
+    {
+      "id": "smbc_vcoupon-00c7356629",
+      "source": "smbc_vcoupon",
+      "source_label": "Vクーポン",
+      "title": "Vクーポン 対象店舗の上乗せ還元を確認",
+      "benefit_summary": "常設・要セット",
+      "description": "セブン-イレブン・ローソン・飲食店等の対象クーポンをVpassアプリで事前セットすると通常還元に上乗せ。",
+      "merchant_ids": [
+        "seven_eleven",
+        "lawson",
+        "mcdonalds",
+        "saizeriya",
+        "skylark",
+        "doutor",
+        "sukiya",
+        "hamazushi",
+        "mos_burger",
+        "ministop"
+      ],
+      "categories": [
+        "コンビニ"
+      ],
+      "payment_methods": [
+        "olive_credit",
+        "vpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": true,
+      "entry_label": "要クーポンセット",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://www.smbc-card.com/camp/vcoupon/index.jsp",
+      "is_fallback": true,
+      "launch_app_id": "vpass",
+      "action_label": "Vpassで開く"
+    },
+    {
+      "id": "vpoint_tsite-39b66806b7",
+      "source": "vpoint_tsite",
+      "source_label": "Vポイント",
+      "title": "Vポイント 開催中キャンペーン一覧",
+      "benefit_summary": "一覧確認",
+      "description": "ウエルシアや提携チェーン向けのエントリー制ボーナスポイント企画を公式一覧で随時チェック。",
+      "merchant_ids": [
+        "welcia"
+      ],
+      "categories": [
+        "ドラッグストア"
+      ],
+      "payment_methods": [
+        "vpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://cpn.tsite.jp/list/all",
+      "is_fallback": true
+    }
+  ]
+}

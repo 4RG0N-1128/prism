@@ -1,0 +1,27 @@
+{
+  "name": "Prism — スマート決済ナビ",
+  "short_name": "Prism",
+  "description": "今いるお店で一番お得な支払い方法・提示ポイント・開催中キャンペーンをレジ前で即表示する個人用決済ナビ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "lang": "ja",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
