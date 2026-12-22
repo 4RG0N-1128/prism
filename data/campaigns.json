@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T11:23:57+09:00",
-  "updatedAt": "2026-12-22T11:23:57+09:00",
+  "updated_at": "2026-12-22T11:44:01+09:00",
+  "updatedAt": "2026-12-22T11:44:01+09:00",
   "is_sample": false,
   "source_stats": [
     {
@@ -61,19 +61,19 @@
     {
       "id": "rakuten_card",
       "url": "https://www.rakuten-card.co.jp/campaign/",
-      "mode": "requests",
-      "status": "ok",
-      "fetched": 3,
-      "added": 3,
-      "error": null
+      "mode": "error",
+      "status": "error",
+      "fetched": 0,
+      "added": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.rakuten-card.co.jp/campaign/"
     },
     {
       "id": "rakuten_pay",
       "url": "https://pay.rakuten.co.jp/campaign/",
       "mode": "playwright",
-      "status": "empty",
-      "fetched": 0,
-      "added": 0,
+      "status": "ok",
+      "fetched": 3,
+      "added": 3,
       "error": null
     },
     {
@@ -199,26 +199,6 @@
       "action_label": "PayPayで開く"
     },
     {
-      "id": "rakuten_card-e3fa002bfe",
-      "source": "rakuten_card",
-      "source_label": "楽天カード",
-      "title": "抽選で最大10万ポイント!エントリーだけでも1ポイント!",
-      "benefit_summary": "ポイント特典",
-      "description": "開催期間: 2026/12/1(火)10:00~2026/12/31(木)23:59 進呈条件あり 期間限定ポイント",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "rakuten_card"
-      ],
-      "all_merchants": true,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": "2026-12-01",
-      "end_date": "2026-12-31",
-      "url": "https://www.rakuten-card.co.jp/campaign/xlo/jumbo/?l-id=corp_oo_cpnll_corp_jumbo",
-      "is_fallback": false
-    },
-    {
       "id": "dpoint-04c034d9ba",
       "source": "dpoint",
       "source_label": "dポイント",
@@ -236,26 +216,6 @@
       "start_date": "2026-12-21",
       "end_date": "2027-01-10",
       "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8034&utm_content=web&redirectID=https%3A%2F%2Fpoint.recruit.co.jp%2Frecruitid%2Fdoc%2Fcampaign%2Fpoint202612_02%2FM5u1a%2F%3Fvos%3Dwercdcapbnrlink20261221016",
-      "is_fallback": false
-    },
-    {
-      "id": "dpoint-2a26d529bf",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "対象商品のご購入で、dポイント最大20倍プレゼント!",
-      "benefit_summary": "最大20倍",
-      "description": "NEW エントリー不要 dポイント連携 エディオンネットショップ 2026/12/21 〜 2027/01/11",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": true,
-      "requires_entry": false,
-      "entry_label": "エントリー不要",
-      "start_date": "2026-12-21",
-      "end_date": "2027-01-11",
-      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8022&redirectID=https%3A%2F%2Fwww.edion.com%2Fspecial.html%3Fidentificationid%3Ddpointupitem%26utm_source%3Ddpoint_ec%26utm_medium%3Dcpv%26utm_campaign%3D2026_12_dpointup20bai",
       "is_fallback": false
     },
     {
@@ -279,26 +239,6 @@
       "is_fallback": false,
       "launch_app_id": "paypay",
       "action_label": "PayPayで開く"
-    },
-    {
-      "id": "rakuten_card-f6b56dcc94",
-      "source": "rakuten_card",
-      "source_label": "楽天カード",
-      "title": "ファンケル200円オフクーポン期間限定で配布中",
-      "benefit_summary": "ポイント特典",
-      "description": "開催期間: 2026/11/19(木)10:00~2027/1/19(火)23:59 進呈条件あり",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "rakuten_card"
-      ],
-      "all_merchants": true,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": "2026-11-19",
-      "end_date": "2027-01-19",
-      "url": "https://www.rakuten-card.co.jp/campaign/sales/ichiba_recommend?default-tab=fancl&l-id=corp_ad_fancl_corp_cpn_2611",
-      "is_fallback": false
     },
     {
       "id": "beedash_rakuten-60618fd9a0",
@@ -361,6 +301,26 @@
       "is_fallback": false
     },
     {
+      "id": "dpoint-d51229a8ef",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "対象店舗でもれなく2倍!宅配・テイクアウトの利用で5倍!",
+      "benefit_summary": "2倍",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://dpoint.docomo.ne.jp/cp_7/skylark_261201_8023/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8023",
+      "is_fallback": false
+    },
+    {
       "id": "dpoint-92cd7087a4",
       "source": "dpoint",
       "source_label": "dポイント",
@@ -378,26 +338,6 @@
       "start_date": null,
       "end_date": null,
       "url": "https://dbook.docomo.ne.jp/campaign/detail/2612-nenmatsu-point/?utm_source=dpointclub&utm_medium=free-display&utm_campaign=dbook_202612_dptccp3&utm_content=dad_non_non_kangen",
-      "is_fallback": false
-    },
-    {
-      "id": "dpoint-9138d6fd01",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "お買物で総額1億ポイント山分け!",
-      "benefit_summary": "ポイント特典",
-      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": true,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": null,
-      "end_date": null,
-      "url": "https://dpoint.docomo.ne.jp/cp_7/list_261101_7820/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202611_7820",
       "is_fallback": false
     },
     {
@@ -441,6 +381,26 @@
       "is_fallback": false
     },
     {
+      "id": "dpoint-6ae474df00",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "【20日~25日限定】買えば買うほどポイントアップ!",
+      "benefit_summary": "ポイント特典",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://dshopping.docomo.ne.jp/campaign/dacrdpointup/?utm_source=dpointclub&utm_medium=free-display&utm_campaign=dshopping_20261220_dacrdpointup_dpccp",
+      "is_fallback": false
+    },
+    {
       "id": "paypay-c9fcc4de55",
       "source": "paypay",
       "source_label": "PayPay",
@@ -463,15 +423,16 @@
       "action_label": "PayPayで開く"
     },
     {
-      "id": "rakuten_card-0c11e359de",
-      "source": "rakuten_card",
-      "source_label": "楽天カード",
-      "title": "SPU楽天カード特典分+1倍",
-      "benefit_summary": "1倍",
-      "description": "開催期間: 常時開催 進呈条件・上限あり 期間限定ポイント",
+      "id": "rakuten_pay-ea93aa1aab",
+      "source": "rakuten_pay",
+      "source_label": "楽天ペイ",
+      "title": "【定常】見てポイント",
+      "benefit_summary": "ポイント還元",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
       "merchant_ids": [],
       "categories": [],
       "payment_methods": [
+        "rakuten_pay",
         "rakuten_card"
       ],
       "all_merchants": true,
@@ -479,8 +440,57 @@
       "entry_label": "要エントリー",
       "start_date": null,
       "end_date": null,
-      "url": "https://www.rakuten-card.co.jp/campaign/rakuten-card/point-up/",
-      "is_fallback": false
+      "url": "https://pay.rakuten.co.jp/campaign/sps-zouryou/?scid=wi_pym_cpn_group",
+      "is_fallback": false,
+      "launch_app_id": "rakuten_pay",
+      "action_label": "楽天ペイで開く"
+    },
+    {
+      "id": "rakuten_pay-41af26b8d2",
+      "source": "rakuten_pay",
+      "source_label": "楽天ペイ",
+      "title": "【ポイ活】お得なポイ活情報を掲載中!楽天ポイントをザクザク貯めよう",
+      "benefit_summary": "ポイント還元",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "rakuten_card",
+        "rakuten_pay",
+        "rakuten_point"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://pay.rakuten.co.jp/campaign/point-gallery/?scid=wi_pym_cpn_group",
+      "is_fallback": false,
+      "launch_app_id": "rakuten_pay",
+      "action_label": "楽天ペイで開く"
+    },
+    {
+      "id": "rakuten_pay-bdebde8709",
+      "source": "rakuten_pay",
+      "source_label": "楽天ペイ",
+      "title": "楽天ペイアプリユーザ必見!楽天モバイルでもっとおトクに!最強トクトク特集",
+      "benefit_summary": "ポイント還元",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "rakuten_card",
+        "rakuten_pay"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://pay.rakuten.co.jp/campaign/mobile-hub/?scid=wi_pym_cpn_group",
+      "is_fallback": false,
+      "launch_app_id": "rakuten_pay",
+      "action_label": "楽天ペイで開く"
     },
     {
       "id": "ponta-b88ed9fee4",
@@ -507,35 +517,6 @@
       "end_date": null,
       "url": "https://point.recruit.co.jp/point/?tab=campaign",
       "is_fallback": true
-    },
-    {
-      "id": "rakuten_pay-1759a9af36",
-      "source": "rakuten_pay",
-      "source_label": "楽天ペイ",
-      "title": "楽天ペイ 超トク還元・ポイント二重取り",
-      "benefit_summary": "最大1.5%還元",
-      "description": "楽天キャッシュ払いとポイントカード提示を組み合わせる定番企画。ファミリーマート・吉野家等で有効。",
-      "merchant_ids": [
-        "familymart",
-        "yoshinoya"
-      ],
-      "categories": [
-        "コンビニ",
-        "牛丼・飲食"
-      ],
-      "payment_methods": [
-        "rakuten_card",
-        "rakuten_pay"
-      ],
-      "all_merchants": true,
-      "requires_entry": true,
-      "entry_label": "要エントリー確認",
-      "start_date": null,
-      "end_date": null,
-      "url": "https://pay.rakuten.co.jp/campaign/chotoku-kangen/",
-      "is_fallback": true,
-      "launch_app_id": "rakuten_pay",
-      "action_label": "楽天ペイで開く"
     },
     {
       "id": "smbc_vcoupon-00c7356629",
@@ -595,6 +576,26 @@
       "start_date": null,
       "end_date": null,
       "url": "https://cpn.tsite.jp/list/all",
+      "is_fallback": true
+    },
+    {
+      "id": "rakuten_card-8efa4b0697",
+      "source": "rakuten_card",
+      "source_label": "楽天カード",
+      "title": "楽天カード 街の利用向けキャンペーン一覧",
+      "benefit_summary": "一覧確認",
+      "description": "楽天カードでの街の決済に適用できるエントリー型キャンペーンを公式ページで一括確認。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "rakuten_card"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://www.rakuten-card.co.jp/campaign/",
       "is_fallback": true
     }
   ]
