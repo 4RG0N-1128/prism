@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T09:53:47+09:00",
-  "updatedAt": "2026-12-23T09:53:47+09:00",
+  "updated_at": "2026-12-24T10:00:51+09:00",
+  "updatedAt": "2026-12-24T10:00:51+09:00",
   "is_sample": false,
   "source_stats": [
     {
@@ -106,49 +106,20 @@
   ],
   "campaigns": [
     {
-      "id": "dpoint-a9e2dd8513",
+      "id": "dpoint-2424872148",
       "source": "dpoint",
       "source_label": "dポイント",
-      "title": "dポイント利用でもれなく20%ポイントバックキャンペーン!",
-      "benefit_summary": "ポイント特典",
-      "description": "実施中 エントリー不要 dポイントカード エディオン 2026/12/14 〜 2026/12/31",
+      "title": "花王対象商品を対象店舗で購入すると最大+10%戻ってくる!",
+      "benefit_summary": "+10%",
+      "description": "終了間近 要エントリー dポイントカード d払い カワチ薬品、キリン堂、サンドラッグ、ドラッグトップス、ザグザグ、スギ薬局、ジャパン、V・ドラッグ、ツルハドラッグ、くすりの福太郎 2026/12/01 〜 2026/12/31 ※このキ…",
       "merchant_ids": [
-        "edion"
+        "sugi_pharmacy",
+        "tsuruha",
+        "sundrug",
+        "kirindo"
       ],
       "categories": [
-        "家電量販店"
-      ],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": false,
-      "requires_entry": false,
-      "entry_label": "エントリー不要",
-      "start_date": "2026-12-14",
-      "end_date": "2026-12-31",
-      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_7929&redirectID=https%3A%2F%2Fmy.edion.jp%2Fr%2F1dab40759d",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "merchant",
-      "guide_steps": [
-        "公式の個別ページを開き、エントリー不要の条件を確認する。",
-        "事前エントリー不要でそのまま対象条件を満たせば適用される。",
-        "レジでは該当のポイント提示または決済手段で支払う。"
-      ],
-      "is_fallback": false
-    },
-    {
-      "id": "dpoint-9a8dc9a57c",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "ハズレなし!抽選でdポイント最大1,000倍キャンペーン",
-      "benefit_summary": "000倍",
-      "description": "実施中 要エントリー dポイントカード モスバーガー、モスのネット注文 2026/12/01 〜 2026/12/31",
-      "merchant_ids": [
-        "mos_burger"
-      ],
-      "categories": [
-        "ファストフード"
+        "ドラッグストア"
       ],
       "payment_methods": [
         "dpoint"
@@ -158,14 +129,46 @@
       "entry_label": "要エントリー",
       "start_date": "2026-12-01",
       "end_date": "2026-12-31",
-      "url": "https://dpoint.docomo.ne.jp/cp_7/mos-burger_261201_8001/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8001",
+      "url": "https://dpoint.docomo.ne.jp/cp_6/mustbuy/kao_tokutokufes_202612_MI0154/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_0154&utm_content=web",
       "url_type": "direct",
-      "bonus_rate": null,
+      "bonus_rate": 10.0,
       "scope": "sku_or_cond",
       "guide_steps": [
         "公式の個別ページを開き、要エントリーの条件を確認する。",
         "決済・提示の前にエントリーを完了させておく。",
         "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false
+    },
+    {
+      "id": "dpoint-a2c055793e",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "お会計時にdポイントをためると最大10,000ポイントあたる",
+      "benefit_summary": "最大10,000ポイント",
+      "description": "実施中 要エントリー dポイントカード イオンシネマ 2026/12/11 〜 2027/01/28",
+      "merchant_ids": [
+        "aeon"
+      ],
+      "categories": [
+        "スーパー"
+      ],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": "2026-12-11",
+      "end_date": "2027-01-28",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/aeoncinema_261211_7984/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_7984",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "merchant",
+      "guide_steps": [
+        "公式の個別ページを開き、要エントリーの条件を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
+        "レジでは該当のポイント提示または決済手段で支払う。"
       ],
       "is_fallback": false
     },
@@ -360,12 +363,12 @@
       "is_fallback": false
     },
     {
-      "id": "dpoint-bd4632de57",
+      "id": "dpoint-aa78314a7c",
       "source": "dpoint",
       "source_label": "dポイント",
-      "title": "限定オリジナルグッズやdポイントが総勢600名さまに当たる",
+      "title": "新春お年玉みくじキャンペーン!最大10万ポイント当たる!",
       "benefit_summary": "ポイント特典",
-      "description": "NEW 要エントリー dポイントクラブ 2026/12/21 〜 2027/01/10 ※このキャンペーンのエントリー状況は本画面に反映されません。",
+      "description": "NEW 要エントリー dポイント連携 リクルートID [PR] 2026/12/21 〜 2027/01/10 ※このキャンペーンのエントリー状況は本画面に反映されません。",
       "merchant_ids": [],
       "categories": [],
       "payment_methods": [
@@ -376,7 +379,35 @@
       "entry_label": "要エントリー",
       "start_date": "2026-12-21",
       "end_date": "2027-01-10",
-      "url": "https://www.docomo.ne.jp/special_contents/max_giants/campaign_6/index.html?utm_source=dpointclub&utm_medium=free-display&utm_campaign=docomoMAX_202612_MKS0021&argument=phMVk6SJ&dmai=a6b0f8acdbb402",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8034&utm_content=web&redirectID=https%3A%2F%2Fpoint.recruit.co.jp%2Frecruitid%2Fdoc%2Fcampaign%2Fpoint202612_02%2FM5u1a%2F%3Fvos%3Dwercdcapbnrlink20261221004",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "sku_or_cond",
+      "guide_steps": [
+        "公式の個別ページを開き、要エントリーの条件を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
+        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false
+    },
+    {
+      "id": "dpoint-b9eed963e3",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "必ず全員100ptもらえる!かんたん投資体験をはじめよう!",
+      "benefit_summary": "100ptもらえる",
+      "description": "NEW 要エントリー dポイント運用 2026/12/23 〜 2027/03/31",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": "2026-12-23",
+      "end_date": "2027-03-31",
+      "url": "https://dpoint-inv.smt.docomo.ne.jp/campaign/point2612/index.html?utm_source=dpointclub&utm_medium=free-display&utm_campaign=dpointinv_202612_cp_100pt_inv_2612_dpointclub_web_pull_applink-campaign_001",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
@@ -444,10 +475,10 @@
       "is_fallback": false
     },
     {
-      "id": "dpoint-aa78314a7c",
+      "id": "dpoint-bd4632de57",
       "source": "dpoint",
       "source_label": "dポイント",
-      "title": "新春お年玉みくじキャンペーン!最大10万ポイント当たる!",
+      "title": "限定オリジナルグッズやdポイントが総勢600名さまに当たる",
       "benefit_summary": "ポイント特典",
       "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
       "merchant_ids": [],
@@ -460,35 +491,7 @@
       "entry_label": "要エントリー",
       "start_date": null,
       "end_date": null,
-      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8034&utm_content=web&redirectID=https%3A%2F%2Fpoint.recruit.co.jp%2Frecruitid%2Fdoc%2Fcampaign%2Fpoint202612_02%2FM5u1a%2F%3Fvos%3Dwercdcapbnrlink20261221004",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "sku_or_cond",
-      "guide_steps": [
-        "公式の個別ページを開き、要エントリーの条件を確認する。",
-        "決済・提示の前にエントリーを完了させておく。",
-        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
-      ],
-      "is_fallback": false
-    },
-    {
-      "id": "dpoint-fc8ccfae8f",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "年末年始お買物でdポイント最大10,000ポイント",
-      "benefit_summary": "最大10,000ポイント",
-      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": true,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": null,
-      "end_date": null,
-      "url": "https://dshopping.docomo.ne.jp/campaign/cp202612632/?utm_source=dpointclub&utm_medium=owned&utm_campaign=202612_951153_dshopping_20261223_cp202612632_dpccp",
+      "url": "https://www.docomo.ne.jp/special_contents/max_giants/campaign_6/index.html?utm_source=dpointclub&utm_medium=free-display&utm_campaign=docomoMAX_202612_MKS0021&argument=phMVk6SJ&dmai=a6b0f8acdbb402",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
