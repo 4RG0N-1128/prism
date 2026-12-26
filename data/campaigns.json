@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T09:58:27+09:00",
-  "updatedAt": "2026-12-25T09:58:27+09:00",
+  "updated_at": "2026-12-26T09:45:53+09:00",
+  "updatedAt": "2026-12-26T09:45:53+09:00",
   "is_sample": false,
   "source_stats": [
     {
@@ -61,11 +61,11 @@
     {
       "id": "rakuten_card",
       "url": "https://www.rakuten-card.co.jp/campaign/",
-      "mode": "error",
-      "status": "error",
+      "mode": "playwright",
+      "status": "empty",
       "fetched": 0,
       "added": 0,
-      "error": "ReadTimeout: HTTPSConnectionPool(host='www.rakuten-card.co.jp', port=443): Read timed out. (read timeout=10)"
+      "error": null
     },
     {
       "id": "rakuten_pay",
@@ -106,17 +106,51 @@
   ],
   "campaigns": [
     {
-      "id": "dpoint-49eb03ac06",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "年末年始の運試し!くじ購入で最大1万ポイントが抽選で当たる!",
-      "benefit_summary": "ポイント特典",
-      "description": "NEW 要エントリー ドコモスポーツくじ 2026/12/19 〜 2027/01/06",
+      "id": "paypay-d8d3907c48",
+      "source": "paypay",
+      "source_label": "PayPay",
+      "title": "セブン-イレブンで税込700円以上決済すると1等最大全額戻ってくるPayPayジャンボ",
+      "benefit_summary": "クーポン・還元",
+      "description": "キャンペーン 共同主催 2026/12/26 〜 2027/1/3",
       "merchant_ids": [
-        "mos_burger"
+        "seven_eleven"
       ],
       "categories": [
-        "ファストフード"
+        "コンビニ"
+      ],
+      "payment_methods": [
+        "paypay"
+      ],
+      "all_merchants": false,
+      "requires_entry": true,
+      "entry_label": "要クーポン獲得",
+      "start_date": "2026-12-26",
+      "end_date": "2027-01-03",
+      "url": "https://paypay.ne.jp/event/seven-eleven-20261226/",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "merchant",
+      "guide_steps": [
+        "PayPayアプリを開き、クーポン・キャンペーン画面で対象内容を確認する。",
+        "会計前に必ずクーポンを獲得・セット済みの状態にする。",
+        "レジでは該当のポイント提示または決済手段で支払う。"
+      ],
+      "is_fallback": false,
+      "launch_app_id": "paypay",
+      "action_label": "PayPayで開く"
+    },
+    {
+      "id": "dpoint-c86a1a5a3b",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "dポイントカードを提示してお買物するとdポイント3倍!",
+      "benefit_summary": "ポイント3倍",
+      "description": "NEW 要エントリー dポイントカード ジェイアール名古屋タカシマヤ、ジェイアール名古屋タカシマヤ フードメゾン岡崎店、タカシマヤ ゲートタワーモール 2026/12/25 〜 2027/01/05",
+      "merchant_ids": [
+        "takashimaya"
+      ],
+      "categories": [
+        "百貨店"
       ],
       "payment_methods": [
         "dpoint"
@@ -124,16 +158,16 @@
       "all_merchants": false,
       "requires_entry": true,
       "entry_label": "要エントリー",
-      "start_date": "2026-12-19",
-      "end_date": "2027-01-06",
-      "url": "https://toto.docomo.ne.jp/contents_lp/202612/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=member_register-20261219-cnd0313-dpc0001-notuse",
+      "start_date": "2026-12-25",
+      "end_date": "2027-01-05",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/direct.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8012&redirectID=https%3A%2F%2Fwww.docomo.ne.jp%2Fcampaign_event%2Ftokai%2Ftakashimaya_dpoint12%2F",
       "url_type": "direct",
       "bonus_rate": null,
-      "scope": "sku_or_cond",
+      "scope": "merchant",
       "guide_steps": [
         "公式の個別ページを開き、要エントリーの条件を確認する。",
         "決済・提示の前にエントリーを完了させておく。",
-        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+        "レジでは該当のポイント提示または決済手段で支払う。"
       ],
       "is_fallback": false
     },
@@ -161,42 +195,6 @@
       "url": "https://paypay.ne.jp/event/gu-20261225/",
       "url_type": "direct",
       "bonus_rate": null,
-      "scope": "sku_or_cond",
-      "guide_steps": [
-        "PayPayアプリを開き、クーポン・キャンペーン画面で対象内容を確認する。",
-        "会計前に必ずクーポンを獲得・セット済みの状態にする。",
-        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
-      ],
-      "is_fallback": false,
-      "launch_app_id": "paypay",
-      "action_label": "PayPayで開く"
-    },
-    {
-      "id": "paypay-7832363cce",
-      "source": "paypay",
-      "source_label": "PayPay",
-      "title": "「ツルハグループ、ウエルシアグループで旭化成ホームプロダクツ各種商品をPayPayで支払うと最大20%戻ってくる」キャンペーン",
-      "benefit_summary": "最大20%戻ってくる",
-      "description": "キャンペーン 外部主催 skuキャンペーン 2026/12/1 〜 2027/1/31",
-      "merchant_ids": [
-        "welcia",
-        "tsuruha"
-      ],
-      "categories": [
-        "ドラッグストア"
-      ],
-      "payment_methods": [
-        "vpoint",
-        "paypay"
-      ],
-      "all_merchants": false,
-      "requires_entry": true,
-      "entry_label": "要クーポン獲得",
-      "start_date": "2026-12-01",
-      "end_date": "2027-01-31",
-      "url": "https://paypay.ne.jp/event/retail-asahikasei-20261201/",
-      "url_type": "direct",
-      "bonus_rate": 20.0,
       "scope": "sku_or_cond",
       "guide_steps": [
         "PayPayアプリを開き、クーポン・キャンペーン画面で対象内容を確認する。",
@@ -304,6 +302,34 @@
       "action_label": "PayPayで開く"
     },
     {
+      "id": "dpoint-6e8a4f7ef3",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "事前エントリー受付中!お正月はおトクにお買物",
+      "benefit_summary": "ポイント特典",
+      "description": "予告 要エントリー dポイント連携 and ST 2027/01/01 〜 2027/01/03",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": "2027-01-01",
+      "end_date": "2027-01-03",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202603_7213&redirectID=https%3A%2F%2Fwww.dot-st.com%2Fcp%2Fdpoint_2701x3cp",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "sku_or_cond",
+      "guide_steps": [
+        "公式の個別ページを開き、要エントリーの条件を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
+        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false
+    },
+    {
       "id": "dpoint-04c034d9ba",
       "source": "dpoint",
       "source_label": "dポイント",
@@ -332,23 +358,23 @@
       "is_fallback": false
     },
     {
-      "id": "dpoint-b9eed963e3",
+      "id": "dpoint-bd4632de57",
       "source": "dpoint",
       "source_label": "dポイント",
-      "title": "必ず全員100ptもらえる!かんたん投資体験をはじめよう!",
-      "benefit_summary": "100ptもらえる",
-      "description": "NEW 要エントリー dポイント運用 2026/12/23 〜 2027/03/31",
+      "title": "限定オリジナルグッズやdポイントが総勢600名さまに当たる",
+      "benefit_summary": "ポイント特典",
+      "description": "NEW 要エントリー dポイントクラブ 2026/12/21 〜 2027/01/10 ※このキャンペーンのエントリー状況は本画面に反映されません。",
       "merchant_ids": [],
       "categories": [],
       "payment_methods": [
         "dpoint"
       ],
-      "all_merchants": true,
+      "all_merchants": false,
       "requires_entry": true,
       "entry_label": "要エントリー",
-      "start_date": "2026-12-23",
-      "end_date": "2027-03-31",
-      "url": "https://dpoint-inv.smt.docomo.ne.jp/campaign/point2612/index.html?utm_source=dpointclub&utm_medium=free-display&utm_campaign=dpointinv_202612_cp_100pt_inv_2612_dpointclub_web_pull_applink-campaign_001",
+      "start_date": "2026-12-21",
+      "end_date": "2027-01-10",
+      "url": "https://www.docomo.ne.jp/special_contents/max_giants/campaign_6/index.html?utm_source=dpointclub&utm_medium=free-display&utm_campaign=docomoMAX_202612_MKS0021&argument=phMVk6SJ&dmai=a6b0f8acdbb402",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
@@ -416,11 +442,11 @@
       "is_fallback": false
     },
     {
-      "id": "dpoint-cef5a9aa27",
+      "id": "dpoint-aa78314a7c",
       "source": "dpoint",
       "source_label": "dポイント",
-      "title": "はじめての購入で最大1,000ポイントプレゼント",
-      "benefit_summary": "最大1,000ポイント",
+      "title": "新春お年玉みくじキャンペーン!最大10万ポイント当たる!",
+      "benefit_summary": "ポイント特典",
       "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
       "merchant_ids": [],
       "categories": [],
@@ -432,7 +458,7 @@
       "entry_label": "要エントリー",
       "start_date": null,
       "end_date": null,
-      "url": "https://dshopping.docomo.ne.jp/campaign/dshoppingfirst//?utm_source=dpointclub&utm_medium=free-display&utm_campaign=dshopping_20261202_dshoppingfirst_dpccp",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8034&utm_content=web&redirectID=https%3A%2F%2Fpoint.recruit.co.jp%2Frecruitid%2Fdoc%2Fcampaign%2Fpoint202612_02%2FM5u1a%2F%3Fvos%3Dwercdcapbnrlink20261221004",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
@@ -444,39 +470,11 @@
       "is_fallback": false
     },
     {
-      "id": "dpoint-fc8ccfae8f",
+      "id": "dpoint-cfb6061ebd",
       "source": "dpoint",
       "source_label": "dポイント",
-      "title": "年末年始お買物でdポイント最大10,000ポイント",
-      "benefit_summary": "最大10,000ポイント",
-      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": true,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": null,
-      "end_date": null,
-      "url": "https://dshopping.docomo.ne.jp/campaign/cp202612632/?utm_source=dpointclub&utm_medium=owned&utm_campaign=202612_951153_dshopping_20261223_cp202612632_dpccp",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "sku_or_cond",
-      "guide_steps": [
-        "公式の個別ページを開き、要エントリーの条件を確認する。",
-        "決済・提示の前にエントリーを完了させておく。",
-        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
-      ],
-      "is_fallback": false
-    },
-    {
-      "id": "dpoint-9a86ee6da5",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "dカードでのお支払い+対象商品購入でdポイント最大20倍!",
-      "benefit_summary": "最大20倍",
+      "title": "【無料】友だち追加でLINEスタンプもらえる",
+      "benefit_summary": "ポイント特典",
       "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
       "merchant_ids": [],
       "categories": [],
@@ -488,7 +486,7 @@
       "entry_label": "要エントリー",
       "start_date": null,
       "end_date": null,
-      "url": "https://dshopping.docomo.ne.jp/campaign/cp202200500/?utm_source=dpointclub&utm_medium=free-display&utm_campaign=dshopping_20261225_cp202200500_dpccp",
+      "url": "https://dpoint.docomo.ne.jp/cp_sns/dpc/dpc_line/?utm_source=dpointclub&utm_medium=owned&utm_campaign=202612_947614_dpc_202610_40WL5O-owned",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
@@ -548,6 +546,37 @@
       "start_date": null,
       "end_date": null,
       "url": "https://pay.rakuten.co.jp/campaign/sps-zouryou/?scid=wi_pym_cpn_group",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "sku_or_cond",
+      "guide_steps": [
+        "楽天ペイアプリを開き、クーポン・キャンペーン画面で対象内容を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
+        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false,
+      "launch_app_id": "rakuten_pay",
+      "action_label": "楽天ペイで開く"
+    },
+    {
+      "id": "rakuten_pay-86f8fdbd4f",
+      "source": "rakuten_pay",
+      "source_label": "楽天ペイ",
+      "title": "要エントリー New 2027年運試し!最大10,000ポイント!楽天ペイ新春おみくじ 02/01 09:59まで",
+      "benefit_summary": "最大10,000ポイント",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "rakuten_card",
+        "rakuten_pay"
+      ],
+      "all_merchants": false,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://pointcard.rakuten.co.jp/campaign/entire/20261225/?scid=wi_pym_cpn_list",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
@@ -672,37 +701,6 @@
       "start_date": null,
       "end_date": null,
       "url": "https://pay.rakuten.co.jp/campaign/pay-5and0day/?scid=wi_pym_cpn_list",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "sku_or_cond",
-      "guide_steps": [
-        "楽天ペイアプリを開き、クーポン・キャンペーン画面で対象内容を確認する。",
-        "決済・提示の前にエントリーを完了させておく。",
-        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
-      ],
-      "is_fallback": false,
-      "launch_app_id": "rakuten_pay",
-      "action_label": "楽天ペイで開く"
-    },
-    {
-      "id": "rakuten_pay-54e0f89eed",
-      "source": "rakuten_pay",
-      "source_label": "楽天ペイ",
-      "title": "毎月開催 要エントリー 最大1,000ポイント進呈!楽天ペイデビューボーナス 01/05 09:59まで",
-      "benefit_summary": "最大1,000ポイント",
-      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "rakuten_card",
-        "rakuten_pay"
-      ],
-      "all_merchants": true,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": null,
-      "end_date": null,
-      "url": "https://pay.rakuten.co.jp/campaign/debut-bonus/?scid=wi_pym_cpn_list",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
