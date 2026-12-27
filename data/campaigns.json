@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T09:45:53+09:00",
-  "updatedAt": "2026-12-26T09:45:53+09:00",
+  "updated_at": "2026-12-27T09:15:57+09:00",
+  "updatedAt": "2026-12-27T09:15:57+09:00",
   "is_sample": false,
   "source_stats": [
     {
@@ -97,11 +97,11 @@
     {
       "id": "dpinvest",
       "url": "https://dp-invest.hateblo.jp/entry/2021/05/17/133745",
-      "mode": "playwright",
-      "status": "ok",
-      "fetched": 1,
-      "added": 1,
-      "error": null
+      "mode": "error",
+      "status": "error",
+      "fetched": 0,
+      "added": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://dp-invest.hateblo.jp/entry/2021/05/17/133745"
     }
   ],
   "campaigns": [
@@ -140,38 +140,6 @@
       "action_label": "PayPayで開く"
     },
     {
-      "id": "dpoint-c86a1a5a3b",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "dポイントカードを提示してお買物するとdポイント3倍!",
-      "benefit_summary": "ポイント3倍",
-      "description": "NEW 要エントリー dポイントカード ジェイアール名古屋タカシマヤ、ジェイアール名古屋タカシマヤ フードメゾン岡崎店、タカシマヤ ゲートタワーモール 2026/12/25 〜 2027/01/05",
-      "merchant_ids": [
-        "takashimaya"
-      ],
-      "categories": [
-        "百貨店"
-      ],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": false,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": "2026-12-25",
-      "end_date": "2027-01-05",
-      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/direct.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8012&redirectID=https%3A%2F%2Fwww.docomo.ne.jp%2Fcampaign_event%2Ftokai%2Ftakashimaya_dpoint12%2F",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "merchant",
-      "guide_steps": [
-        "公式の個別ページを開き、要エントリーの条件を確認する。",
-        "決済・提示の前にエントリーを完了させておく。",
-        "レジでは該当のポイント提示または決済手段で支払う。"
-      ],
-      "is_fallback": false
-    },
-    {
       "id": "paypay-a65f1ff2f6",
       "source": "paypay",
       "source_label": "PayPay",
@@ -204,6 +172,38 @@
       "is_fallback": false,
       "launch_app_id": "paypay",
       "action_label": "PayPayで開く"
+    },
+    {
+      "id": "dpoint-a1866d951e",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "対象商品ならdポイントがもっとたまる",
+      "benefit_summary": "ポイント特典",
+      "description": "実施中 エントリー不要 dポイントカード ファミリーマート 常時開催",
+      "merchant_ids": [
+        "familymart"
+      ],
+      "categories": [
+        "コンビニ"
+      ],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": false,
+      "entry_label": "エントリー不要",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://dpoint.docomo.ne.jp/cp_2/familymart_221107_3725/index.html?utm_source=dpointclub&utm_medium=applink&utm_campaign=dpc_202211_3725",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "sku_or_cond",
+      "guide_steps": [
+        "公式の個別ページを開き、エントリー不要の条件を確認する。",
+        "事前エントリー不要でそのまま対象条件を満たせば適用される。",
+        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false
     },
     {
       "id": "paypay-553ac095de",
@@ -240,6 +240,34 @@
       "is_fallback": false,
       "launch_app_id": "paypay",
       "action_label": "PayPayで開く"
+    },
+    {
+      "id": "dpoint-07e0dda1d8",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "はじめて・お久しぶりのご利用の方限定!抽選でdポイント当たる",
+      "benefit_summary": "ポイント特典",
+      "description": "終了間近 要エントリー dポイントカード ENEOS 2026/12/01 〜 2026/12/31",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/eneos_261201_8039/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8039",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "sku_or_cond",
+      "guide_steps": [
+        "公式の個別ページを開き、要エントリーの条件を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
+        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false
     },
     {
       "id": "paypay-98034018a2",
@@ -358,12 +386,12 @@
       "is_fallback": false
     },
     {
-      "id": "dpoint-bd4632de57",
+      "id": "dpoint-aa78314a7c",
       "source": "dpoint",
       "source_label": "dポイント",
-      "title": "限定オリジナルグッズやdポイントが総勢600名さまに当たる",
+      "title": "新春お年玉みくじキャンペーン!最大10万ポイント当たる!",
       "benefit_summary": "ポイント特典",
-      "description": "NEW 要エントリー dポイントクラブ 2026/12/21 〜 2027/01/10 ※このキャンペーンのエントリー状況は本画面に反映されません。",
+      "description": "NEW 要エントリー dポイント連携 リクルートID 2026/12/21 〜 2027/01/10 ※このキャンペーンのエントリー状況は本画面に反映されません。",
       "merchant_ids": [],
       "categories": [],
       "payment_methods": [
@@ -374,7 +402,7 @@
       "entry_label": "要エントリー",
       "start_date": "2026-12-21",
       "end_date": "2027-01-10",
-      "url": "https://www.docomo.ne.jp/special_contents/max_giants/campaign_6/index.html?utm_source=dpointclub&utm_medium=free-display&utm_campaign=docomoMAX_202612_MKS0021&argument=phMVk6SJ&dmai=a6b0f8acdbb402",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8034&utm_content=web&redirectID=https%3A%2F%2Fpoint.recruit.co.jp%2Frecruitid%2Fdoc%2Fcampaign%2Fpoint202612_02%2FM5u1a%2F%3Fvos%3Dwercdcapbnrlink20261221004",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
@@ -414,79 +442,23 @@
       "is_fallback": false
     },
     {
-      "id": "dpinvest-fb1f374390",
-      "source": "dpinvest",
-      "source_label": "ポイ活まとめ",
-      "title": "dポイント増量が11月1日開始。全員8%、抽選で最大15%",
-      "benefit_summary": "最大15%",
-      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": false,
-      "requires_entry": true,
-      "entry_label": "要確認",
-      "start_date": null,
-      "end_date": null,
-      "url": "https://dp-invest.hateblo.jp/entry/2021/05/17/133745#campaign-dpoint",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "sku_or_cond",
-      "guide_steps": [
-        "公式の個別ページを開き、要確認の条件を確認する。",
-        "決済・提示の前にエントリーを完了させておく。",
-        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
-      ],
-      "is_fallback": false
-    },
-    {
-      "id": "dpoint-aa78314a7c",
+      "id": "dpoint-c86a1a5a3b",
       "source": "dpoint",
       "source_label": "dポイント",
-      "title": "新春お年玉みくじキャンペーン!最大10万ポイント当たる!",
-      "benefit_summary": "ポイント特典",
+      "title": "dポイントカードを提示してお買物するとdポイント3倍!",
+      "benefit_summary": "ポイント3倍",
       "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
       "merchant_ids": [],
       "categories": [],
       "payment_methods": [
         "dpoint"
       ],
-      "all_merchants": false,
+      "all_merchants": true,
       "requires_entry": true,
       "entry_label": "要エントリー",
       "start_date": null,
       "end_date": null,
-      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8034&utm_content=web&redirectID=https%3A%2F%2Fpoint.recruit.co.jp%2Frecruitid%2Fdoc%2Fcampaign%2Fpoint202612_02%2FM5u1a%2F%3Fvos%3Dwercdcapbnrlink20261221004",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "sku_or_cond",
-      "guide_steps": [
-        "公式の個別ページを開き、要エントリーの条件を確認する。",
-        "決済・提示の前にエントリーを完了させておく。",
-        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
-      ],
-      "is_fallback": false
-    },
-    {
-      "id": "dpoint-cfb6061ebd",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "【無料】友だち追加でLINEスタンプもらえる",
-      "benefit_summary": "ポイント特典",
-      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": false,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": null,
-      "end_date": null,
-      "url": "https://dpoint.docomo.ne.jp/cp_sns/dpc/dpc_line/?utm_source=dpointclub&utm_medium=owned&utm_campaign=202612_947614_dpc_202610_40WL5O-owned",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/direct.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8012&redirectID=https%3A%2F%2Fwww.docomo.ne.jp%2Fcampaign_event%2Ftokai%2Ftakashimaya_dpoint12%2F",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
