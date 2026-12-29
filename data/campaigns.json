@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T09:26:46+09:00",
-  "updatedAt": "2026-12-28T09:26:46+09:00",
+  "updated_at": "2026-12-29T12:19:30+09:00",
+  "updatedAt": "2026-12-29T12:19:30+09:00",
   "is_sample": false,
   "source_stats": [
     {
@@ -88,23 +88,87 @@
     {
       "id": "beedash_rakuten",
       "url": "https://bee-dash.com/blog-entry-18253.html",
-      "mode": "error",
-      "status": "error",
-      "fetched": 0,
-      "added": 0,
-      "error": "HTTPError: 403 Client Error: Forbidden for url: https://error.fc2.com/blog3/"
+      "mode": "requests",
+      "status": "ok",
+      "fetched": 1,
+      "added": 1,
+      "error": null
     },
     {
       "id": "dpinvest",
       "url": "https://dp-invest.hateblo.jp/entry/2021/05/17/133745",
       "mode": "playwright",
       "status": "ok",
-      "fetched": 1,
-      "added": 1,
+      "fetched": 2,
+      "added": 2,
       "error": null
     }
   ],
   "campaigns": [
+    {
+      "id": "dpoint-9a8dc9a57c",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "ハズレなし!抽選でdポイント最大1,000倍キャンペーン",
+      "benefit_summary": "000倍",
+      "description": "終了間近 要エントリー dポイントカード モスバーガー、モスのネット注文 2026/12/01 〜 2026/12/31",
+      "merchant_ids": [
+        "mos_burger"
+      ],
+      "categories": [
+        "ファストフード"
+      ],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/mos-burger_261201_8001/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8001",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "sku_or_cond",
+      "guide_steps": [
+        "公式の個別ページを開き、要エントリーの条件を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
+        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false
+    },
+    {
+      "id": "dpoint-a9e2dd8513",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "dポイント利用でもれなく20%ポイントバックキャンペーン!",
+      "benefit_summary": "ポイント特典",
+      "description": "終了間近 エントリー不要 dポイントカード エディオン 2026/12/14 〜 2026/12/31",
+      "merchant_ids": [
+        "edion"
+      ],
+      "categories": [
+        "家電量販店"
+      ],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": false,
+      "entry_label": "エントリー不要",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-31",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_7929&redirectID=https%3A%2F%2Fmy.edion.jp%2Fr%2F1dab40759d",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "merchant",
+      "guide_steps": [
+        "公式の個別ページを開き、エントリー不要の条件を確認する。",
+        "事前エントリー不要でそのまま対象条件を満たせば適用される。",
+        "レジでは該当のポイント提示または決済手段で支払う。"
+      ],
+      "is_fallback": false
+    },
     {
       "id": "paypay-d8d3907c48",
       "source": "paypay",
@@ -140,38 +204,6 @@
       "action_label": "PayPayで開く"
     },
     {
-      "id": "dpoint-c86a1a5a3b",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "dポイントカードを提示してお買物するとdポイント3倍!",
-      "benefit_summary": "ポイント3倍",
-      "description": "NEW 要エントリー dポイントカード ジェイアール名古屋タカシマヤ、ジェイアール名古屋タカシマヤ フードメゾン岡崎店、タカシマヤ ゲートタワーモール 2026/12/25 〜 2027/01/05",
-      "merchant_ids": [
-        "takashimaya"
-      ],
-      "categories": [
-        "百貨店"
-      ],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": false,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": "2026-12-25",
-      "end_date": "2027-01-05",
-      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/direct.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8012&redirectID=https%3A%2F%2Fwww.docomo.ne.jp%2Fcampaign_event%2Ftokai%2Ftakashimaya_dpoint12%2F",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "merchant",
-      "guide_steps": [
-        "公式の個別ページを開き、要エントリーの条件を確認する。",
-        "決済・提示の前にエントリーを完了させておく。",
-        "レジでは該当のポイント提示または決済手段で支払う。"
-      ],
-      "is_fallback": false
-    },
-    {
       "id": "paypay-a65f1ff2f6",
       "source": "paypay",
       "source_label": "PayPay",
@@ -204,6 +236,38 @@
       "is_fallback": false,
       "launch_app_id": "paypay",
       "action_label": "PayPayで開く"
+    },
+    {
+      "id": "dpinvest-e814fe4b2f",
+      "source": "dpinvest",
+      "source_label": "ポイ活まとめ",
+      "title": "ビックカメラ|店頭とネットのd払いで各+5%",
+      "benefit_summary": "+5%",
+      "description": "2027年1月17日23:59までにエントリーし、ビックカメラの対象店舗でのコード決済、またはビックカメラ・ドットコムのd払いで、 それぞれ期間中税込5,000円以上 支払うと、決済額の5%分の通常dポイントを受け取れます。 店頭とネッ…",
+      "merchant_ids": [
+        "bic_camera"
+      ],
+      "categories": [
+        "家電量販店"
+      ],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://dpoint.docomo.ne.jp/static/cp/lp_928074_PB7934/",
+      "url_type": "direct",
+      "bonus_rate": 5.0,
+      "scope": "merchant",
+      "guide_steps": [
+        "公式の個別ページを開き、要エントリーの条件を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
+        "レジでは該当のポイント提示または決済手段で支払う。"
+      ],
+      "is_fallback": false
     },
     {
       "id": "paypay-553ac095de",
@@ -335,7 +399,7 @@
       "source_label": "dポイント",
       "title": "抽選で2人に1人が最大10万dポイント当たる!",
       "benefit_summary": "ポイント特典",
-      "description": "NEW 要エントリー dポイント連携 リクルートID [PR] 2026/12/21 〜 2027/01/10 ※このキャンペーンのエントリー状況は本画面に反映されません。",
+      "description": "実施中 要エントリー dポイント連携 リクルートID [PR] 2026/12/21 〜 2027/01/10 ※このキャンペーンのエントリー状況は本画面に反映されません。",
       "merchant_ids": [],
       "categories": [],
       "payment_methods": [
@@ -352,6 +416,62 @@
       "scope": "sku_or_cond",
       "guide_steps": [
         "公式の個別ページを開き、要エントリーの条件を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
+        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false
+    },
+    {
+      "id": "dpoint-bd4632de57",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "限定オリジナルグッズやdポイントが総勢600名さまに当たる",
+      "benefit_summary": "ポイント特典",
+      "description": "実施中 要エントリー dポイントクラブ 2026/12/21 〜 2027/01/10 ※このキャンペーンのエントリー状況は本画面に反映されません。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": "2026-12-21",
+      "end_date": "2027-01-10",
+      "url": "https://www.docomo.ne.jp/special_contents/max_giants/campaign_6/index.html?utm_source=dpointclub&utm_medium=free-display&utm_campaign=docomoMAX_202612_MKS0021&argument=phMVk6SJ&dmai=a6b0f8acdbb402",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "sku_or_cond",
+      "guide_steps": [
+        "公式の個別ページを開き、要エントリーの条件を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
+        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false
+    },
+    {
+      "id": "beedash_rakuten-60618fd9a0",
+      "source": "beedash_rakuten",
+      "source_label": "楽天まとめ",
+      "title": "【楽天ポイント】ポイントプレゼントキャンペーンまとめ【毎週更新】",
+      "benefit_summary": "まとめ情報",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "rakuten_point"
+      ],
+      "all_merchants": true,
+      "requires_entry": true,
+      "entry_label": "要確認",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://bee-dash.com/blog-entry-18253.html",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "sku_or_cond",
+      "guide_steps": [
+        "公式の個別ページを開き、要確認の条件を確認する。",
         "決済・提示の前にエントリーを完了させておく。",
         "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
       ],
@@ -386,39 +506,11 @@
       "is_fallback": false
     },
     {
-      "id": "dpoint-2662e4e644",
+      "id": "dpoint-aa78314a7c",
       "source": "dpoint",
       "source_label": "dポイント",
-      "title": "対象のスマホを購入で3,000ポイントプレゼント!",
-      "benefit_summary": "3,000ポイントプレゼント",
-      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": true,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": null,
-      "end_date": null,
-      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8025&redirectID=https%3A%2F%2Fmy.edion.jp%2Fr%2F7c5146b72f",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "sku_or_cond",
-      "guide_steps": [
-        "公式の個別ページを開き、要エントリーの条件を確認する。",
-        "決済・提示の前にエントリーを完了させておく。",
-        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
-      ],
-      "is_fallback": false
-    },
-    {
-      "id": "dpoint-555442ded7",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "対象店舗でお買物をすると最大50,000ポイント当たる!",
-      "benefit_summary": "最大50,000ポイント",
+      "title": "新春お年玉みくじキャンペーン!最大10万ポイント当たる!",
+      "benefit_summary": "ポイント特典",
       "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
       "merchant_ids": [],
       "categories": [],
@@ -430,35 +522,7 @@
       "entry_label": "要エントリー",
       "start_date": null,
       "end_date": null,
-      "url": "https://dpoint.docomo.ne.jp/cp_2/section/poincosquare/aoyama_cp_2612/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_7947",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "sku_or_cond",
-      "guide_steps": [
-        "公式の個別ページを開き、要エントリーの条件を確認する。",
-        "決済・提示の前にエントリーを完了させておく。",
-        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
-      ],
-      "is_fallback": false
-    },
-    {
-      "id": "dpoint-64145da7e8",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "最大15倍!来店回数に応じてdポイントの倍率アップ!",
-      "benefit_summary": "最大15倍",
-      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": true,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": null,
-      "end_date": null,
-      "url": "https://dpoint.docomo.ne.jp/cp_7/zensho_260401_7301/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202604_7301",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8034&utm_content=web&redirectID=https%3A%2F%2Fpoint.recruit.co.jp%2Frecruitid%2Fdoc%2Fcampaign%2Fpoint202612_02%2FM5u1a%2F%3Fvos%3Dwercdcapbnrlink20261221004",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
@@ -593,10 +657,10 @@
       "action_label": "楽天ペイで開く"
     },
     {
-      "id": "rakuten_pay-24bbce96a6",
+      "id": "rakuten_pay-dc9f343500",
       "source": "rakuten_pay",
       "source_label": "楽天ペイ",
-      "title": "毎月開催 要エントリー 楽天ペイアプリのポイントカードならポイント最大2倍! 01/05 09:59まで",
+      "title": "毎月開催 要エントリー 終了間近 楽天ペイアプリのポイントカードならポイント最大2倍! 01/05 09:59まで",
       "benefit_summary": "最大2倍",
       "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
       "merchant_ids": [],
@@ -624,10 +688,10 @@
       "action_label": "楽天ペイで開く"
     },
     {
-      "id": "rakuten_pay-4d4f510b10",
+      "id": "rakuten_pay-4e3e8c0f58",
       "source": "rakuten_pay",
       "source_label": "楽天ペイ",
-      "title": "毎月開催 要エントリー 楽天ペイで異なる3つのお店でお支払いすると、抽選で100名さまに10,000ポイントが当たる! 01/05 09:59まで",
+      "title": "毎月開催 要エントリー 終了間近 楽天ペイで異なる3つのお店でお支払いすると、抽選で100名さまに10,000ポイントが当たる! 01/05 09:…",
       "benefit_summary": "ポイント還元",
       "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
       "merchant_ids": [],
@@ -655,10 +719,10 @@
       "action_label": "楽天ペイで開く"
     },
     {
-      "id": "rakuten_pay-a675cc7830",
+      "id": "rakuten_pay-c7b9626261",
       "source": "rakuten_pay",
       "source_label": "楽天ペイ",
-      "title": "要エントリー 5と0のつく日は楽天ペイ!お支払いが全額還元のチャンス! 01/05 09:59まで",
+      "title": "要エントリー 終了間近 5と0のつく日は楽天ペイ!お支払いが全額還元のチャンス! 01/05 09:59まで",
       "benefit_summary": "ポイント還元",
       "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
       "merchant_ids": [],
