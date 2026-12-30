@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T12:19:30+09:00",
-  "updatedAt": "2026-12-29T12:19:30+09:00",
+  "updated_at": "2026-12-30T10:44:27+09:00",
+  "updatedAt": "2026-12-30T10:44:27+09:00",
   "is_sample": false,
   "source_stats": [
     {
@@ -105,70 +105,6 @@
     }
   ],
   "campaigns": [
-    {
-      "id": "dpoint-9a8dc9a57c",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "ハズレなし!抽選でdポイント最大1,000倍キャンペーン",
-      "benefit_summary": "000倍",
-      "description": "終了間近 要エントリー dポイントカード モスバーガー、モスのネット注文 2026/12/01 〜 2026/12/31",
-      "merchant_ids": [
-        "mos_burger"
-      ],
-      "categories": [
-        "ファストフード"
-      ],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": false,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": "2026-12-01",
-      "end_date": "2026-12-31",
-      "url": "https://dpoint.docomo.ne.jp/cp_7/mos-burger_261201_8001/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8001",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "sku_or_cond",
-      "guide_steps": [
-        "公式の個別ページを開き、要エントリーの条件を確認する。",
-        "決済・提示の前にエントリーを完了させておく。",
-        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
-      ],
-      "is_fallback": false
-    },
-    {
-      "id": "dpoint-a9e2dd8513",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "dポイント利用でもれなく20%ポイントバックキャンペーン!",
-      "benefit_summary": "ポイント特典",
-      "description": "終了間近 エントリー不要 dポイントカード エディオン 2026/12/14 〜 2026/12/31",
-      "merchant_ids": [
-        "edion"
-      ],
-      "categories": [
-        "家電量販店"
-      ],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": false,
-      "requires_entry": false,
-      "entry_label": "エントリー不要",
-      "start_date": "2026-12-14",
-      "end_date": "2026-12-31",
-      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_7929&redirectID=https%3A%2F%2Fmy.edion.jp%2Fr%2F1dab40759d",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "merchant",
-      "guide_steps": [
-        "公式の個別ページを開き、エントリー不要の条件を確認する。",
-        "事前エントリー不要でそのまま対象条件を満たせば適用される。",
-        "レジでは該当のポイント提示または決済手段で支払う。"
-      ],
-      "is_fallback": false
-    },
     {
       "id": "paypay-d8d3907c48",
       "source": "paypay",
@@ -366,34 +302,6 @@
       "action_label": "PayPayで開く"
     },
     {
-      "id": "dpoint-6e8a4f7ef3",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "事前エントリー受付中!お正月はおトクにお買物",
-      "benefit_summary": "ポイント特典",
-      "description": "予告 要エントリー dポイント連携 and ST 2027/01/01 〜 2027/01/03",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": true,
-      "requires_entry": true,
-      "entry_label": "要エントリー",
-      "start_date": "2027-01-01",
-      "end_date": "2027-01-03",
-      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202603_7213&redirectID=https%3A%2F%2Fwww.dot-st.com%2Fcp%2Fdpoint_2701x3cp",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "sku_or_cond",
-      "guide_steps": [
-        "公式の個別ページを開き、要エントリーの条件を確認する。",
-        "決済・提示の前にエントリーを完了させておく。",
-        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
-      ],
-      "is_fallback": false
-    },
-    {
       "id": "dpoint-04c034d9ba",
       "source": "dpoint",
       "source_label": "dポイント",
@@ -445,6 +353,34 @@
       "guide_steps": [
         "公式の個別ページを開き、要エントリーの条件を確認する。",
         "決済・提示の前にエントリーを完了させておく。",
+        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false
+    },
+    {
+      "id": "dpoint-cfb6061ebd",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "【無料】友だち追加でLINEスタンプもらえる",
+      "benefit_summary": "ポイント特典",
+      "description": "実施中 エントリー不要 dポイントクラブ 2026/12/22 〜 2027/01/18",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": false,
+      "entry_label": "エントリー不要",
+      "start_date": "2026-12-22",
+      "end_date": "2027-01-18",
+      "url": "https://dpoint.docomo.ne.jp/cp_sns/dpc/dpc_line/?utm_source=dpointclub&utm_medium=owned&utm_campaign=202612_947614_dpc_202610_40WL5O-owned",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "sku_or_cond",
+      "guide_steps": [
+        "公式の個別ページを開き、エントリー不要の条件を確認する。",
+        "事前エントリー不要でそのまま対象条件を満たせば適用される。",
         "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
       ],
       "is_fallback": false
@@ -506,6 +442,34 @@
       "is_fallback": false
     },
     {
+      "id": "dpoint-709321e525",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "抽選で無料サンプルプレゼント",
+      "benefit_summary": "ポイント特典",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://dpoint.docomo.ne.jp/content/present_3ple/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=202612_946692_dpc_202505_free-display-dpc-3ple-department-store-3ple-present-banner",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "sku_or_cond",
+      "guide_steps": [
+        "公式の個別ページを開き、要エントリーの条件を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
+        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false
+    },
+    {
       "id": "dpoint-aa78314a7c",
       "source": "dpoint",
       "source_label": "dポイント",
@@ -523,6 +487,34 @@
       "start_date": null,
       "end_date": null,
       "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8034&utm_content=web&redirectID=https%3A%2F%2Fpoint.recruit.co.jp%2Frecruitid%2Fdoc%2Fcampaign%2Fpoint202612_02%2FM5u1a%2F%3Fvos%3Dwercdcapbnrlink20261221004",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "sku_or_cond",
+      "guide_steps": [
+        "公式の個別ページを開き、要エントリーの条件を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
+        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false
+    },
+    {
+      "id": "dpoint-c49a4cf15d",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "dポイントカードを提示しお買い物をするとdポイント山分け!",
+      "benefit_summary": "ポイント特典",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://dpoint.docomo.ne.jp/cp_7/dpc_lp_rdt_common/direct.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202611_7913&redirectID=https%3A%2F%2Fwww.docomo.ne.jp%2Fcampaign_event%2Fkansai%2Fakachanhonpo_261001%2F",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
