@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:46:18+09:00",
-  "updatedAt": "2027-01-01T10:46:18+09:00",
+  "updated_at": "2027-01-02T10:46:36+09:00",
+  "updatedAt": "2027-01-02T10:46:36+09:00",
   "is_sample": false,
   "source_stats": [
     {
@@ -61,11 +61,11 @@
     {
       "id": "rakuten_card",
       "url": "https://www.rakuten-card.co.jp/campaign/",
-      "mode": "playwright",
-      "status": "empty",
+      "mode": "error",
+      "status": "error",
       "fetched": 0,
       "added": 0,
-      "error": null
+      "error": "ReadTimeout: HTTPSConnectionPool(host='www.rakuten-card.co.jp', port=443): Read timed out. (read timeout=10)"
     },
     {
       "id": "rakuten_pay",
@@ -340,57 +340,29 @@
       "is_fallback": false
     },
     {
-      "id": "dpoint-1d6956f460",
+      "id": "dpoint-1a1c4a5022",
       "source": "dpoint",
       "source_label": "dポイント",
-      "title": "ポイント交換でおトク!dポイント1.2倍交換キャンペーン",
-      "benefit_summary": "2倍",
-      "description": "NEW エントリー不要 dポイント連携 中国電力(エネルギアポイント) 2027/01/01 〜 2027/01/31",
+      "title": "ハズレなし毎月抽選!月ごとにエントリー&合計3時間利用で参加",
+      "benefit_summary": "ポイント特典",
+      "description": "NEW 要エントリー dカーシェア 2027/01/01 〜 2027/01/31",
       "merchant_ids": [],
       "categories": [],
       "payment_methods": [
         "dpoint"
       ],
       "all_merchants": true,
-      "requires_entry": false,
-      "entry_label": "エントリー不要",
+      "requires_entry": true,
+      "entry_label": "要エントリー",
       "start_date": "2027-01-01",
       "end_date": "2027-01-31",
-      "url": "https://dpoint.docomo.ne.jp/cp_2/section/poincosquare/energiacp_2701/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202701_8060",
+      "url": "https://dcarshare.docomo.ne.jp/campaign/cmp138_always2.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=202701_952115_cmp138_always2_202701",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
       "guide_steps": [
-        "公式の個別ページを開き、エントリー不要の条件を確認する。",
-        "事前エントリー不要でそのまま対象条件を満たせば適用される。",
-        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
-      ],
-      "is_fallback": false
-    },
-    {
-      "id": "dpoint-c23d983a5d",
-      "source": "dpoint",
-      "source_label": "dポイント",
-      "title": "お買物してカードにスタンプをためるとdポイントが当たる!",
-      "benefit_summary": "ポイント特典",
-      "description": "NEW エントリー不要 dポイントカード dポイントクラブ 2027/01/01 〜 2027/01/31",
-      "merchant_ids": [],
-      "categories": [],
-      "payment_methods": [
-        "dpoint"
-      ],
-      "all_merchants": false,
-      "requires_entry": false,
-      "entry_label": "エントリー不要",
-      "start_date": "2027-01-01",
-      "end_date": "2027-01-31",
-      "url": "https://dpoint.docomo.ne.jp/content/shopping_stamp_fes/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=202701_954775_202701_dpc_shoping_stamp_fes",
-      "url_type": "direct",
-      "bonus_rate": null,
-      "scope": "sku_or_cond",
-      "guide_steps": [
-        "公式の個別ページを開き、エントリー不要の条件を確認する。",
-        "事前エントリー不要でそのまま対象条件を満たせば適用される。",
+        "公式の個別ページを開き、要エントリーの条件を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
         "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
       ],
       "is_fallback": false
@@ -452,6 +424,34 @@
       "is_fallback": false
     },
     {
+      "id": "dpoint-71ae30e28b",
+      "source": "dpoint",
+      "source_label": "dポイント",
+      "title": "ハズレなし!抽選でdポイント最大2,000倍キャンペーン",
+      "benefit_summary": "000倍",
+      "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
+      "merchant_ids": [],
+      "categories": [],
+      "payment_methods": [
+        "dpoint"
+      ],
+      "all_merchants": false,
+      "requires_entry": true,
+      "entry_label": "要エントリー",
+      "start_date": null,
+      "end_date": null,
+      "url": "https://dpoint.docomo.ne.jp/cp_7/mos-burger_261201_8001/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202612_8001",
+      "url_type": "direct",
+      "bonus_rate": null,
+      "scope": "sku_or_cond",
+      "guide_steps": [
+        "公式の個別ページを開き、要エントリーの条件を確認する。",
+        "決済・提示の前にエントリーを完了させておく。",
+        "対象商品や決済金額などの条件に当てはまるか会計前に確認する。"
+      ],
+      "is_fallback": false
+    },
+    {
       "id": "dpoint-8279c72f27",
       "source": "dpoint",
       "source_label": "dポイント",
@@ -480,11 +480,11 @@
       "is_fallback": false
     },
     {
-      "id": "dpoint-1a1c4a5022",
+      "id": "dpoint-255312589d",
       "source": "dpoint",
       "source_label": "dポイント",
-      "title": "ハズレなし毎月抽選!月ごとにエントリー&合計3時間利用で参加",
-      "benefit_summary": "ポイント特典",
+      "title": "対象フロアでのお買物で最大200ポイントプレゼント!",
+      "benefit_summary": "最大200ポイント",
       "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
       "merchant_ids": [],
       "categories": [],
@@ -496,7 +496,7 @@
       "entry_label": "要エントリー",
       "start_date": null,
       "end_date": null,
-      "url": "https://dcarshare.docomo.ne.jp/campaign/cmp138_always2.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=202701_952115_cmp138_always2_202701",
+      "url": "https://dpoint.docomo.ne.jp/cp_7/yamakataya_270102_8052/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202701_8052",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
@@ -508,23 +508,23 @@
       "is_fallback": false
     },
     {
-      "id": "dpoint-1c49272131",
+      "id": "dpoint-c23d983a5d",
       "source": "dpoint",
       "source_label": "dポイント",
-      "title": "もれなくdポイント500ポイントプレゼント",
-      "benefit_summary": "500ポイントプレゼント",
+      "title": "お買物してカードにスタンプをためるとdポイントが当たる!",
+      "benefit_summary": "ポイント特典",
       "description": "最新の適用条件・対象店舗は公式ページでご確認ください。",
       "merchant_ids": [],
       "categories": [],
       "payment_methods": [
         "dpoint"
       ],
-      "all_merchants": true,
+      "all_merchants": false,
       "requires_entry": true,
       "entry_label": "要エントリー",
       "start_date": null,
       "end_date": null,
-      "url": "https://dpoint.docomo.ne.jp/cp_7/yonezawa_270101_8061/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=dpc_202701_8061",
+      "url": "https://dpoint.docomo.ne.jp/content/shopping_stamp_fes/index.html?utm_source=dpointclub&utm_medium=owned&utm_campaign=202701_954775_202701_dpc_shoping_stamp_fes",
       "url_type": "direct",
       "bonus_rate": null,
       "scope": "sku_or_cond",
